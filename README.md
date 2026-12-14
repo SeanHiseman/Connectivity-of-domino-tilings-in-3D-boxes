@@ -1,0 +1,19 @@
+# Connectivity of domino tilings in three-dimensional boxes
+
+A domino covers two face-adjacent cells. A flip switches two dominoes in a square. A trit switches three mutually perpendicular dominoes in a unit grid cube. Do these moves connect all tilings of every rectangular box of even volume?
+
+**The general question remains open here.** The following results give connected families, obstructions to local methods, and necessary conditions for a counterexample.
+
+## Connectivity and cuts
+
+* [Cuts in domino tilings of three-dimensional boxes](PC4168.md) proves connectivity for every even-volume box with two side lengths equal to one of $(3,3),(3,4),(4,4),(3,5),(3,6),(4,5),(3,7)$. The third side is unrestricted. No single window height works for every rectangular base.
+* [Independent boundary holes](WINDOWS.md) gives frozen windows, explicit escapes after attaching a floor, and a box tiling where reaching a cut requires an initial increase in the vertical domino count.
+* [Sparse interior floors](MIDDLE.md) proves connectivity to a parallel tiling in height three with at most six horizontal dominoes on the middle floor. It also proves cut criteria for arbitrarily many separated groups in taller boxes.
+
+## Results for unbounded dimensions
+
+* [End-floor reachability](AXIS.md) classifies the components under flips in planes containing one chosen axis and gives a matching criterion for reaching an end cut.
+* [Alternating cycles](CYCLES.md) reduces connectivity to a condition on families of disjoint chordless cycles with a freely chosen complementary tiling. The condition holds for families on at most seventeen sites in every box.
+* [Midpoint conflicts](MIDPOINT.md) characterizes the obstruction from winding at fixed common holes and gives a cut with a single common hole. In every $3\times M\times 2h$ box with $h\ge2$, each component has a minimum-conflict representative whose projection has only paths, monotone along the strip after removing their endpoints.
+
+The proofs identify the finite computations they use. The accompanying certificates and independent checks include the local rematching verifier from the [original box-dimer repository](https://github.com/SeanHiseman/box-dimer-flip-trit/tree/f45396e565ac995968fabeba32c08b81d3e7fe84).
