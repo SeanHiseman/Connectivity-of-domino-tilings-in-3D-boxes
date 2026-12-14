@@ -8,7 +8,7 @@ n\ge 4w+2h+2,
 $$
 then flips and trits supported in the band give a cut perpendicular to the length direction. No conditions on the dominoes entering either end are needed. In particular the original band may be strictly inside the box.
 
-The [side-face criterion](BOUNDARY.md#5-cutting-a-whole-side-face) works with a shorter band when one end is a box face. The difficulty inside the box is that an individual pair can carry a nonzero signed flow through every row of the band. We straighten these flows, distribute them over the width and cancel them across floor pairs. The intermediate moves may introduce dominoes between different pairs.
+The [side-face criterion](BOUNDARY.md#5-cutting-a-whole-side-face) works with a shorter band when one end is a box face. The difficulty inside the box is that an individual pair can carry a nonzero signed flow through every row of the band. We straighten these flows, distribute them over the width and cancel them across floor pairs. The intermediate moves may introduce dominoes between different pairs. [Theorem 12](#6-a-bound-in-terms-of-the-signed-flow) replaces the height term by a quantity measured on a single interface and gives a complementary lower bound.
 
 ## 1. Heights with two open ends
 
@@ -170,3 +170,57 @@ This mixed placement is accessible. Starting at the earliest placement, move the
 **Proof.** Otherwise Proposition 10 and Theorem 1 give a cut, contradicting [volume induction](PC4168.md#1-a-reduction-allowing-all-three-axes). Concatenating the two chains through an occurrence gives length $d(e)+u(e)-1=l-(b(e)-a(e))\ge l-n+1$. Use disjoint intervals to count distinct occurrences. $\square$
 
 This conclusion controls interior intervals as well as ends. It does not exclude configurations with unavoidable crossings throughout the box.
+
+## 6. A bound in terms of the signed flow
+
+The height term $2h$ in Theorem 1 can be reduced using data from a **single** cross-section of the band. For each floor pair $i=1,\ldots,h$ let $s_i$ be the signed northward flow at any interface between consecutive rows of the clean band, using the three-dimensional coloring. Its value is independent of the interface, since each row of a pair has equally many black and white cells and no domino leaves that pair through the height direction. Also $\sum_i s_i=0$. Put
+$$
+D_j=\sum_{i=1}^j s_i,\qquad
+\Delta=\max_{0\le j\le h}|D_j|.
+$$
+
+**Theorem 12.** A cut is reachable by moves supported in a clean band if
+$$
+n\ \ge\ 4w+4\left\lceil\frac{\Delta}{w}\right\rceil+2.
+$$
+Conversely, if such moves give a cut after the first $k$ rows of the band, with $0<k<n$, then
+$$
+\Delta\ \le\ \min\left(\left\lceil\frac{wk}{2}\right\rceil,
+                              \left\lceil\frac{w(n-k)}{2}\right\rceil\right).
+$$
+Both bounds concern a cut across the length direction. The necessary bound applies even if the intermediate tilings cease to respect the floor pairing.
+
+**Proof of sufficiency.** Use Theorem 1 through the lane assignment, taking the positive pairs in increasing order of height and the negative pairs also in increasing order of height. The number of lanes of pair $i$ is $|s_i|$, with its indicated sign. Indeed the preliminary end flips remove opposite signed copies, and moves within one pair leave its net flow unchanged by conservation at the fixed ends.
+
+In the first $j$ pairs let $p_j$ and $q_j$ count the positive and negative lanes. The columns for these two lists are the first $p_j$ and the first $q_j$ terms of the **same** periodic sequence $1,\ldots,w,1,\ldots,w,\ldots$. After canceling their common initial segment in this count, just $|p_j-q_j|=|D_j|$ consecutive terms remain. Thus in every column, every prefix of its sign list has sum of absolute value at most
+$$
+d=\lceil\Delta/w\rceil.
+$$
+
+To cancel such a list, read it in order, pushing each new sign onto a stack unless the top has opposite sign. In that case pop the top and pair it with the new sign. At every step the stack has just one sign type, so its size is the absolute prefix sum. It ends empty. The pairs do not cross and their nesting depth is at most $d$. In each round cancel **all** currently innermost pairs. Their intervals of floors are disjoint in each column, and pairs already canceled have left vertical dominoes in the original pairing by Lemma 8. Thus at most $d$ rounds suffice, each discarding two rows at each end.
+
+The preliminary reservations, straightening and shifts use $2+2w+2(w-1)=4w$ rows, plus at most one to obtain even length. The assumed lower bound is even, so rounding down the original length to even preserves it. At least two vertical rows remain after cancellation. $\square$
+
+**Proof of necessity.** Fix $j$ and consider the first $k$ rows of the band in the lowest $2j$ floors. This subbox is color-balanced. Originally it sends a net $D_j$ north through the proposed cut, with zero flow through its upper surface. Its south boundary is fixed throughout. Once the cut is achieved the same net $D_j$ must exit through the upper surface. Each positive contribution needs a different black site on that surface, and each negative contribution needs a different white site. The surface is a $w\times k$ checkerboard, proving the first bound. The other $n-k$ rows give the second. The extreme indices $0,h$ have zero flow. $\square$
+
+### The dependence on height is necessary for moves inside a band
+
+For any $w\ge2$ and $m\ge1$, take $h=2m$. Put positive lanes in all columns of the first $m$ pairs and negative lanes in all columns of the remaining $m$ pairs. There are no crossings between floor pairs. Here $\Delta=mw$. Theorem 12 requires at least $2m$ rows on **each** side of the cut, since $\lceil w(2m-1)/2\rceil<mw$. A band of $4m-1=2h-1$ such rows cannot be cut internally by moves confined to it.
+
+These data occur in a genuine finite box. Begin with the indicated pattern on a strip infinite in the length direction, matching each lane alternately on its two floors with the specified sign. Only finite portions will be used. On each side of the desired band, take a separate interval of $4m+2$ rows. In each of these intervals independently use Lemma 8 in each column $m$ times, starting with the two middle pairs and proceeding outwards. The two central rows of each interval are then tiled within the original floor pairs. Restrict the resulting matching to the finite box between the two cuts so obtained. The desired band has remained unchanged.
+
+For fixed width this gives the same leading coefficient of height as Theorem 1. The example limits what is possible with the exterior fixed. It is not a counterexample to connectivity of full boxes.
+
+### A constraint on crossings outside the band
+
+Suppose there are $m_j^-$ and $m_j^+$ dominoes crossing between floor pairs $j$ and $j+1$ strictly south and strictly north of the clean band, respectively. Then
+$$
+|D_j|\le \min(m_j^-,m_j^+).
+$$
+Indeed apply color balance to the lowest $2j$ floors from the south box face up to an interface in the band. The only other flow out is across the height interface above those floors. Repeat from the north. In particular an obstruction to the sufficient bound of Theorem 12 requires a single height interface with many crossings on **both** sides of the band.
+
+If $t$ is the total number of dominoes crossing between different floor pairs in the box, there is also the bound
+$$
+t\ \ge\ 2\sum_{j=1}^{h-1}|D_j|\ \ge\ \frac{2\Delta^2}{w}.
+$$
+For the last inequality interpolate $|D_j|$ linearly on $[0,h]$. The resulting graph starts and ends at zero and has slopes of magnitude at most $w$, since $|s_i|\le w$. It lies above the triangle of height $\Delta$ with slopes $w,-w$ based at a maximum. The integral is the displayed sum. Consequently the sufficient bound of Theorem 12 still holds with $\lceil\Delta/w\rceil$ replaced by $\lceil\sqrt{t/(2w)}\rceil$, independently of height.
