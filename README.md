@@ -13,6 +13,8 @@ A domino covers two face-adjacent cells. A flip switches two dominoes in a squar
 ## Results for unbounded dimensions
 
 * [End-floor reachability](AXIS.md) classifies the components under flips in planes containing one chosen axis and gives a matching criterion for reaching an end cut.
+* [Spanning chains](CHAINS.md) gives an invariant for flips in one direction and a minimum cut algorithm for optimizing the number of chains by rearranging one floor.
+* [Two floors with missing boundary cells](BOUNDARY.md) proves connectivity for arbitrary omissions along one side, with at most one missing cell at each site. It also gives a criterion for cutting off a side face in a box of arbitrary even height.
 * [Alternating cycles](CYCLES.md) reduces connectivity to a condition on families of disjoint chordless cycles with a freely chosen complementary tiling. The condition holds for families on at most seventeen sites in every box.
 * [Midpoint conflicts](MIDPOINT.md) characterizes the obstruction from winding at fixed common holes and gives a cut with a single common hole. In every $3\times M\times 2h$ box with $h\ge2$, each component has a minimum-conflict representative whose projection has only paths, monotone along the strip after removing their endpoints.
 
