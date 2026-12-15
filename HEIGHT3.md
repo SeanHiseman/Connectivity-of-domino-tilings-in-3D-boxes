@@ -8,9 +8,11 @@ Every box with a side of length three is $D\times\{0,1,2\}$ for a rectangle $D$ 
 * The height determines a signed perfect matching $m$ of $D$ with values in $\{-1,0,1,2\}$. A cut by a vertical plane can be reached by flips in vertical planes exactly when $m$ vanishes on the edges crossing that plane. If $m$ is an ordinary perfect matching, the height-preserving class already contains a tiling with a cut.
 * [Theorem 5](#3-a-thurston-type-reduction) reduces connectivity of **every** box with a side of length three to a push property: in a height class with no cut, some corner can be moved toward a straight planar height function. No bound on the other two sides is assumed.
 * [Proposition 6](#4-pushes-at-a-strict-extremum) classifies exactly when a strict local extremum can be pushed within its height class.
-* The push property holds for every planar target on every base tested exhaustively. In random samples from larger boxes, all but 5 of 12,772 strict extrema were pushed by a detour within distance two. No purely local version can hold, as Section 5 shows by explicit frozen windows.
+* [Proposition 7](#5-height-classes-in-the-plane) describes every height class by planar data: the matching $m$ and the floors of the strands of $m=1$ edges. Whether a corner can be pushed within its class is then decided in the column over its square, and whether the class contains a cut is decided by Lemma 3 and a matching condition.
+* [Theorem 10](#6-steep-edges-and-witness-pairs) removes the target. A class has the push property for every planar target exactly when it has a **witness pair**: two corners whose height difference exceeds every planar one, where the upper corner can be lowered and the lower one raised, or lies on the boundary. So connectivity of every box with a side of length three follows from the **witness-pair conjecture**, that every class with a nonplanar height has a witness pair. Across an edge with $m\in\{-1,2\}$ the height jumps by at least five, which no planar height function does, so such a steep edge gives a witness pair when its ends can be pushed. Propositions 11 and 11′ decide this by inspecting the two sides of the edge.
+* The push property holds for every planar target on every base tested by enumerating tilings. The witness-pair conjecture holds in every height class of every base tested by enumerating classes directly, up to $18{,}723{,}483$ classes on the $4\times6$ base, always with the two corners at most two steps apart. Every cut-free class sampled from bases up to $30\times30$ has a witness steep edge. A stronger steep-edge conjecture from an earlier version of this file is false: on the $4\times6$ base 36 classes without a cut have no witness steep edge. No purely local version of the push property can hold, as Section 7 shows by explicit frozen windows.
 
-The general push property remains open, so this file does not prove the connectivity of all such boxes. Sections 1–4 are deductive. Section 5 reports computations.
+The witness-pair conjecture remains open, so this file does not prove the connectivity of all such boxes. Sections 1–6 are deductive. Section 7 reports computations.
 
 ## 1. The projected height
 
@@ -89,9 +91,113 @@ Let $p$ be a strict local maximum of $H_T$. Then the two parallel sides of $Q_p$
 
 Conversely, assume all three conditions. In a height class the central sites and their middle partners are fixed, and the floor of an $m=1$ edge changes only by slides. A doubled edge on a side of $Q_p$ would need both ends to be noncentral with vertical dominoes in the same direction, which (1) and (2) exclude. Doubling an edge leaving $Q_p$ only removes cells from the column. Hence in every member of the class the only edge of $Q_p$ on floor zero is $ab$, the only one on floor two is $dc$, and the edges on floor one are the cold sides with $m=-1$. No floor has two parallel sides, and the trits listed above are the only candidates. Each needs a noncentral site that (3) makes central. $\square$
 
-So the obstruction at a single corner is the alternation of the outer floors along the paths of $m=1$ edges. It cannot be removed without changing the height somewhere. All 40 failures printed by the $4\times4$ run of Section 5 have exactly this form. In 36 both cold sides have $m=0$. In the other 4 one cold side has $m=-1$ and all four sites are central.
+So the obstruction at a single corner is the alternation of the outer floors along the paths of $m=1$ edges. It cannot be removed without changing the height somewhere. All 40 failures printed by the $4\times4$ run of Section 7 have exactly this form. In 36 both cold sides have $m=0$. In the other 4 one cold side has $m=-1$ and all four sites are central.
 
-## 5. Computations
+## 5. Height classes in the plane
+
+In a clean tiling every site has one of three columns. A central site has horizontal cells on all three floors. A **U-site** has a vertical domino on floors one and two and a horizontal cell on floor zero. A **W-site** has a vertical domino on floors zero and one and a horizontal cell on floor two. Take the edges of $M_0$ and $M_2$ together, counting an edge of $M_0\cap M_2$ twice. A central site meets two of them and any other site meets one. So they form disjoint paths and cycles, the **strands**. The inner sites of a path and all sites of a cycle are central, the ends of a path are U- or W-sites, and the floors alternate along every strand. A strand with a single edge joins two U-sites or two W-sites, and a slide moves it to the other outer floor.
+
+**Proposition 7.** Two clean tilings are height-equivalent if and only if they have the same $m$ and put every strand with more than one edge on the same floors. Every tiling in a height class arises from a clean one by merging disjoint pairs of adjacent U-sites, or of adjacent W-sites, into two stacked horizontal dominoes.
+
+**Proof.** By Lemma 2 the moves that preserve $H$ are the flips in vertical planes. A clean tiling has no two horizontal dominoes stacked on consecutive floors, so such a flip merges two adjacent sites of the same kind. A merged pair can be split again. If the pair is a single-edge strand, its edge also lies on the third floor, and splitting the other two floors is a slide. A merged site has no vertical domino, so it takes part in no other flip in a vertical plane. Hence the clean tilings of a class are related by slides, which keep $m$ and the floors of the longer strands. Conversely, $m$ determines $M_1=\{m=-1\}$ and the strands, so two clean tilings with the same $m$ and the same floors on the longer strands differ only by slides. $\square$
+
+Proposition 7 lists the height classes directly, as clean tilings with every single-edge strand on floor zero, without enumerating tilings. This reproduces every class count of Section 7.
+
+**Proposition 8.** A corner $p$ can be pushed in a given direction from some tiling of its class if and only if a flip or trit in the column over $Q_p$ does so in a tiling obtained from one clean tiling of the class by choosing the floors of the single-edge strands with an end in $Q_p$ and merging pairs of adjacent sites of $Q_p$.
+
+**Proof.** By Lemma 2 a push at $p$ is a flip or trit in the column over $Q_p$, and by Proposition 7 every tiling of the class arises from a clean one by slides and merges. A slide of a strand away from $Q_p$ does not change the column. A merge of a site of $Q_p$ with a site outside replaces a vertical domino of the column by dominoes leaving it, which cannot create a move inside the column. $\square$
+
+This criterion agrees with a search over all height-preserving moves, for every corner and direction, in all 1,401 classes of the $3\times4$ base.
+
+**Proposition 9.** A height class contains a tiling with a cut between floors zero and one if and only if the grid graph has a perfect matching on the following sites: the W-ends of the strands with more than one edge, and both ends of every single-edge strand. The same holds for floors one and two with U-ends.
+
+**Proof.** The cut means that no vertical domino lies on floors zero and one. By Proposition 7 these dominoes sit at the unmerged W-sites of a clean tiling. So the cut exists if and only if, for some choice of floors of the single-edge strands, the W-sites can be paired by adjacency. Adding the single-edge strands left on floor zero as pairs gives a perfect matching of the sites in the statement. Conversely, put every single-edge strand on floor two and merge along the matching. $\square$
+
+With Lemma 3 this decides from $m$ and the strands whether a class contains a cut.
+
+## 6. Steep edges and witness pairs
+
+Give each unit step between adjacent corners the **weight** $1$ if planar height functions change by $+1$ or $-3$ along it, and $3$ if they change by $-1$ or $+3$. For corners $a,b$ let $d(b,a)$ be the least total weight of a lattice path from $b$ to $a$. Every planar height function satisfies $G(a)-G(b)\le d(b,a)$. Call $a,b$ a **witness pair** if they are not both on the boundary, $H(a)-H(b)>d(b,a)$, $a$ lies on the boundary or can be lowered within the class, and $b$ lies on the boundary or can be raised within the class.
+
+**Theorem 10.** Let a height class have a nonplanar height $H$. The following are equivalent.
+
+1. For every planar height function $G$ with the boundary values of $H$, some tiling of the class admits a move that changes $H$ at a single interior corner $p$ by $4\operatorname{sign}(G(p)-H(p))$, with $G(p)\ne H(p)$.
+2. The class has a witness pair.
+
+So if every height class without a cut has a witness pair, the push property holds for every planar target, and by Theorem 5 every even-volume box with a side of length three is connected by flips and trits.
+
+**Proof.** Let $a,b$ be a witness pair and $G$ a planar height function with the boundary values of $H$. Then $G(a)-G(b)\le d(b,a)<H(a)-H(b)$, so $H(a)>G(a)$ or $H(b)<G(b)$. That end is interior because $G=H$ on the boundary, and it can be pushed toward $G$.
+
+Conversely, suppose there is no witness pair. Let $A$ be the set of corners that lie on the boundary or can be lowered, and put $G(x)=\max_{a\in A}\bigl(H(a)-d(x,a)\bigr)$. By the triangle inequality each function $x\mapsto H(a)-d(x,a)$ rises by at most the weight along every step, and so does $G$. Fix a planar height function $\pi$. Every step changes $H$ by $1-4m\equiv1$ modulo four in the orientation where planar heights change by $+1$ or $-3$, so $H\equiv\pi$ modulo four. Every weight is congruent modulo four to the planar changes along its step, so $d(x,a)\equiv\pi(a)-\pi(x)$. Hence $H(a)-d(x,a)\equiv\pi(x)$ for every $a$, and $G\equiv\pi$ modulo four. A function with both properties changes by $+1$ or $-3$ along every step in that orientation. Taking $a=x$ shows $G\ge H$ on $A$. If $b$ lies on the boundary or can be raised, then $H(a)-d(b,a)\le H(b)$ for every $a\in A$. For $a=b$ this is clear. If $a,b$ both lie on the boundary it holds because $H$ agrees there with any planar height function. Otherwise it holds because there is no witness pair. Hence $G=H$ on the boundary, and by Thurston's theorem $G$ is the height function of a tiling of $D$. It differs from $H$ because $H$ is not planar. Every corner that can be lowered has $G\ge H$, and every corner that can be raised has $G\le H$, so no move pushes $H$ toward $G$. $\square$
+
+Call a site-edge **steep** if $m(e)\in\{-1,2\}$. In a clean tiling the steep edges are the middle-floor dominoes and the edges of $M_0\cap M_2$. Across a steep edge $H$ jumps by $5$ or $7$, while the weight of a single step is $1$ or $3$. A class has a nonplanar height exactly when it has a steep edge, and by Lemma 3 a class without steep edges contains a cut. A steep edge has an upper and a lower end, the corners of the segment crossing it, and these always satisfy $H(a)-H(b)>d(b,a)$. Call the steep edge a **witness** if its ends form a witness pair.
+
+A push changes $m$ by one on the four sides of its square, and $m$ never leaves $\{-1,0,1,2\}$. So the lower end of a steep edge can never be lowered, and its upper end can never be raised. In particular steep edges that meet end to end cannot be pushed where they meet.
+
+For a middle-floor domino $f=ss'$, lowering the upper end and raising the lower end both raise $m(f)$ to zero, which removes $f$ from floor one. They take place in the two squares containing $f$, one on each side. For such a square write $t,t'$ for its sites adjacent to $s,s'$. A noncentral site **can be made** a U-site if it is one or ends a single-edge strand, and similarly for W-sites.
+
+**Proposition 11.** The corner of such a square can be pushed in the direction that removes $f$ if and only if one of the following holds.
+
+* (a) $tt'$ is a middle-floor domino, or $t,t'$ are noncentral and can be made the same kind at once.
+* (b) $st$ and $s't'$ both lie on floor zero, or both on floor two.
+* (c) $st$ lies on floor zero and $t'$ can be made a W-site, or $s't'$ lies on floor zero and $t$ can be made a W-site, or one of the same two statements holds with floor two and U-sites.
+
+**Proof.** The push raises $m$ by one on $f$ and $tt'$ and lowers it by one on $st$ and $s't'$. Since $m(f)=-1$, every tiling of the class has $f$ on floor one and on no other floor. A flip on floor one must exchange $f,tt'$ for $st,s't'$, so it needs $tt'$ on floor one: a middle-floor domino or a merged pair, which is (a). A flip on an outer floor must exchange $st,s't'$ for $f,tt'$, which is (b). A trit turns one domino on each of two adjacent floors and moves a vertical domino to the opposite corner of the cube. The cube of any trit at this corner contains the cells of $s,s'$ on floor one. These are covered by $f$, so $f$ is one of the three dominoes of the trit, and the trit turns it into $s't'$ or $st$. On floors zero and one it then exchanges $f$, $st$ on floor zero and a vertical domino at $t'$ for $s't'$ on floor one, $tt'$ on floor zero and a vertical domino at $s$, or the same with $s,t$ and $s',t'$ exchanged. Floors one and two are symmetric, which gives (c). The edge $st$ belongs to the strand through the central site $s$, so it lies on the same floor in every tiling of the class. Merges at other sites only remove cells from the column. $\square$
+
+The other steep edges are the edges $e=st$ of $M_0\cap M_2$. Here $s,t$ are central and their middle partners lie elsewhere. Lowering the upper end and raising the lower end both lower $m(e)$ to one. For a square on one side of $e$ write $s',t'$ for its sites adjacent to $s,t$.
+
+**Proposition 11′.** The corner of such a square can be pushed in the direction that lowers $m(e)$ if and only if one of the following holds.
+
+* (a′) $ss'$ and $tt'$ are both middle-floor dominoes.
+* (b′) $m(s't')\ge1$, or $s',t'$ are noncentral and can be made the same kind at once.
+* (c′) $tt'$ is a middle-floor domino and $s'$ is noncentral, or $ss'$ is a middle-floor domino and $t'$ is noncentral.
+
+**Proof.** The push lowers $m$ by one on $e$ and $s't'$ and raises it on $ss'$ and $tt'$. In every tiling of the class $e$ lies on floors zero and two, and the middle cells of $s,t$ are covered by their middle partners. A flip on floor one must exchange $ss',tt'$ for $e,s't'$, which is (a′). A flip on floor zero or two must exchange $e,s't'$ for $ss',tt'$. So it needs $s't'$ on that floor: an edge of a strand, which may lie on either outer floor since $e$ lies on both, or a merged pair, which is (b′). A trit on floors zero and one contains $e$ in its cube, so it turns $e$. It exchanges $e$ on floor zero, $tt'$ on floor one and a vertical domino at $s'$ for $ss'$ on floor zero, $s't'$ on floor one and a vertical domino at $t$, or the same with $s,t$ exchanged. This needs $tt'$ on floor one and a W-site at $s'$. Floors one and two give the same with a U-site, which is (c′). $\square$
+
+Both criteria agree with Proposition 8 on every side of every steep edge: in all cut-free classes of the $3\times4$ and $4\times4$ bases for middle-floor dominoes, and in all nonplanar classes of the $3\times4$ and $4\times4$ bases for edges of $M_0\cap M_2$. A steep edge is a witness exactly when each of its two sides satisfies the criterion or lies on the boundary. So whether a class has a steep witness is decided without any search.
+
+**Corollary 12.** If no site other than $s,s'$ within distance two of $s$ or $s'$ is central, the middle-floor domino $ss'$ is a witness. In particular every class with exactly one middle-floor domino has a witness.
+
+**Proof.** On each side $t,t'$ are noncentral. If they can be made the same kind, (a) applies. Otherwise one is a U-site, one is a W-site, and both end strands with more than one edge, so the strand neighbor of each is central. Say $t$ is the U-site. Its neighbor on floor zero is central and within distance two of $s$, so it is $s$. Hence $st$ lies on floor zero, $t'$ is a W-site, and (c) applies. The case where $t$ is the W-site is the same with floor two. $\square$
+
+**Conjecture 13 (witness-pair conjecture).** Every height class with a nonplanar height has a witness pair.
+
+By Lemma 3 a class without a cut has a nonplanar height, so by Theorem 10 the conjecture implies that every box with a side of length three is connected. A class with a planar height has no witness pair, since then $H(a)-H(b)\le d(b,a)$ for all corners. Section 7 tests the conjecture on every class of every base up to $18{,}723{,}483$ classes.
+
+An earlier version of this file conjectured more: that every class without a cut has a witness steep edge. That fails. Most classes have one, and Propositions 11 and 11′ find it, but two kinds of exception occur.
+
+Middle-floor dominoes alone do not suffice. On the $3\times8$ base, 16 classes without a cut have no middle-floor witness. A search over all tilings of each class confirms that it has no cut. In each of them the witness is an edge of $M_0\cap M_2$ whose lower end lies on the wall of the box. Here is one, row $y=7$ at the top. Each site shows its kind and then the directions of its cells on floors zero, one and two, with a dot for a vertical cell.
+
+```
+U>··  U<··  Uv··
+W··v  W··v  U^··
+Cv>^  C><^  U<··
+U^··  Cv>v  Cv<v
+W··v  C^>^  C^<^
+Cv>^  Cv<>  W··<
+U^··  U^··  Uv··
+U>··  U<··  U^··
+```
+
+The four central sites at $x=1,2$, $y=3,4$ carry two horizontal middle-floor dominoes, and on floors zero and two the same two vertical dominoes. The height at their common corner $(2,4)$ is $8$. A flip on floor zero lowers it, so the inner side of each middle-floor domino is good, but both outer sides are bad. The edge between $(2,3)$ and $(2,4)$, stacked on floors zero and two, is a witness: its upper end is $(2,4)$ and its lower end lies on the wall.
+
+Steep edges do not suffice either. On the $4\times6$ base, 36 classes without a cut have no witness steep edge. A search over all tilings of each class, which have between 4 and 36 members, confirms both facts. Here is one, with its height function, row $y=5$ and $j=6$ at the top.
+
+```
+W··v  U>··  U<··  W··v          0   1   0   1   0
+Cv>^  C><>  C<><  Cv<^         -1   2   3   2  -1
+U^··  Cv>v  Cv<v  U^··          0  -3  -4  -3   0
+W··v  C^>^  C^<^  W··v         -1  -2  -9  -2  -1
+Cv>^  C><>  C<><  Cv<^          0  -3  -4  -3   0
+U^··  U>··  U<··  U^··         -1   2   3   2  -1
+                                0   1   0   1   0
+```
+
+The same block of four central sites now sits around a pit of height $-9$ at the corner $(2,3)$, and all four edges at the pit cross steep site-edges. A flip on floor one raises the pit, but none of the four upper ends can be lowered. Two of them, $(2,2)$ and $(2,4)$, are also lower ends of steep edges from $(2,1)$ and $(2,5)$. The class still has witness pairs two steps apart. One is the wall corner $(0,3)$ with the pit, where $H(0,3)-H(2,3)=8>4=d$. Another is $(2,1)$ with the pit, since $(2,1)$ can be lowered and $H(2,1)-H(2,3)=12>4$. In 16 of the 36 classes $H(2,1)=H(2,5)=-1$. There no chain of steep edges leads from a corner that can be lowered to one that can be raised, and the shortest witness pairs combine a steep edge with an ordinary one.
+
+Corollary 12 shows that in a class without a witness steep edge every middle-floor domino has another central site within distance two.
+
+## 7. Computations
 
 All programs use only the standard library. Here a class is a height class as defined above. The first table enumerates every tiling and every class. A class "with a cut" contains some tiling with a cut in any of the three directions.
 
@@ -102,6 +208,7 @@ All programs use only the standard library. Here a class is a height class as de
 | $2\times8$ | 6,895,792 | 9,922 | 2 | 0 |
 | $3\times4$ | 117,805 | 1,401 | 146 | 0 |
 | $4\times4$ | 10,885,344 | 34,112 | 6,648 | 0 |
+| $3\times6$ | 64,647,289 | 111,553 | 17,550 | 0 |
 
 The last column tests **every** planar target $G$, not only $H_0$. Every class with a planar height contains a cut, as Lemma 3 predicts.
 
@@ -119,12 +226,56 @@ The last column tests **every** planar target $G$, not only $H_0$. Every class w
 
 **No local lemma.** Freeze every cell of a $4\times4$ window except the column over $Q_p$ and the cells its dominoes reach. Of the 99,680 column configurations, 4,192 have $m\ge1$ on the two sides of $Q_p$ parallel to the first axis and $m\le0$ on the other two. Up to a quarter turn this is the form of every strict extremum at $p$. Of these 2,784 can be pushed inside the column and 876 using the attached cells. The remaining **532** admit no detour at all inside the window. Since the frozen cells may be matched outward in a real box, a proof of the push property must use the continuation of these dominoes beyond any fixed radius.
 
+**Witnesses in every class.** The next table lists the height classes directly by Proposition 7, one clean tiling per class with every single-edge strand on floor zero. The class counts agree with the first table wherever both exist. Steep edges are tested with Propositions 11 and 11′. Each class without a witness steep edge is tested for cuts with Lemma 3 and Proposition 9, and every pair of its corners is tested with Proposition 8.
+
+| Base $D$ | Height classes | Nonplanar classes | No middle-floor witness | No witness steep edge | Of these, without a cut | Witness pair |
+|---|---:|---:|---:|---:|---:|---|
+| $2\times4$ | 59 | 54 | 0 | 0 | – | – |
+| $2\times6$ | 763 | 750 | 0 | 0 | – | – |
+| $2\times8$ | 9,922 | 9,888 | 0 | 0 | – | – |
+| $2\times10$ | 129,197 | 129,108 | 0 | 0 | – | – |
+| $3\times4$ | 1,401 | 1,390 | 0 | 0 | – | – |
+| $3\times6$ | 111,553 | 111,512 | 0 | 0 | – | – |
+| $3\times8$ | 8,972,273 | 8,972,120 | 32 | 0 | – | – |
+| $4\times4$ | 34,112 | 34,076 | 2 | 2 | 0 | all, at distance 2 |
+| $4\times5$ | 786,283 | 786,188 | 30 | 26 | 0 | all, at distance 2 |
+| $4\times6$ | 18,723,483 | 18,723,202 | 727 | 266 | 36 | all, at distance 2 |
+
+So Conjecture 13 holds in every class of every base in the table, with or without a cut, and the two corners are never more than two steps apart. Of the classes without a middle-floor witness, 16 on $3\times8$ and 302 on $4\times6$ are cut-free classes with a witness edge of $M_0\cap M_2$. In every class of these two bases without a middle-floor witness, Propositions 11′ and 8 agree on whether a witness steep edge exists. For the 16 cut-free classes of $3\times8$ and the 36 of $4\times6$, a search over all tilings of each class confirmed the absence of a cut, the absence of a middle-floor or steep witness respectively, and the push property for every planar target. The classes with a cut and no middle-floor witness have cuts between both pairs of floors on the $4\times4$ and $4\times5$ bases. On the $3\times8$ base 16 of them, and on the $4\times6$ base 78, have a cut between only one pair of floors.
+
+Call a side of a middle-floor domino **bad** if its square lies inside $D$ and Proposition 11 fails for it. On the $3\times4$, $3\times6$, $2\times10$, $4\times4$ and $4\times5$ bases every class has at most as many bad sides as middle-floor dominoes, with equality exactly in the classes without a middle-floor witness. Single dominoes with two bad sides still occur, for example in 17,238 classes of the $4\times5$ base. Counting middle-floor sides alone cannot produce a witness, since in the 16 classes of $3\times8$ every middle-floor domino has a bad side. Extremal choices fail too. The steep edge with the highest upper end is not a witness in 72 of the 6,648 cut-free classes of the $4\times4$ base. No pair maximizing $H(a)-H(b)-d(b,a)$ is a witness pair in 152 of the 187,086 cut-free classes of the $4\times5$ base.
+
+**Random cut-free classes.** Tilings were sampled by a Markov chain of flips and trits with weight $\lambda^{c}$, where $c$ is the number of central sites. Most uniform samples of small boxes have a cut between floors. Larger boxes and larger $\lambda$ make cut-free classes common.
+
+| Base | $\lambda$ | Samples | Cut-free classes | With a middle-floor witness |
+|---|---|---:|---:|---:|
+| $8\times8$ | 1, 8, 16 | 900 | 23 | 23 |
+| $10\times10$ | 8 | 200 | 5 | 5 |
+| $12\times12$ | 1, 3, 16 | 450 | 90 | 90 |
+| $16\times16$ | 2 | 300 | 245 | 245 |
+| $20\times20$ | 0.5, 1, 2, 3 | 450 | 375 | 375 |
+| $24\times24$ | 1 | 60 | 51 | 51 |
+| $30\times30$ | 2 | 40 | 40 | 40 |
+
+The 700 samples on the $8\times8$, $12\times12$ and $16\times16$ bases also counted bad sides. Every nonplanar sample had fewer bad sides than middle-floor dominoes.
+
+**Adversarial search.** Simulated annealing over tilings of the $6\times6$, $6\times8$, $8\times8$ and $10\times10$ bases, 3,000,000 proposed moves per run, either minimized the number of middle-floor witnesses or maximized the number of bad sides minus the number of middle-floor dominoes. It found 291 distinct clean tilings without a middle-floor witness, all in classes with a cut. The difference never exceeded zero, and every class where it reached zero had a cut. On the $6\times6$ base such classes include some with a middle-floor witness. Four further runs of 2,000,000 moves on the $6\times6$, $4\times8$ and $6\times8$ bases minimized the number of witness steep edges of either kind and never reached a tiling without one.
+
 ### Reproduction
 
 * [height3.rs](height3.rs) is a standalone Rust program. Compile it with `rustc -O height3.rs -o height3.exe`. It enumerates the tilings of $L\times M\times3$, computes $H$, and has two modes. `height3 L M` tests every strict local extremum of every tiling and prints the counts quoted under "A fixed corner is not enough". `height3 L M fibre` partitions the tilings into height classes and tests the push property for every planar target, giving the first table. On one core the $4\times4$ base takes about 25 minutes in the first mode and 12 minutes in the second.
 * [detour.py](detour.py) and [random_test.py](random_test.py) run the window searches. `python random_test.py L M samples seed 2` prints the radius counts.
 * [frozen.py](frozen.py) runs the frozen-window count.
+* [classenum.py](classenum.py) lists the height classes by Proposition 7 (`python classenum.py L M`). [classlocal.py](classlocal.py) checks Proposition 8 against a search over all height-preserving moves (`python classlocal.py 3 4`), and [sidecrit.py](sidecrit.py) and [sidecrit2.py](sidecrit2.py) check Propositions 11 and 11′ against Proposition 8 (`python sidecrit2.py 4 4 all`).
+* [fastLL.py](fastLL.py) tests the steep edges of every class with Propositions 11 and 11′. [witpairs.py](witpairs.py) searches the classes without a witness steep edge for witness pairs and gives the last columns of the class table. `python witpairs.py 4 5` takes a few minutes, the $3\times8$ and $4\times6$ bases a few hours. [nowit_cuts.py](nowit_cuts.py) lists the cuts of the classes without a middle-floor witness. [nowit_full.py](nowit_full.py) tests every steep edge of those classes with Proposition 8 and compares the result with Proposition 11′. It also prints the cut-free classes without a witness steep edge. The 36 of the $4\times6$ base are in [classes46.txt](classes46.txt). [check38.py](check38.py) repeats the tests by a search over all tilings of each class (`python check38.py 3 8`, or `python check38.py 4 6 classes46.txt`). [pushprop.py](pushprop.py) tests the push property for every planar target, and [chains.py](chains.py) looks for chains of steep edges, in listed classes. [maxex.py](maxex.py) tests the choice of a pair maximizing $H(a)-H(b)-d(b,a)$. [badcount.py](badcount.py) counts bad sides.
+* [weighted_random.py](weighted_random.py) runs the weighted samples (`python weighted_random.py L M samples seed lambda`). It uses [steep_random.py](steep_random.py) for $m$ and the cut test. [anneal.py](anneal.py) runs the adversarial search (`python anneal.py L M steps seed beta wit` or `... bad`).
 
-## 6. What remains
+## 8. What remains
 
-Theorem 5 replaces a three-dimensional question by a two-dimensional descent. The positions of central sites, their middle partners and the values of $m$ are visible in the plane. The only hidden data is the alternation of the outer floors along paths of $m=1$ edges, and Proposition 6 shows that this is exactly what blocks a push at an extremum. A proof of the push property must therefore show that, in a class without a cut, an unpushable extremum forces a pushable corner elsewhere. A natural route is to follow the alternating path through a hot side to its end, in the manner of the diagonal walks of [MIDDLE](MIDDLE.md#3-diagonal-motion).
+Theorem 10 turns the push property into the existence of a witness pair, a statement about $H$ and the corners that can be pushed. By Proposition 7 a height class is the matching $m$ together with the floors of its longer strands, and by Proposition 8 whether a corner can be pushed is decided in the column over its square. In every class computed so far a witness pair exists within distance two. Usually a single steep edge is one, and Propositions 11 and 11′ decide that from the edge and its neighbours.
+
+The data suggest three directions.
+
+1. **Bounded distance.** Does every class with a nonplanar height have a witness pair within a fixed distance? The $4\times6$ classes of Section 6 show that distance one is not enough. A proof for distance two would need a criterion like Propositions 11 and 11′ for corners two steps apart. The section also shows why such pairs appear: where steep edges meet end to end, the shared corner cannot move.
+2. **Extremal choice.** The planar argument of Section 3 pushes a corner that maximizes $H-G$. Choosing the steep edge with the highest upper end, or a pair maximizing $H(a)-H(b)-d(b,a)$, fails in a few classes (Section 7), so a proof must choose more carefully.
+3. **Counting.** On small bases the bad sides of middle-floor dominoes never outnumber the dominoes, and random and adversarial searches found no exception. The $3\times8$ and $4\times6$ classes show that a counting argument must also include edges of $M_0\cap M_2$ and pairs two steps apart. When every site is central, a side of a middle-floor domino is good exactly when its square is flippable in one of the three floor tilings. So the simplest case is a statement about three planar tilings whose middle one shares no edge with the other two.
