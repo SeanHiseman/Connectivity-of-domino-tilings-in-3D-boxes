@@ -2,6 +2,10 @@
 
 ## Results
 
+**Every even-volume box with a side of length three is connected by flips and trits.** The proof of [Theorem 17 and Corollary 18](#the-straight-target-in-every-rectangle) uses one straight planar target. A maximum of the absolute height discrepancy selects a window of $14\times14$ sites, independent of both side lengths. Four Boolean proofs rule out the absence of a push in that window. [straight_window.py](straight_window.py) checks them using only the Python standard library.
+
+The stronger statement for every planar target fails. [Proposition 16](#a-counterexample-to-conjecture-13) gives a cut-free counterexample to the witness-pair conjecture on every even-area base with both sides at least ten.
+
 Every box with a side of length three is $D\times\{0,1,2\}$ for a rectangle $D$ of even area. We give such a tiling a planar height function on the corners of $D$. It is an alternating sum of the three floor heights. The singularities that the vertical dominoes create in each floor cancel, so the sum is an ordinary single-valued function with fixed boundary values.
 
 * Every flip inside a floor and every trit changes the height by $\pm4$ at a single corner. Flips in vertical planes leave it unchanged.
@@ -9,11 +13,11 @@ Every box with a side of length three is $D\times\{0,1,2\}$ for a rectangle $D$ 
 * [Theorem 5](#3-a-thurston-type-reduction) reduces connectivity of **every** box with a side of length three to a push property: in a height class with no cut, some corner can be moved toward a straight planar height function. No bound on the other two sides is assumed.
 * [Proposition 6](#4-pushes-at-a-strict-extremum) classifies exactly when a strict local extremum can be pushed within its height class.
 * [Proposition 7](#5-height-classes-in-the-plane) describes every height class by planar data: the matching $m$ and the floors of the strands of $m=1$ edges. Whether a corner can be pushed within its class is then decided in the column over its square, and whether the class contains a cut is decided by Lemma 3 and a matching condition.
-* [Theorem 10](#6-steep-edges-and-witness-pairs) removes the target. A class has the push property for every planar target exactly when it has a **witness pair**: two corners whose height difference exceeds every planar one, where the upper corner can be lowered and the lower one raised, or lies on the boundary. So connectivity of every box with a side of length three follows from the **witness-pair conjecture**, that every class with a nonplanar height has a witness pair. Across an edge with $m\in\{-1,2\}$ the height jumps by at least five, which no planar height function does, so such a steep edge gives a witness pair when its ends can be pushed. Propositions 11 and 11′ decide this by inspecting the two sides of the edge.
+* [Theorem 10](#6-steep-edges-and-witness-pairs) removes the target. A class has the push property for every planar target exactly when it has a **witness pair**: two corners whose height difference exceeds every planar one, where the upper corner can be lowered and the lower one raised, or lies on the boundary. Across an edge with $m\in\{-1,2\}$ the height jumps by at least five, which no planar height function does, so such a steep edge gives a witness pair when its ends can be pushed. Propositions 11 and 11′ decide this by inspecting the two sides of the edge.
 * [Theorem 14](#strips-of-every-length) proves the witness-pair conjecture for every base with a side of length at most five, for all lengths of the other side at once. Pushes are decided by the four sites of a square, and planar distances between nearby corners by their positions. So a witness pair at most two steps apart is a local pattern. A finite search over rows then shows that no class avoids it. With Theorems 5 and 10 this reproves the connectivity of the $3\times3\times N$, $3\times4\times N$ and $3\times5\times N$ boxes, which [the cut paper](PC4168.md) proved by other means.
-* The push property holds for every planar target on every base tested by enumerating tilings. The witness-pair conjecture holds in every height class of every base tested by enumerating classes directly, up to $18{,}723{,}483$ classes on the $4\times6$ base, always with the two corners at most two steps apart. It also holds in all $8{,}951{,}508$ classes of the $6\times6$ base whose clean tilings have only central sites. Every cut-free class sampled from bases up to $30\times30$ has a witness steep edge. A stronger steep-edge conjecture from an earlier version of this file is false: on the $4\times6$ base 36 classes without a cut have no witness steep edge. No purely local version of the push property can hold, as Section 7 shows by explicit frozen windows.
+* The push property holds for every planar target on every base tested by enumerating tilings. The witness-pair conjecture holds in every height class of every base tested by enumerating classes directly, up to $18{,}723{,}483$ classes on the $4\times6$ base, always with the two corners at most two steps apart. It also holds in all $8{,}951{,}508$ classes of the $6\times6$ base whose clean tilings have only central sites. Every cut-free class sampled from bases up to $30\times30$ has a witness steep edge. A stronger steep-edge conjecture from an earlier version of this file is false: on the $4\times6$ base 36 classes without a cut have no witness steep edge.
 
-The witness-pair conjecture remains open for bases whose sides both exceed five, so this file does not prove the connectivity of all such boxes. Sections 1–6 are deductive. Section 7 reports computations, including the finite search behind Theorem 14.
+Sections 1–6 give the reductions. Section 7 gives the finite searches, the counterexample and the proof for the straight target.
 
 ## 1. The projected height
 
@@ -161,9 +165,9 @@ Both criteria agree with Proposition 8 on every side of every steep edge: in all
 
 **Proof.** On each side $t,t'$ are noncentral. If they can be made the same kind, (a) applies. Otherwise one is a U-site, one is a W-site, and both end strands with more than one edge, so the strand neighbor of each is central. Say $t$ is the U-site. Its neighbor on floor zero is central and within distance two of $s$, so it is $s$. Hence $st$ lies on floor zero, $t'$ is a W-site, and (c) applies. The case where $t$ is the W-site is the same with floor two. $\square$
 
-**Conjecture 13 (witness-pair conjecture).** Every height class with a nonplanar height has a witness pair.
+**Conjecture 13 (witness-pair conjecture, refuted by Proposition 16).** Every height class with a nonplanar height has a witness pair.
 
-By Lemma 3 a class without a cut has a nonplanar height, so by Theorem 10 the conjecture implies that every box with a side of length three is connected. A class with a planar height has no witness pair, since then $H(a)-H(b)\le d(b,a)$ for all corners. Section 7 tests the conjecture on every class of every base up to $18{,}723{,}483$ classes.
+Theorem 10 makes this equivalent to requiring the push property for every planar target in every class with a nonplanar height. Theorem 5 needs only one target.
 
 An earlier version of this file conjectured more: that every class without a cut has a witness steep edge. That fails. Most classes have one, and Propositions 11 and 11′ find it, but two kinds of exception occur.
 
@@ -200,7 +204,7 @@ Corollary 12 shows that in a class without a witness steep edge every middle-flo
 
 ## 7. Computations
 
-All programs use only the standard library. Here a class is a height class as defined above. The first table enumerates every tiling and every class. A class "with a cut" contains some tiling with a cut in any of the three directions.
+The proof checkers use only the Python standard library. Here a class is a height class as defined above. The first table enumerates every tiling and every class. A class "with a cut" contains some tiling with a cut in any of the three directions.
 
 | Base $D$ | Tilings | Height classes | Classes without cut | Push property fails |
 |---|---:|---:|---:|---:|
@@ -225,7 +229,7 @@ The last column tests **every** planar target $G$, not only $H_0$. Every class w
 
 "None" means that no detour was found within distance two, with the search stopped at 300,000 states per window. The windows are clipped by the walls of the box. For the first of the five 7×12 cases, an exhaustive search of the distance-one window (30,508 states) finds no detour, and that tiling has a cut. The other four were not examined further.
 
-**No local lemma.** Freeze every cell of a $4\times4$ window except the column over $Q_p$ and the cells its dominoes reach. Of the 99,680 column configurations, 4,192 have $m\ge1$ on the two sides of $Q_p$ parallel to the first axis and $m\le0$ on the other two. Up to a quarter turn this is the form of every strict extremum at $p$. Of these 2,784 can be pushed inside the column and 876 using the attached cells. The remaining **532** admit no detour at all inside the window. Since the frozen cells may be matched outward in a real box, a proof of the push property must use the continuation of these dominoes beyond any fixed radius.
+**Frozen configurations at a prescribed corner.** Freeze every cell of a $4\times4$ window except the column over $Q_p$ and the cells its dominoes reach. Of the 99,680 column configurations, 4,192 have $m\ge1$ on the two sides of $Q_p$ parallel to the first axis and $m\le0$ on the other two. Up to a quarter turn this is the form of every strict extremum at $p$. Of these 2,784 can be pushed inside the column and 876 using the attached cells. The remaining **532** admit no detour at all inside the window. This test does not allow the choice of a different corner as in Theorem 17.
 
 **Witnesses in every class.** The next table lists the height classes directly by Proposition 7, one clean tiling per class with every single-edge strand on floor zero. The class counts agree with the first table wherever both exist. Steep edges are tested with Propositions 11 and 11′. Each class without a witness steep edge is tested for cuts with Lemma 3 and Proposition 9, and every pair of its corners is tested with Proposition 8.
 
@@ -295,7 +299,101 @@ The 700 samples on the $8\times8$, $12\times12$ and $16\times16$ bases also coun
 
 **Adversarial search.** Simulated annealing over tilings of the $6\times6$, $6\times8$, $8\times8$ and $10\times10$ bases, 3,000,000 proposed moves per run, either minimized the number of middle-floor witnesses or maximized the number of bad sides minus the number of middle-floor dominoes. It found 291 distinct clean tilings without a middle-floor witness, all in classes with a cut. The difference never exceeded zero, and every class where it reached zero had a cut. On the $6\times6$ base such classes include some with a middle-floor witness. Four further runs of 2,000,000 moves on the $6\times6$, $4\times8$ and $6\times8$ bases minimized the number of witness steep edges of either kind and never reached a tiling without one.
 
+### A counterexample to Conjecture 13
+
+**Proposition 16.** On every rectangle of even area with both sides at least ten there is a cut-free height class with a nonplanar height and no witness pair.
+
+**Proof.** Start with the following $10\times10$ example. The first three columns give the floors of a clean tiling $T$, the fourth a planar target $P$. Rows run from $y=9$ to $y=0$. The letters `n` and `s` point along increasing and decreasing $y$, `>` and `<` along increasing and decreasing $x$, and `^` and `v` along increasing and decreasing floor number.
+
+```
+><><s^s><s  ^^^^^v^^^^  vvvvvsvvvv  ><><s><><s
+s><snsn^sn  ^^^^><sv^^  vvvvsn><vv  s><sns><sn
+n^^nsns^ns  ^vv><snv^^  vs><n><svv  nssnsn><ns
+><><nsn><n  ^><^sn^s^^  vnsv><vnvv  snnsn><><n
+^><><n><><  vs><n><ns^  ><ns><s><v  n><n><><><
+><><s><><^  ^ns><s><nv  v><n><ns><  ><><><s><s
+s><sns><><  ^^n^sn^><^  vvsv><vnsv  s><><snssn
+ns^nsns^^s  ^^vsn><vv^  vvn><s><nv  ns><snsnns
+sn^snsn><n  ^^vn><^^^^  vv><snvvvv  sn><nsn><n
+n><n^n><><  ^^^^v^^^^^  vvvvnvvvvv  n><><n><><
+```
+
+The middle domino from $(4,1)$ to $(5,1)$ has $m=-1$. Every internal grid line crosses an edge with $m\ne0$. For the two possible cuts between floors, the sets in Proposition 9 have isolated sites, the U-site $(3,3)$ and the W-site $(4,0)$. Thus the class is cut-free.
+
+Write $G$ for the height of $P$. The difference $H_T-G$ is $4$ at 14 corners, $-4$ at 14 corners and zero at the other 93. In each of the 28 squares where it differs, no site ends a single-edge strand and no two adjacent sites are both U or both W. The clean tiling admits no flip or trit changing the height there. Proposition 8 therefore rules out both pushes at every discrepancy. This refutes the push property for $G$, so Theorem 10 rules out every witness pair. [counterexample.py](counterexample.py) checks the data and also tests all pairs directly. It finds 38 lowerable and 37 raisable interior corners. There are 28 pushes toward the horizontal straight target and 29 toward the vertical one, counting corners.
+
+For the extension, take the final width even, exchanging axes if necessary. Add columns to the right up to that width, then rows at the top up to the required length. In the added region use the same planar dominoes in $P$ and on floor zero of $T$, with vertical dominoes above them. In the new columns pair consecutive rows starting at zero. In the new rows pair consecutive columns starting at zero.
+
+To remove the new cuts, make the following planar flips in both $P$ and floor zero.
+
+* Across the successive new column boundaries, starting between columns 9 and 10, flip two north-south dominoes to two east-west dominoes. Use rows $6,7$ and $8,9$ alternately, starting with $6,7$.
+* Across the successive new row boundaries, starting between rows 9 and 10, flip two east-west dominoes to two north-south dominoes. Use columns $0,1$ and $2,3$ alternately, starting with $0,1$.
+
+The first flip of each kind uses a common domino visible in the table. The squares are disjoint. The old grid lines still cross nonzero edges and the two isolated sites remain isolated. The flips change the two heights equally. All affected sites in the original square end single-edge strands before and after the changes, so none belongs to any of the 28 blocked squares. The difference is zero outside the original square. This proves the extension. $\square$
+
+### The straight target in every rectangle
+
+**Theorem 17 (computer-assisted).** Let $L$ be even and let $H_0$ be the height of the planar tiling pairing consecutive columns starting at zero. In every height class with $H\ne H_0$ there is a push toward $H_0$.
+
+**Corollary 18.** Every even-volume box with a side of length three is connected by flips and trits.
+
+**Proof of the corollary.** Take an even side as the width. Each application of Theorem 17 reduces $\sum_p |H(p)-H_0(p)|$ by four. When the sum reaches zero, Lemma 3 gives the same tiling in every case, with the straight planar tiling on floor zero and vertical dominoes above it. $\square$
+
+**Proof of Theorem 17.** Take a clean representative with single-edge strands on floor zero. Suppose $H\ne H_0$ and no push toward $H_0$ is possible. Put $\psi=(H-H_0)/4$. Extend to the whole plane by using the straight planar tiling on floor zero outside the box and vertical dominoes above it. This works since $L$ is even. Extend $\psi$ by zero. The difference equations still hold across the boundary, since neither matching crosses it. Every corner with nonzero discrepancy is interior to the old box. Its square and the single-edge strands meeting it are unchanged. By Proposition 8 the extension creates no push there.
+
+Choose the first corner $p$ in order of increasing $j$, then increasing $i$, among those maximizing $|\psi|$. Take a window of $14\times14$ sites with coordinates $0,\ldots,13$ in each direction. Translate the configuration so $p$ lies at one of
+$$
+(6,6),\quad (6,7),\quad (7,6),\quad (7,7).
+$$
+Choose the horizontal translation even, so the straight target stays the same. Choose the vertical translation even if $\psi(p)>0$ and odd otherwise. An odd vertical translation reverses the colors, so it negates both the discrepancy and every push sign. Thus in window coordinates $\psi(p)>0$ and there is still no push toward zero.
+
+Keep just the $13\times13$ interior corners. Put $K=\psi(p)$. At every such $q$ require
+$$
+-K\le\psi(q)\le K,\qquad \psi(q)<K\quad\text{if }q\text{ precedes }p.
+$$
+Every step changes $\psi$ by at most two, and every retained corner is within 14 steps of $p$. If $K>29$, subtract $K-29$ throughout the window. The new values lie between 1 and 29. This preserves the step equations, signs and required inequalities. So it suffices to use integers from $-29$ to $29$.
+
+**Moves used in the window.** A cell on the rim can be matched outward. Keep only dominoes wholly inside the window. Mark U-sites and W-sites by their vertical dominoes. Mark a site V if it is W or is an end of a floor-zero edge inside the window with two U-ends. All V-sites can be made W simultaneously by slides. Call an edge available on a floor if it is present there or can be obtained by one of the following merges.
+
+* Two U-ends give availability on floors one and two.
+* Two V-ends give availability on floors zero and one.
+
+At a square use the following sufficient conditions.
+
+1. Flip on an outer floor if two opposite edges are available there. For floor zero, any needed merges use V-ends. A present floor-zero domino required on the other side stays in place because the slides for the merge touch neither end of that domino. For floor two the merges use U-ends and need no slides.
+2. Flip on floor one if one edge is present there and its opposite available there, or if all four sites are U or all four are V. In the latter cases merge along the two opposite edges to be flipped. In the former case the present edge has central ends, untouched by the slides and merge.
+3. Use a trit if adjacent edges are present on an outer floor and the middle floor, and the fourth site can supply the vertical domino on those floors. Require V for floors zero and one, U for floors one and two. The outer edge touches a central site, so it cannot slide. Any slide needed at the fourth site leaves both edges in place.
+
+These tests can miss moves. Each move they report is possible in the class. If the outer domino being turned is east-west, the push sign is $s=(-1)^{i+j}$ at $(i,j)$. If it is north-south the sign is $-s$. A middle-floor flip has the opposite sign for the same initial direction. This follows by taking the change in $m$ on one side of the square.
+
+**Finite check.** [straight_window.py](straight_window.py) builds a Boolean formula for each position of $p$. There is a variable for each possible domino inside the window. Require at most one per cell and at least one off the rim. Forbid a horizontal domino repeated on consecutive floors and a floor-two edge joining two W-sites. The V and availability marks use only implications from their defining conditions. Taking exactly the stated marks satisfies these implications.
+
+Use a bit $B(q,k)$ for $\psi(q)\ge k$, for $-28\le k\le29$. Require monotonicity in $k$, $B(p,1)$, and the bounds above. For $k>0$, $\psi(q)\le-k$ implies $\psi(p)\ge k$, while $\psi(q)\ge k$ implies $\psi(p)\ge k$ or, for an earlier corner, $\psi(p)\ge k+1$.
+
+For each east or north step from $(i,j)$ crossing $e$, the increment of $\psi$ is respectively
+$$
+-s\,m(e),\qquad -s\big((i\bmod 2)-m(e)\big).
+$$
+For each possible pattern of dominoes on $e$, impose this increment $\delta$ from $a$ to $b$ by the implications $\psi(a)\ge k\Rightarrow\psi(b)\ge k+\delta$ and their counterparts with $a,b$ exchanged and $\delta$ negated. Thresholds at or below $-29$ are true and those above 29 false. Finally each sufficient condition for a push of sign $d$ implies $d\psi(q)\ge0$, since a push toward zero was assumed impossible.
+
+Thus a failure of Theorem 17 gives a satisfying assignment in at least one of four cases. Each formula is contradictory. The table gives the number of clauses added to derive the empty clause.
+
+| $p$ | Variables | Initial clauses | Derived clauses |
+|---|---:|---:|---:|
+| $(6,6)$ | 12,574 | 215,927 | 248 |
+| $(6,7)$ | 12,574 | 215,927 | 551 |
+| $(7,6)$ | 12,574 | 215,927 | 125 |
+| $(7,7)$ | 12,574 | 215,927 | 2,196 |
+
+The proof files contain signed integers. Each line gives a clause, a zero, then indices of earlier clauses, numbered from one starting with the initial formula. Assume every literal of the new clause false. In the indicated order, each cited clause with a single remaining literal forces that literal true. A cited clause with no remaining literal gives a contradiction. Thus the new clause follows. The checker requires a contradiction for every line and the empty clause at the end. This proves Theorem 17. $\square$
+
+The search used OR-Tools CP-SAT 9.15.6755. The proofs retain only the needed deductions and can be checked with the Python standard library. An earlier test with only a positive maximum, dropping the lower bound $-K$ on $\psi$, admitted a window at $(6,7)$. Such a partial matching need not extend to a box. Choosing an absolute maximum supplies the missing bound.
+
+As a separate test, [straight_check.py](straight_check.py) checks the step equations and compares the move conditions with Proposition 8 at all 8,406 corners of the 1,401 classes on $4\times3$ and all 307,008 corners of the 34,112 classes on $4\times4$. Every predicted push is valid. The tests omit 208 and 13,852 push directions respectively, but still find a push toward the straight target whenever the discrepancy is nonzero.
+
 ### Reproduction
+
+* Run `python straight_window.py` to verify Theorem 17 using [straight66.txt.gz](straight66.txt.gz), [straight67.txt.gz](straight67.txt.gz), [straight76.txt.gz](straight76.txt.gz) and [straight77.txt.gz](straight77.txt.gz) alongside the script. Run `python straight_check.py 4 3` and `python straight_check.py 4 4` for the small-base comparison. Run `python counterexample.py` to verify Proposition 16 on the original base. Use Python with assertions enabled.
 
 * [height3.rs](height3.rs) is a standalone Rust program. Compile it with `rustc -O height3.rs -o height3.exe`. It enumerates the tilings of $L\times M\times3$, computes $H$, and has two modes. `height3 L M` tests every strict local extremum of every tiling and prints the counts quoted under "A fixed corner is not enough". `height3 L M fibre` partitions the tilings into height classes and tests the push property for every planar target, giving the first table. On one core the $4\times4$ base takes about 25 minutes in the first mode and 12 minutes in the second.
 * [detour.py](detour.py) and [random_test.py](random_test.py) run the window searches. `python random_test.py L M samples seed 2` prints the radius counts.
@@ -307,10 +405,8 @@ The 700 samples on the $8\times8$, $12\times12$ and $16\times16$ bases also coun
 
 ## 8. What remains
 
-Theorem 10 turns the push property into the existence of a witness pair, a statement about $H$ and the corners that can be pushed. By Proposition 7 a height class is the matching $m$ together with the floors of its longer strands, and by Proposition 8 whether a corner can be pushed is decided in the column over its square. In every class computed so far a witness pair exists within distance two. Usually a single steep edge is one, and Propositions 11 and 11′ decide that from the edge and its neighbours.
+Theorem 17 settles the straight-target case of Theorem 5. Proposition 16 shows why requiring a push toward every planar target is too strong, even for classes without cuts. The obstruction at a prescribed corner in Section 7 is compatible with Theorem 17. The proof uses the global maximum of the absolute discrepancy and allows a push elsewhere in its window.
 
-The data suggest three directions.
+It remains to find a proof of the straight-target result without the finite calculation. The all-central case of the witness-pair question also remains open. The counterexample uses noncentral sites. When all sites are central, the question concerns three planar tilings whose middle one shares no domino with the other two.
 
-1. **Bounded distance.** Does every class with a nonplanar height have a witness pair within distance two? Theorem 14 proves this when a side of $D$ has length at most five, and the $4\times6$ classes of Section 6 show that distance one is not enough. The search behind Theorem 14 grows too fast to reach new boxes, so a proof for all bases would need a criterion like Propositions 11 and 11′ for corners two steps apart. The section also shows why such pairs appear: where steep edges meet end to end, the shared corner cannot move.
-2. **Extremal choice.** The planar argument of Section 3 pushes a corner that maximizes $H-G$. Choosing the steep edge with the highest upper end, or a pair maximizing $H(a)-H(b)-d(b,a)$, fails in a few classes (Section 7), so a proof must choose more carefully.
-3. **Counting.** On small bases the bad sides of middle-floor dominoes never outnumber the dominoes, and random and adversarial searches found no exception. The $3\times8$ and $4\times6$ classes show that a counting argument must also include edges of $M_0\cap M_2$ and pairs two steps apart. When every site is central, a side of a middle-floor domino is good exactly when its square is flippable in one of the three floor tilings. So the simplest case is a statement about three planar tilings whose middle one shares no edge with the other two.
+For boxes with all three sides greater than three the general connectivity question remains open here.
