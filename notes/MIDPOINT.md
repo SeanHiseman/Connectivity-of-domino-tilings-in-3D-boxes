@@ -28,7 +28,7 @@ Let $S$ be the set of sites carrying a vertical domino through the midpoint. Rem
 $$
 W_h(S)=(D\times\{0,\ldots,h-1\})\setminus(S\times\{h-1\}).
 $$
-Read each half from its outside face towards the midpoint. Use the reduction of [the vertical-flip normal form](AXIS.md), deleting repeated horizontal edges that are consecutive in both their endpoint columns. In the reduced half let $F(X)$ be the horizontal dominoes in the last floor in the earliest placement. Equivalently they end chains of $h$ overlapping horizontal dominoes, one per floor. Define $F(Y)$ similarly. The half calculation is valid with the missing top sites. Each column stops after $h$ or $h-1$ cells, and the slides and cancellations use only the intervals up to actual occurrences. Moving events earlier leaves an even gap to the end in each column.
+Read each half from its outside face towards the midpoint. Use the reduction of [the vertical-flip normal form](../notes/AXIS.md), deleting repeated horizontal edges that are consecutive in both their endpoint columns. In the reduced half let $F(X)$ be the horizontal dominoes in the last floor in the earliest placement. Equivalently they end chains of $h$ overlapping horizontal dominoes, one per floor. Define $F(Y)$ similarly. The half calculation is valid with the missing top sites. Each column stops after $h$ or $h-1$ cells, and the slides and cancellations use only the intervals up to actual occurrences. Moving events earlier leaves an even gap to the end in each column.
 
 **Theorem 1.** The minimum of $c$ using just vertical flips, including flips across the midpoint, is the number of conflicts between $F(X)$ and $F(Y)$. The locations and both horizontal partners of these conflicts are forced. For $h\ge2$, zero minimum is equivalent to being able to empty two consecutive end floors of horizontal dominoes by vertical flips.
 
@@ -42,7 +42,7 @@ The conclusion at zero is a cut. The rest of the box may still require horizonta
 
 **Corollary 2.** The general connectivity conjecture is equivalent to the following descent statement for boxes with all sides at least three. For a chosen even axis, from each tiling with $c>0$ one can reach some tiling with smaller $c$ by flips and trits. Intermediate values may rise.
 
-**Proof.** Connectivity gives a path to the straight tiling along the chosen axis. In the other direction descend to zero and apply Theorem 1. The resulting cut reduces volume. Apply [the induction and base cases](PC4168.md#1-a-reduction-allowing-all-three-axes). $\square$
+**Proof.** Connectivity gives a path to the straight tiling along the chosen axis. In the other direction descend to zero and apply Theorem 1. The resulting cut reduces volume. Apply [the induction and base cases](../notes/PC4168.md#1-a-reduction-allowing-all-three-axes). $\square$
 
 For the remainder suppose we are minimizing $c$ in a component, and $c>0$. Every actual conflict must be forced in the sense of Theorem 1, since reducing the halves can only retain a subset of the terminal edges. A common horizontal pair on the central floors may be flipped to a midpoint crossing pair without changing $c$.
 
@@ -109,7 +109,7 @@ Apply Lemma 5 with $u=11$, $v=21$ and $t=(0,1)$. The four moves leave $P=\{21\!-
 
 Write $X*Y$ for the tiling obtained by reflecting $Y$ back and joining the two halves at $S$. In particular $X*X$ reduces to the all-vertical tiling by vertical flips alone. Its list of horizontal edges can be read as a word followed by its reverse, so successive cancellations erase the whole word.
 
-Let $b(X,Y)$ be 0 if $X*Y$ reaches the vertical tiling and 1 otherwise. It is symmetric by reflection, with zero diagonal. Join two half tilings by an **abstract exchange** if they differ on one chordless alternating cycle in $W_h(S)$. This comparison graph is connected. Split the symmetric difference into cycles, then split chords using the path argument of [Lemma 2 in CYCLES.md](CYCLES.md#1-eliminating-the-outside-tiling). Long exchanges are used to compare tilings, without being assumed legal moves.
+Let $b(X,Y)$ be 0 if $X*Y$ reaches the vertical tiling and 1 otherwise. It is symmetric by reflection, with zero diagonal. Join two half tilings by an **abstract exchange** if they differ on one chordless alternating cycle in $W_h(S)$. This comparison graph is connected. Split the symmetric difference into cycles, then split chords using the path argument of [Lemma 2 in CYCLES.md](../notes/CYCLES.md#1-eliminating-the-outside-tiling). Long exchanges are used to compare tilings, without being assumed legal moves.
 
 **Theorem 6.** For a fixed even axis, failure of connectivity forces two disjoint chordless cycles of length at least eight, one wholly in each half, on which the mixed difference of the indicator of failure is nonzero. More precisely, for some $S$ there are neighboring half tilings $X_0,X_1$ and neighboring half tilings $Y_0,Y_1$ in the comparison graph such that their table $(b(X_i,Y_j))_{i,j=0,1}$, after choosing the order, is one of
 $$

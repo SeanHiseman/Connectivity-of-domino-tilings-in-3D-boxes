@@ -13,7 +13,7 @@ A stronger bound uses the matching deficiencies in the individual parts. The pro
 * A single cycle in a coordinate plane, of any length, cannot carry a nonzero difference independent of the complement. The same holds for **every eight-cycle**, including skew ones. In particular, a failure of connectivity across an eight-cycle would force a nonzero interaction with at least one other disjoint cycle.
 * Connectivity is equivalent to a test in which one chooses a single complementary tiling for each family of disjoint chordless cycles. We prove the test in **every box** for families on at most seventeen vertices. These include single chordless cycles through length sixteen and pairs of eight-cycles.
 
-Sections 1–5 are deductive. For base cases we use the known one- and two-floor connectivity results and the previously verified families from [Cuts in domino tilings of three-dimensional boxes](PC4168.md). Section 6 gives a new finite verification with a proof checker.
+Sections 1–5 are deductive. For base cases we use the known one- and two-floor connectivity results and the previously verified families from [Cuts in domino tilings of three-dimensional boxes](../notes/PC4168.md). Section 6 gives a new finite verification with a proof checker.
 
 ## 1. Eliminating the outside tiling
 
@@ -52,7 +52,7 @@ A box has **property $P_s$** if some invariant has a witness on at most $s$ vert
 
 **Proof.** Suppose that $k$ of the $r$ cycles are in $A$. Choose the two complementary tilings in condition 3, which is legitimate by Lemma 1. For a tiling of $A$, extend it by the chosen exterior and sum $f$ with alternating signs over the $r-k$ cycles outside $A$. This defines a function $g$ on all tilings of $A$, invariant under moves there. Each difference of $g$ on $k+1$ disjoint cycles is a difference of $f$ on $r+1$ cycles, hence zero. Its difference on the original $k$ cycles in $A$ is the nonzero witness. Thus $g$ has order exactly $k$, giving property $P_s$ in $A$. $\square$
 
-The lemma applies in particular to a smallest counterexample to connectivity. In that case a fixed cut would also suffice by [the ordinary induction on volume](PC4168.md#1-a-reduction-allowing-all-three-axes). The signed sum lets us instead minimize volume with a prescribed support budget.
+The lemma applies in particular to a smallest counterexample to connectivity. In that case a fixed cut would also suffice by [the ordinary induction on volume](../notes/PC4168.md#1-a-reduction-allowing-all-three-axes). The signed sum lets us instead minimize volume with a prescribed support budget.
 
 ## 3. A bound in every direction
 
@@ -160,7 +160,7 @@ In particular testing statement 2 through a given support budget has a finite ra
 
 **Theorem 11 (computer-assisted).** In every even-volume box, every admissible family on at most seventeen sites has a favorable complementary tiling. This includes every single chordless cycle of length $8,10,12,14,16$ and every pair of vertex-disjoint chordless eight-cycles with tileable complement.
 
-**Reduction.** Suppose the theorem fails and choose a smallest-volume failing box. The two sides of the calculation are the cycle positions and the six distances from their bounding box to the faces of the actual box. Lemma 10 bounds every side. We can exclude boxes known to be connected, including the seven families of [the earlier paper](PC4168.md), once we know the complement tiles. A family contained in one plane is settled by Proposition 6.
+**Reduction.** Suppose the theorem fails and choose a smallest-volume failing box. The two sides of the calculation are the cycle positions and the six distances from their bounding box to the faces of the actual box. Lemma 10 bounds every side. We can exclude boxes known to be connected, including the seven families of [the earlier paper](../notes/PC4168.md), once we know the complement tiles. A family contained in one plane is settled by Proposition 6.
 
 For two eight-cycles we also have a bound on their relative offsets. Suppose that in some projection the last site of one and first site of the other differ by at least four. There are at least three empty planes between them. Choose a cut leaving at least one of those planes on each side. There are at least two consecutive choices, so when the transverse area is odd we can use an even cut position. Both boxes have even volume.
 
@@ -186,13 +186,13 @@ In both tiling cases **every strictly larger box in the branch is also excluded*
 
 ### Reproduction and proof checking
 
-Run the following command from this directory with Python 3. It uses only the standard library.
+Run the following command from `code/cycles` with Python 3. It uses only the standard library.
 
 ~~~powershell
 python -B cycle_check.py
 ~~~
 
-[cycle_cert.py](cycle_cert.py) proposes either a Hall set or a list of dominoes with a proposed cut or connected base case. It uses an alternating-path search on integer site labels. [cycle_check.py](cycle_check.py) generates the shapes and boxes and checks the certificates in ordinary triples of coordinates. It independently constructs the neighbors of a proposed Hall set, checks its color and membership, and chooses the branches itself. For a proposed matching it removes both sites of each unit edge from a fresh set of required sites and requires the remaining set to be empty. It also checks all cut conditions or the previously established dimensions. The search procedure's choice of augmenting paths, its integer encoding and its claims about matchability are not assumptions of the proof.
+[cycle_cert.py](../code/cycles/cycle_cert.py) proposes either a Hall set or a list of dominoes with a proposed cut or connected base case. It uses an alternating-path search on integer site labels. [cycle_check.py](../code/cycles/cycle_check.py) generates the shapes and boxes and checks the certificates in ordinary triples of coordinates. It independently constructs the neighbors of a proposed Hall set, checks its color and membership, and chooses the branches itself. For a proposed matching it removes both sites of each unit edge from a fresh set of required sites and requires the remaining set to be empty. It also checks all cut conditions or the previously established dimensions. The search procedure's choice of augmenting paths, its integer encoding and its claims about matchability are not assumptions of the proof.
 
 The run completed on the following shape lists. The counts describe the search before the planar case is skipped. Only exhaustion with valid certificates is used.
 

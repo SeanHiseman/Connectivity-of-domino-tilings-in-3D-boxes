@@ -8,7 +8,7 @@ n\ge 4w+2h+2,
 $$
 then flips and trits supported in the band give a cut perpendicular to the length direction. No conditions on the dominoes entering either end are needed. In particular the original band may be strictly inside the box.
 
-The [side-face criterion](BOUNDARY.md#5-cutting-a-whole-side-face) works with a shorter band when one end is a box face. The difficulty inside the box is that an individual pair can carry a nonzero signed flow through every row of the band. We straighten these flows, distribute them over the width and cancel them across floor pairs. The intermediate moves may introduce dominoes between different pairs. [Theorem 12](#6-a-bound-in-terms-of-the-signed-flow) replaces the height term by a quantity measured on a single interface and gives a complementary lower bound.
+The [side-face criterion](../notes/BOUNDARY.md#5-cutting-a-whole-side-face) works with a shorter band when one end is a box face. The difficulty inside the box is that an individual pair can carry a nonzero signed flow through every row of the band. We straighten these flows, distribute them over the width and cancel them across floor pairs. The intermediate moves may introduce dominoes between different pairs. [Theorem 12](#6-a-bound-in-terms-of-the-signed-flow) replaces the height term by a quantity measured on a single interface and gives a complementary lower bound.
 
 ## 1. Heights with two open ends
 
@@ -16,7 +16,7 @@ Consider a single pair of floors on a $w\times n$ rectangle, with $n\ge 2$. Use 
 
 Orient all dominoes in the box from black to white in the three-dimensional checkerboard coloring. This gives opposite planar conventions on the two floors. Project the horizontal dominoes to signed arrows, and flip aligned copies to vertical dominoes within the pair. We call this cleanup. The site's two cells then either form a vertical pair, support two arrows of opposite incidences, or support one arrow when one cell is missing.
 
-Use [the face heights and separate exterior values](BOUNDARY.md#1-boundary-values-of-the-signed-height). Index faces by their southwest sites, so internal faces have indices $1\le x<w$, $1\le y<n$. Exterior squares along the four sides have $x=0,w$ or $y=0,n$, excluding the diagonal corners. Given a tiling, its signed flow along each edge is the height on the left minus the height on the right. The exterior values $g$ are prescribed by the missing cells up to a common constant. Set the west values to zero. The east values are a constant $c$, since there are no missing cells along these sides except possibly at the corners. In this convention the total signed northward flow across every row interface in the pair is $-c$, by telescoping from west to east.
+Use [the face heights and separate exterior values](../notes/BOUNDARY.md#1-boundary-values-of-the-signed-height). Index faces by their southwest sites, so internal faces have indices $1\le x<w$, $1\le y<n$. Exterior squares along the four sides have $x=0,w$ or $y=0,n$, excluding the diagonal corners. Given a tiling, its signed flow along each edge is the height on the left minus the height on the right. The exterior values $g$ are prescribed by the missing cells up to a common constant. Set the west values to zero. The east values are a constant $c$, since there are no missing cells along these sides except possibly at the corners. In this convention the total signed northward flow across every row interface in the pair is $-c$, by telescoping from west to east.
 
 The following facts will be used throughout.
 
@@ -146,7 +146,7 @@ Every cell of these rows is paired vertically within its floor pair. There is a 
 
 ## 5. Moving obstructions out of an interior interval
 
-One can test the clean band condition over an entire component of flips in planes containing the length direction. Read the rows in increasing order from south to north as levels of the [vertical-flip normal form](AXIS.md#1-a-normal-form-at-fixed-box-height), with base $w\times 2h$. Use one-based row indices. A forbidden event here means a horizontal edge of that trace across two different floor pairs, that is, from height $2i-1$ to $2i$ in zero-based floor coordinates.
+One can test the clean band condition over an entire component of flips in planes containing the length direction. Read the rows in increasing order from south to north as levels of the [vertical-flip normal form](../notes/AXIS.md#1-a-normal-form-at-fixed-box-height), with base $w\times 2h$. Use one-based row indices. A forbidden event here means a horizontal edge of that trace across two different floor pairs, that is, from height $2i-1$ to $2i$ in zero-based floor coordinates.
 
 For an occurrence $e$ of the reduced trace let $d(e)$ and $u(e)$ be the longest predecessor and successor chain lengths, respectively, including $e$. Its earliest and latest rows are
 $$
@@ -167,7 +167,7 @@ This mixed placement is accessible. Starting at the earliest placement, move the
 
 **Corollary 11.** In a smallest disconnected box choose a component missing the straight tilings and any coordinates with height $2h$. Put $n=4w+2h+2$. In the reduced trace of **every** tiling in this component, each interval of $n$ rows contains the entire possible row range of a forbidden occurrence. That occurrence lies on an overlapping chain of length at least $l-n+1$. There are at least $\lfloor l/n\rfloor$ distinct such occurrences.
 
-**Proof.** Otherwise Proposition 10 and Theorem 1 give a cut, contradicting [volume induction](PC4168.md#1-a-reduction-allowing-all-three-axes). Concatenating the two chains through an occurrence gives length $d(e)+u(e)-1=l-(b(e)-a(e))\ge l-n+1$. Use disjoint intervals to count distinct occurrences. $\square$
+**Proof.** Otherwise Proposition 10 and Theorem 1 give a cut, contradicting [volume induction](../notes/PC4168.md#1-a-reduction-allowing-all-three-axes). Concatenating the two chains through an occurrence gives length $d(e)+u(e)-1=l-(b(e)-a(e))\ge l-n+1$. Use disjoint intervals to count distinct occurrences. $\square$
 
 This conclusion controls interior intervals as well as ends. It does not exclude configurations with unavoidable crossings throughout the box.
 

@@ -2,22 +2,34 @@
 
 A domino covers two face-adjacent cells. A flip switches two dominoes in a square. A trit switches three mutually perpendicular dominoes in a unit grid cube. Do these moves connect all tilings of every rectangular box of even volume?
 
-**The general question remains open here.** The following results give connected families, obstructions to local methods, and necessary conditions for a counterexample.
+**Every even-volume box with a side of length three is connected.** The proof is written up in [paper/connectivity-3xMxN.pdf](paper/connectivity-3xMxN.pdf). The general question remains open. The following results give connected families, obstructions to local methods, and necessary conditions for a counterexample.
 
 ## Connectivity and cuts
 
-* [Cuts in domino tilings of three-dimensional boxes](PC4168.md) proves connectivity for every even-volume box with two side lengths equal to one of $(3,3),(3,4),(4,4),(3,5),(3,6),(4,5),(3,7)$. The third side is unrestricted. No single window height works for every rectangular base.
-* [Independent boundary holes](WINDOWS.md) gives frozen windows, explicit escapes after attaching a floor, and a box tiling where reaching a cut requires an initial increase in the vertical domino count.
-* [Sparse interior floors](MIDDLE.md) proves connectivity to a parallel tiling in height three with at most six horizontal dominoes on the middle floor. It also proves cut criteria for arbitrarily many separated groups in taller boxes.
+* [Cuts in domino tilings of three-dimensional boxes](notes/PC4168.md) proves connectivity for every even-volume box with two side lengths equal to one of $(3,3),(3,4),(4,4),(3,5),(3,6),(4,5),(3,7)$. The third side is unrestricted. No single window height works for every rectangular base.
+* [Independent boundary holes](notes/WINDOWS.md) gives frozen windows, explicit escapes after attaching a floor, and a box tiling where reaching a cut requires an initial increase in the vertical domino count.
+* [Sparse interior floors](notes/MIDDLE.md) proves connectivity to a parallel tiling in height three with at most six horizontal dominoes on the middle floor. It also proves cut criteria for arbitrarily many separated groups in taller boxes.
 
 ## Results for unbounded dimensions
 
-* [End-floor reachability](AXIS.md) classifies the components under flips in planes containing one chosen axis and gives a matching criterion for reaching an end cut.
-* [Spanning chains](CHAINS.md) gives an invariant for flips in one direction and a minimum cut algorithm for optimizing the number of chains by rearranging one floor.
-* [Two floors with missing boundary cells](BOUNDARY.md) proves connectivity for arbitrary omissions along one side, with at most one missing cell at each site. It also gives a criterion for cutting off a side face in a box of arbitrary even height.
-* [Interior bands](STRIPS.md) proves that a band of $4w+2h+2$ consecutive rows in a $w\times l\times 2h$ box gives a reachable cut if no domino in the band crosses between different pairs of floors. It also proves connectivity for two floors with missing cells on opposite ends when the length is at least twice the width, with at most one missing cell per site. [The flow bound](STRIPS.md#6-a-bound-in-terms-of-the-signed-flow) shows why the required length can grow linearly with height when the exterior is fixed.
-* [Alternating cycles](CYCLES.md) reduces connectivity to a condition on families of disjoint chordless cycles with a freely chosen complementary tiling. The condition holds for families on at most seventeen sites in every box.
-* [A height function for boxes with a side of length three](HEIGHT3.md) proves connectivity for **every even-volume $3\times M\times N$ box**. The alternating sum of the three floor heights can always be moved toward one straight planar target. The [proof](HEIGHT3.md#the-straight-target-in-every-rectangle) reduces all sizes to four windows of $14\times14$ sites. Run `python straight_window.py` to check the four certificates. The stronger witness-pair conjecture for arbitrary planar targets [fails even in cut-free classes](HEIGHT3.md#a-counterexample-to-conjecture-13) on every even-area base with both sides at least ten. The 2025 survey of Klivans and Saldanha lists connectivity of boxes as open, and we know of no earlier result for a side of length three.
-* [Midpoint conflicts](MIDPOINT.md) characterizes the obstruction from winding at fixed common holes and gives a cut with a single common hole. In every $3\times M\times 2h$ box with $h\ge2$, each component has a minimum-conflict representative whose projection has only paths, monotone along the strip after removing their endpoints.
+* [End-floor reachability](notes/AXIS.md) classifies the components under flips in planes containing one chosen axis and gives a matching criterion for reaching an end cut.
+* [Spanning chains](notes/CHAINS.md) gives an invariant for flips in one direction and a minimum cut algorithm for optimizing the number of chains by rearranging one floor.
+* [Two floors with missing boundary cells](notes/BOUNDARY.md) proves connectivity for arbitrary omissions along one side, with at most one missing cell at each site. It also gives a criterion for cutting off a side face in a box of arbitrary even height.
+* [Interior bands](notes/STRIPS.md) proves that a band of $4w+2h+2$ consecutive rows in a $w\times l\times 2h$ box gives a reachable cut if no domino in the band crosses between different pairs of floors. It also proves connectivity for two floors with missing cells on opposite ends when the length is at least twice the width, with at most one missing cell per site. [The flow bound](notes/STRIPS.md#6-a-bound-in-terms-of-the-signed-flow) shows why the required length can grow linearly with height when the exterior is fixed.
+* [Alternating cycles](notes/CYCLES.md) reduces connectivity to a condition on families of disjoint chordless cycles with a freely chosen complementary tiling. The condition holds for families on at most seventeen sites in every box.
+* [A height function for boxes with a side of length three](notes/HEIGHT3.md) proves connectivity for **every even-volume $3\times M\times N$ box**. The alternating sum of the three floor heights can always be moved toward one straight planar target. The [proof](notes/HEIGHT3.md#the-straight-target-in-every-rectangle) reduces all sizes to four windows of $14\times14$ sites. Run `python straight_window.py` in `code/height3` to check the four certificates. The stronger witness-pair conjecture for arbitrary planar targets [fails even in cut-free classes](notes/HEIGHT3.md#a-counterexample-to-conjecture-13) on every even-area base with both sides at least ten. The 2025 survey of Klivans and Saldanha lists connectivity of boxes as open, and we know of no earlier result for a side of length three. See [references](references/README.md) for related work.
+* [Midpoint conflicts](notes/MIDPOINT.md) characterizes the obstruction from winding at fixed common holes and gives a cut with a single common hole. In every $3\times M\times 2h$ box with $h\ge2$, each component has a minimum-conflict representative whose projection has only paths, monotone along the strip after removing their endpoints.
 
 The proofs identify the finite computations they use. The accompanying certificates and independent checks include the local rematching verifier from the [original box-dimer repository](https://github.com/SeanHiseman/box-dimer-flip-trit/tree/f45396e565ac995968fabeba32c08b81d3e7fe84).
+
+## Layout
+
+* `paper/`: the PDF proof for boxes with a side of length three, its HTML source and `build.py`, which prints it with headless Chrome or Edge.
+* `notes/`: the notes linked above.
+* `code/height3/`: the programs and certificates for [HEIGHT3](notes/HEIGHT3.md), including `straight_window.py`, the checker for the proof.
+* `code/cuts/`: the Rust and Python programs for [PC4168](notes/PC4168.md), [WINDOWS](notes/WINDOWS.md) and [AXIS](notes/AXIS.md).
+* `code/middle/`: the Rust programs for [MIDDLE](notes/MIDDLE.md).
+* `code/cycles/`: the programs for [CYCLES](notes/CYCLES.md).
+* `references/`: notes on related papers by others. The papers themselves are kept in `references/papers/` locally and are not in the repository.
+
+Each note says from which folder to run its programs.

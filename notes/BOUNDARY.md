@@ -100,7 +100,7 @@ In the second case each missing site has the majority color of $D$. This uses th
 
 **Proof.** For the one-side case the second floor can be tiled by restricting a Hamiltonian cycle of $D$ to the remaining sites. Its boundary sites occur in their cyclic order, up to reversal. Indeed a simple cycle drawn inside a rectangle cannot visit four boundary points in a crossing order, since the two disjoint arcs joining alternating points of the boundary would have to meet. Thus consecutive removed sites around the cycle have opposite colors, including the last and first, and every remaining interval has even order. The intact first floor tiles separately. Apply Theorem 1. The two-site case on arbitrary sides is Corollary 5. $\square$
 
-In particular in a smallest disconnected box every component missing the straight tilings avoids these configurations at either end along **every** axis with even cross-sectional area, by [the induction on volume](PC4168.md#1-a-reduction-allowing-all-three-axes). The argument for the two floors fixes all outward dominoes. Arbitrary interior missing sites are outside its scope.
+In particular in a smallest disconnected box every component missing the straight tilings avoids these configurations at either end along **every** axis with even cross-sectional area, by [the induction on volume](../notes/PC4168.md#1-a-reduction-allowing-all-three-axes). The argument for the two floors fixes all outward dominoes. Arbitrary interior missing sites are outside its scope.
 
 ## 5. Cutting a whole side face
 
@@ -134,7 +134,7 @@ In particular a clean band is required only near the chosen end. No pair of floo
 
 ### Detecting such a band after flips
 
-There is an exact test for reaching the uniform band hypothesis by flips in planes containing the **row direction**. Read the rows from north to south as the levels of [the vertical-flip normal form](AXIS.md#1-a-normal-form-at-fixed-box-height), using the $w\times 2h$ rectangle as base. In this trace call an edge forbidden if it connects consecutive $2h$ coordinates $2i-1,2i$ for some $1\le i<h$. These are precisely the edges going from one floor pair to another.
+There is an exact test for reaching the uniform band hypothesis by flips in planes containing the **row direction**. Read the rows from north to south as the levels of [the vertical-flip normal form](../notes/AXIS.md#1-a-normal-form-at-fixed-box-height), using the $w\times 2h$ rectangle as base. In this trace call an edge forbidden if it connects consecutive $2h$ coordinates $2i-1,2i$ for some $1\le i<h$. These are precisely the edges going from one floor pair to another.
 
 **Corollary 9.** A south band of depth $r\le l$ without such crossings is attainable by these flips exactly when every forbidden event in the reduced trace has longest predecessor chain, including itself, of length at most $l-r$.
 

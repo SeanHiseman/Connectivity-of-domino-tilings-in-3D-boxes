@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Fix a coordinate direction and allow every square flip whose plane contains it. We give a normal form for the resulting components of box tilings. It yields an exact planar matching test for removing an end floor, with no bound on the size of the box. In particular, it detects which horizontal dominoes are forced throughout the component. A second matching test handles flips confined to one interface. Applied to the [12 by 14 by 3 example](WINDOWS.md#5-a-full-box-requiring-an-initial-increase), the latter gives a cut in 62 flips and determines the smallest possible peak vertical count among all paths to any cut. We finish with a reduction for the unrestricted problem. The remaining question concerns changing the normal form by trits and transverse flips.
+Fix a coordinate direction and allow every square flip whose plane contains it. We give a normal form for the resulting components of box tilings. It yields an exact planar matching test for removing an end floor, with no bound on the size of the box. In particular, it detects which horizontal dominoes are forced throughout the component. A second matching test handles flips confined to one interface. Applied to the [12 by 14 by 3 example](../notes/WINDOWS.md#5-a-full-box-requiring-an-initial-increase), the latter gives a cut in 62 flips and determines the smallest possible peak vertical count among all paths to any cut. We finish with a reduction for the unrestricted problem. The remaining question concerns changing the normal form by trits and transverse flips.
 
 ## 1. A normal form at fixed box height
 
@@ -74,11 +74,11 @@ In particular independent crossings alone give only a maximal matching. At a min
 
 ### The 12 by 14 by 3 box
 
-Start with [barrier.txt](barrier.txt) and choose the upper interface. There are 40 crossings there and 54 paired edges, giving $|V|=148$. [interface_check.py](interface_check.py) supplies 20 vertex-disjoint augmenting paths. Nineteen have length three, and one has length five. Their 62 flips reach an upper cut while the number of vertical dominoes starts at 48, peaks at 50 and ends at 8.
+Start with [barrier.txt](../code/cuts/barrier.txt) and choose the upper interface. There are 40 crossings there and 54 paired edges, giving $|V|=148$. [interface_check.py](../code/cuts/interface_check.py) supplies 20 vertex-disjoint augmenting paths. Nineteen have length three, and one has length five. Their 62 flips reach an upper cut while the number of vertical dominoes starts at 48, peaks at 50 and ends at 8.
 
 Two optimality statements have different scopes.
 
-* **Peak count, all elementary moves.** Every first flip or trit increases the count by two, by [the earlier certificate](WINDOWS.md#5-a-full-box-requiring-an-initial-increase). There is no initial cut. Thus 50 is the smallest possible peak on any path to any cut.
+* **Peak count, all elementary moves.** Every first flip or trit increases the count by two, by [the earlier certificate](../notes/WINDOWS.md#5-a-full-box-requiring-an-initial-increase). There is no initial cut. Thus 50 is the smallest possible peak on any path to any cut.
 * **Length, only flips across the upper interface.** A final perfect matching has 74 edges. If $k$ old edges are missing from it, at least $k$ deletions and $20+k$ insertions are required. In the symmetric difference the 40 originally unmatched vertices are the ends of 20 augmenting paths. No path has length one since those sites are independent. If $k\le20$, all paths must have length three. Yet both sites 102 and 126 require 116 as the other endpoint of any length-three augmentation, impossible for disjoint paths. Thus $k\ge21$ and the lower bound is 62. The site index is $x+12y$.
 
 For comparison, Theorem 4 permits vertical flips at every level of the chosen direction. The face tests for the same tiling give the following results. The two ends in a row are tested separately.
@@ -110,7 +110,7 @@ The middle two floors admit no move when $A,B$ are fixed. Neither floor contains
 
 ## 4. The remaining obstruction for an arbitrary box
 
-Take a minimum-volume counterexample and a component containing no cut, using [the induction on volume](PC4168.md#1-a-reduction-allowing-all-three-axes). Every side has length at least three. For every tiling of this component, simultaneously in all three directions, the following are necessary.
+Take a minimum-volume counterexample and a component containing no cut, using [the induction on volume](../notes/PC4168.md#1-a-reduction-allowing-all-three-axes). Every side has length at least three. For every tiling of this component, simultaneously in all three directions, the following are necessary.
 
 1. The reduced trace has full height. In particular there is a chain of overlapping projected horizontal dominoes spanning every floor, forced under all vertical flips for that direction.
 2. At **every** even-area end face the critical matching is nonextendible to a planar perfect matching. More explicitly, its free graph has equally many sites of each color and contains a set of one color with strictly fewer neighbors than sites in the set. This follows by the bipartite matching criterion. The deficiency is at least two. Every even-volume box has at least two axes with even transverse area.
@@ -121,7 +121,7 @@ This yields an equivalent goal for the general proof. In every box with all side
 
 ## Verification
 
-The results of Sections 1 and 2 and the general part of Section 3 are deductive. For the numerical example and finite checks run in this directory with standard Python and assertions enabled
+The results of Sections 1 and 2 and the general part of Section 3 are deductive. For the numerical example and finite checks run in `code/cuts` with standard Python and assertions enabled
 
 ~~~powershell
 python -B barrier.py

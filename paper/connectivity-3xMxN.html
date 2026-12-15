@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Domino tilings of boxes with a side of length three are connected by flips and trits</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+// Render the math, then keep punctuation that follows a formula on the same line.
+function typeset() {
+  renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+  for (const k of document.querySelectorAll('.katex')) {
+    const t = k.nextSibling, m = t && t.nodeType === 3 && t.data.match(/^[,.;:)]+/);
+    if (!m) continue;
+    const w = document.createElement('span');
+    w.style.whiteSpace = 'nowrap';
+    k.parentNode.insertBefore(w, k);
+    w.append(k, m[0]);
+    t.data = t.data.slice(m[0].length);
+  }
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="typeset()"></script>
+<style>
+@page { size: A4; margin: 24mm 26mm 24mm 26mm; }
+body { font-family: KaTeX_Main, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.42; text-align: justify; hyphens: auto; margin: 0; }
+.katex { font-size: 1.08em; }
+h1 { font-size: 16.5pt; text-align: center; font-weight: bold; line-height: 1.25; margin: 0 0 10pt; }
+.author { text-align: center; margin: 0; }
+.date { text-align: center; margin: 2pt 0 14pt; font-size: 9.5pt; }
+.abstract { margin: 0 8mm 14pt; font-size: 9.5pt; }
+h2 { font-size: 12pt; margin: 16pt 0 5pt; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+.env { margin: 7pt 0; }
+.env > b:first-child, .env > p:first-child > b:first-child { font-weight: bold; }
+.thm p { font-style: italic; }
+.thm p .katex, .thm li .katex { font-style: normal; }
+.thm li { font-style: italic; }
+.proof { margin: 4pt 0 8pt; }
+.qed { float: right; }
+ol, ul { margin: 2pt 0 6pt; padding-left: 20pt; }
+ol.alpha, ol.roman { list-style: none; counter-reset: item; padding-left: 26pt; }
+ol.alpha > li, ol.roman > li { counter-increment: item; position: relative; }
+ol.alpha > li::before, ol.roman > li::before { position: absolute; left: -24pt; font-style: normal; }
+ol.alpha > li::before { content: '(' counter(item, lower-alpha) ')'; }
+ol.roman > li::before { content: '(' counter(item, lower-roman) ')'; }
+li { margin: 1pt 0; }
+table { border-collapse: collapse; margin: 6pt auto; font-size: 9.5pt; }
+td, th { padding: 2pt 9pt; border-top: 0.6pt solid #000; border-bottom: 0.6pt solid #000; }
+th { font-weight: bold; }
+td.r { text-align: right; }
+figure { margin: 10pt 0; text-align: center; break-inside: avoid; }
+figcaption { font-size: 9pt; text-align: justify; margin: 4pt 6mm 0; }
+.refs p { padding-left: 18pt; text-indent: -18pt; font-size: 9.5pt; margin-bottom: 3pt; }
+code { font-family: Consolas, 'Courier New', monospace; font-size: 9pt; }
+a { color: #1a3a8a; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<h1>Domino tilings of boxes with a side of length three<br>are connected by flips and trits</h1>
+<p class="author">Sean Hiseman</p>
+<p class="date">December 2026 &middot; <a href="https://github.com/SeanHiseman/Connectivity-of-domino-tilings-in-3D-boxes">github.com/SeanHiseman/Connectivity-of-domino-tilings-in-3D-boxes</a></p>
+
+<div class="abstract">
+<p><b>Abstract.</b> A flip replaces two parallel dominoes filling a $2\times2\times1$ block by the other two, and a trit replaces three pairwise perpendicular dominoes in a $2\times2\times2$ cube by the other three. Whether flips and trits connect the domino tilings of every box is an open question of Freire, Klivans, Milet and Saldanha. It is known for boxes with a side of length two. We prove it for every box $L\times M\times 3$ with $LM$ even. In a box with three floors, the alternating sum of the planar height functions of the floors is a single-valued function on the corners of the base. Flips inside a floor and trits change it by $\pm4$ at one corner, and flips in vertical planes leave it unchanged. We show that every tiling other than a fixed straight one has a move that brings this height one step closer to the height of the straight tiling at some corner. Looking at a corner where the discrepancy is largest reduces this to a statement about a window of $14\times14$ sites, independent of $L$ and $M$. The window statement is a family of four Boolean formulas. We show them unsatisfiable, with proofs in a simple clausal format that a short program using only the Python standard library checks in about a second.</p>
+</div>
+
+<h2>1. Introduction</h2>
+
+<p>A <i>domino</i> is the union of two unit cubes sharing a face. A domino tiling of a region made of unit cubes is a covering of it by dominoes with disjoint interiors. A <i>flip</i> removes two parallel dominoes that together fill a $2\times2\times1$ block and puts back the other two dominoes filling the block. A <i>trit</i> removes three dominoes, no two parallel, contained in a $2\times2\times2$ cube, and puts back the only other three dominoes covering the same six unit cubes. In terms of the cube graph, flips and trits switch alternating cycles of length four and six.</p>
+
+<p>In the plane, flips connect the domino tilings of every simply connected region, and Thurston's height function gives a short proof [10]. In three dimensions flips alone do not suffice: the twist of Milet and Saldanha is invariant under flips and changes by $\pm1$ under a trit [5], and the $3\times3\times2$ box already has three flip components [2]. Milet and Saldanha proved that flips and trits connect the tilings of every region with two identical floors [4, 6], which includes every box with a side of length two. Freire, Klivans, Milet and Saldanha proved that two tilings with the same flux are connected by flips and trits after refinement, and asked whether refinement is needed for boxes [2, Section 10]. For flips alone, Saldanha showed that tilings of $D\times[0,N]$ with equal twist become connected once extra vertical space is added, when $D$ is a rectangle with both sides at least three [7]. Saldanha calls connectivity of boxes by flips and trits &ldquo;the question which is easiest to formulate&rdquo; [8, Section 8], and it is Question 4.3 of the survey of Klivans and Saldanha [3]. Hartarsky, Lichev and Toninelli showed that every tiling of a cube $[n]^3$ admits a flip or a trit [1]. Computations by the author settled the boxes with two sides from a finite list, such as $3\times3\times N$, $3\times4\times N$ and $4\times4\times N$ [9].</p>
+
+<div class="env thm"><p><b>Theorem 1.1.</b> Let $L,M\ge1$ with $LM$ even. Any two domino tilings of the box $[0,L]\times[0,M]\times[0,3]$ are connected by a sequence of flips and trits.</p></div>
+
+<p>Equivalently, the tilings of every even-volume box with a side of length three are connected. The proof combines a deductive reduction with a finite computation. Section 2 shows that in a box with three floors the alternating sum of the floor heights is an honest height function $H$ on the corners of the base. Flips inside a floor and trits change $H$ by $\pm4$ at a single corner, and flips in vertical planes do not change it. Section 3 describes the flips in vertical planes that we use and shows that all tilings with the height of a straight target tiling $C_0$ are connected to $C_0$. Section 4 states the descent theorem: every tiling with a different height has a move that brings $H$ one step closer to the target at one corner. Theorem 1.1 follows at once. Section 5 proves the descent theorem. The key choice is the corner where the discrepancy is largest. The rest of the argument looks only at a window of $14\times14$ sites around it, whatever $L$ and $M$ are. The resulting finite statement is a Boolean formula for each of four positions of that corner, and each formula is unsatisfiable. We include proofs of unsatisfiability in a clausal format and a program of about 130 lines, using only the Python standard library, that builds the formulas and checks the proofs. Section 6 lists independent checks, smaller windows and open questions. The descent fails for some other planar targets (Remark 6.3), so the choice of the straight target matters.</p>
+
+<h2>2. The alternating height</h2>
+
+<p>Let $D=[0,L]\times[0,M]$ with $LM$ even. We consider tilings of the box $D\times[0,3]$. A <i>site</i> is a unit square $[x,x+1]\times[y,y+1]$ in $D$, written $(x,y)$. It is <i>black</i> if $x+y$ is even and <i>white</i> otherwise. A <i>corner</i> is a lattice point $(i,j)$ of $D$. The <i>cell</i> of a site on floor $z\in\{0,1,2\}$ is the unit cube above it at height $[z,z+1]$, and its <i>column</i> consists of its three cells. A <i>site-edge</i> is a pair of adjacent sites. A domino of a tiling is <i>horizontal on floor $z$</i> if it consists of the two cells on floor $z$ of a site-edge, and <i>vertical at $s$</i> if it consists of two cells of the column of $s$. For a tiling $T$ let $M_z$ be the set of site-edges whose two cells on floor $z$ form a domino of $T$, and put
+$$m(e)=[e\in M_0]-[e\in M_1]+[e\in M_2].$$</p>
+
+<p>Each unit segment between adjacent corners of $D$ is crossed by at most one site-edge, formed by the sites on its two sides. Boundary segments are crossed by none. Orient every unit segment of the plane so that the black square of the infinite checkerboard lies on its left.</p>
+
+<div class="env"><p><b>Definition 2.1.</b> The <i>alternating height</i> of $T$ is the function $H=H_T$ on the corners of $D$ with $H(0,0)=0$ and
+$$H(q)-H(p)=1-4m(e)$$
+for each oriented segment from $p$ to $q$, where $e$ is the site-edge it crosses and $m(e)=0$ for boundary segments.</p></div>
+
+<div class="env thm"><p><b>Lemma 2.2.</b> $H$ is well defined, and its values on the boundary of $D$ are the same for every tiling.</p></div>
+
+<p class="proof"><i>Proof.</i> The four segments around a site $s$ are oriented consistently around it, counterclockwise if $s$ is black and clockwise if $s$ is white. So the prescribed differences around $s$ add up to $\pm\big(4-4\sum_{e\ni s}m(e)\big)$. Write $h_z(s)=1$ if the cell of $s$ on floor $z$ lies in a horizontal domino and $h_z(s)=0$ otherwise. Then $\sum_{e\ni s}m(e)=h_0(s)-h_1(s)+h_2(s)$. The column of $s$ contains either no vertical domino, or one on floors $0,1$, or one on floors $1,2$. The three cases give $1-1+1$, $0-0+1$ and $1-0+0$. So the sum is always one, the differences add up to zero around every site, and $H$ is well defined because $D$ is simply connected. Boundary segments cross no site-edge, so the boundary values do not depend on the tiling. <span class="qed">$\square$</span></p>
+
+<p><b>Remark 2.3.</b> The identity $\sum_{e\ni s}m(e)=1$ says that $m$ is a <i>signed perfect matching</i> of the sites. Conversely $H$ determines $m$. If $m$ takes only the values $0$ and $1$, it is the indicator of a planar domino tiling $P$ of $D$, and $H$ is Thurston's height function of $P$ [10]. In general the floors have holes at the vertical dominoes, and their planar heights wind around them. A vertical domino removes the same site from two consecutive floors, which enter $H$ with opposite signs, so the windings cancel. Three floors is the first case in which they cancel completely.</p>
+
+<div class="env thm"><p><b>Lemma 2.4.</b> Let $p$ be an interior corner of $D$ and let $Q_p$ be the $2\times2$ block of sites with corner $p$.</p>
+<ol class="alpha">
+<li>A flip inside one floor, in the block $Q_p$, changes $H$ by $\pm4$ at $p$ and nowhere else.</li>
+<li>A trit in the cube $Q_p\times[z,z+2]$, for $z\in\{0,1\}$, changes $H$ by $\pm4$ at $p$ and nowhere else.</li>
+<li>A flip in a vertical plane does not change $H$.</li>
+</ol>
+<p>Every flip and every trit of $D\times[0,3]$ is of one of these kinds.</p></div>
+
+<p class="proof"><i>Proof.</i> Label the sites of $Q_p$ as $a,b,c,d$ in cyclic order, so that its sides are the site-edges $ab,bc,cd,da$. Call a change of $m$ <i>alternating at $p$</i> if it vanishes off these four site-edges and equals $\varepsilon,-\varepsilon,\varepsilon,-\varepsilon$ on $ab,bc,cd,da$ for some $\varepsilon=\pm1$. The four segments ending at $p$ cross the four sides of $Q_p$. Since the colors of $a,b,c,d$ alternate, these segments alternately point into $p$ and out of $p$ (Figure 1). For a neighbor $r$ of $p$, the difference $H(p)-H(r)$ changes by $-4\Delta m$ if the segment points into $p$ and by $+4\Delta m$ if it points out. Under an alternating change both signs alternate together, so $H(p)-H(r)$ changes by the same amount $\pm4$ for all four neighbors $r$, and no other difference changes. Hence the new height is $H\pm4\cdot\mathbf 1_p$.</p>
+<p>(a) A flip on floor $z$ replaces two opposite sides of $Q_p$, say $ab$ and $cd$, by $bc$ and $da$ on floor $z$. It changes $m$ by $\pm(-ab+bc-cd+da)$, which is alternating. (b) A trit uses one vertical domino and two horizontal dominoes on different floors. Two perpendicular horizontal dominoes in one floor of a $2\times2$ block would overlap. The horizontal dominoes are perpendicular sides of $Q_p$, so they share a site. Up to symmetry the trit exchanges $bc$ on floor $z$, $ab$ on floor $z+1$ and the vertical domino at $d$ for $cd$ on floor $z$, $da$ on floor $z+1$ and the vertical domino at $b$. Floors $z$ and $z+1$ enter $m$ with opposite signs, so $m$ changes by $\pm(ab-bc+cd-da)$, again alternating. (c) A flip in a vertical plane exchanges two vertical dominoes at the ends of a site-edge $e$ for two horizontal dominoes on $e$ on consecutive floors, which contribute $+1-1=0$ to $m(e)$. Finally a $2\times2\times1$ block of the box lies either in one floor or in a vertical plane, and a $2\times2\times2$ cube is $Q_p\times[z,z+2]$ for an interior corner $p$. <span class="qed">$\square$</span></p>
+
+<figure>
+<svg width="430" height="160" viewBox="0 0 430 160" xmlns="http://www.w3.org/2000/svg" font-family="KaTeX_Main, serif" font-size="13">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<g transform="translate(10,16)">
+  <g stroke="#000" stroke-width="1" fill="none">
+    <rect x="0" y="0" width="34" height="34"/><rect x="0" y="34" width="34" height="34"/><rect x="0" y="68" width="34" height="34"/>
+    <rect x="78" y="0" width="34" height="34"/><rect x="78" y="34" width="34" height="34"/><rect x="78" y="68" width="34" height="34"/>
+    <rect x="156" y="0" width="34" height="34"/><rect x="156" y="34" width="34" height="34"/><rect x="156" y="68" width="34" height="34"/>
+  </g>
+  <g stroke="#000" stroke-width="3.2" stroke-linecap="round">
+    <line x1="17" y1="17" x2="40" y2="17"/><line x1="17" y1="51" x2="40" y2="51"/><line x1="17" y1="85" x2="40" y2="85"/>
+    <line x1="95" y1="17" x2="95" y2="51"/><line x1="95" y1="85" x2="118" y2="85"/>
+    <line x1="173" y1="17" x2="196" y2="17"/><line x1="173" y1="51" x2="173" y2="85"/>
+  </g>
+  <g fill="#000"><circle cx="17" cy="17" r="3"/><circle cx="17" cy="51" r="3"/><circle cx="17" cy="85" r="3"/>
+    <circle cx="95" cy="17" r="3"/><circle cx="95" cy="51" r="3"/><circle cx="95" cy="85" r="3"/>
+    <circle cx="173" cy="17" r="3"/><circle cx="173" cy="51" r="3"/><circle cx="173" cy="85" r="3"/></g>
+  <text x="17" y="122" text-anchor="middle">central</text><text x="95" y="122" text-anchor="middle">U-site</text><text x="173" y="122" text-anchor="middle">W-site</text>
+  <g font-size="10.5"><text x="-6" y="89" text-anchor="end">0</text><text x="-6" y="55" text-anchor="end">1</text><text x="-6" y="21" text-anchor="end">2</text></g>
+  <text x="95" y="142" text-anchor="middle" font-size="12">(a)</text>
+</g>
+<g transform="translate(278,16)">
+  <rect x="0" y="50" width="50" height="50" fill="#d6d6d6"/><rect x="50" y="0" width="50" height="50" fill="#d6d6d6"/>
+  <g stroke="#000" stroke-width="0.8" fill="none"><rect x="0" y="0" width="100" height="100"/><line x1="50" y1="0" x2="50" y2="100" stroke-dasharray="2,3"/><line x1="0" y1="50" x2="100" y2="50" stroke-dasharray="2,3"/></g>
+  <g stroke="#000" stroke-width="1.6" marker-end="url(#ar)">
+    <line x1="50" y1="0" x2="50" y2="46"/><line x1="50" y1="100" x2="50" y2="54"/>
+    <line x1="54" y1="50" x2="100" y2="50"/><line x1="46" y1="50" x2="0" y2="50"/>
+  </g>
+  <circle cx="50" cy="50" r="2.6" fill="#000"/>
+  <text x="56" y="44" font-style="italic">p</text>
+  <g font-size="11.5" font-style="italic"><text x="14" y="88">s</text><text x="64" y="88">s</text><text x="64" y="24">s</text><text x="14" y="24">s</text></g>
+  <g font-size="8.5"><text x="20" y="91">0</text><text x="70" y="91">1</text><text x="70" y="27">2</text><text x="20" y="27">3</text></g>
+  <g font-size="11" font-style="italic"><text x="54" y="118">σ</text><text x="104" y="54">σ</text><text x="54" y="-4">σ</text><text x="-14" y="46">σ</text></g>
+  <g font-size="8"><text x="61" y="121">0</text><text x="111" y="57">1</text><text x="61" y="-1">2</text><text x="-7" y="49">3</text></g>
+  <text x="50" y="142" text-anchor="middle" font-size="12">(b)</text>
+</g>
+</svg>
+<figcaption><b>Figure 1.</b> (a) The three kinds of column, floor $0$ at the bottom. A dot joined to the side is a cell in a horizontal domino with a neighboring site, and two joined dots form a vertical domino. (b) The block $Q_p$ at a corner $p=(i,j)$ with $i+j$ even. Black sites are shaded. The segment crossing the side $\sigma_k$ points into $p$ exactly when $i+j+k$ is even.</figcaption>
+</figure>
+
+<h2>3. Clean tilings, slides and merges</h2>
+
+<p>Every site $s$ of a tiling is of one of three kinds (Figure 1a). It is <i>central</i> if its middle cell lies in a horizontal domino. Then no vertical domino fits in its column, and all three cells are horizontal. It is a <i>U-site</i> if it has a vertical domino on floors $1,2$, and a <i>W-site</i> if it has a vertical domino on floors $0,1$. In both cases its remaining cell is horizontal.</p>
+
+<div class="env"><p><b>Definition 3.1.</b> A tiling is <i>clean</i> if no site-edge lies in $M_0\cap M_1$ or in $M_1\cap M_2$, that is, no two horizontal dominoes are stacked on consecutive floors. A clean tiling is in <i>normal form</i> if no site-edge of $M_2$ joins two W-sites.</p></div>
+
+<p>In a clean tiling
+$$m(e)=-1\iff e\in M_1,\qquad m(e)=2\iff e\in M_0\cap M_2,$$
+$m(e)=1$ exactly when $e$ lies in exactly one of $M_0,M_2$, and $m(e)=0$ when $e$ lies in none of $M_0,M_1,M_2$. We use three kinds of flips in vertical planes. By Lemma 2.4(c) none of them changes $H$.</p>
+<ul>
+<li><i>Cleaning.</i> Two horizontal dominoes stacked on a site-edge $ab$ on consecutive floors become two vertical dominoes at $a$ and $b$.</li>
+<li><i>Merge.</i> If $a,b$ are adjacent U-sites, their vertical dominoes become horizontal dominoes on $ab$ on floors $1$ and $2$. If $a,b$ are adjacent W-sites, the result is $ab$ on floors $0$ and $1$.</li>
+<li><i>Slide.</i> If $ab\in M_2$ and $a,b$ are W-sites, merge $a$ and $b$ and then clean the stacked pair on floors $1,2$. Now $ab\in M_0$ and $a,b$ are U-sites. The reverse operation moves an edge of $M_0$ joining two U-sites to floor $2$ and makes its ends W-sites. A slide uses two flips and changes only the columns of $a$ and $b$.</li>
+</ul>
+
+<div class="env thm"><p><b>Lemma 3.2.</b> Every tiling can be brought to normal form by flips in vertical planes.</p></div>
+
+<p class="proof"><i>Proof.</i> Each cleaning lowers the number of horizontal dominoes by two, so finitely many cleanings give a clean tiling. Then slide every edge of $M_2$ joining two W-sites to floor $0$. A slide keeps the tiling clean and turns two W-sites into U-sites, so it creates no new such edge. <span class="qed">$\square$</span></p>
+
+<div class="env thm"><p><b>Lemma 3.3.</b> Let $L$ be even, let $P_0$ be the planar tiling of $D$ by the dominoes $\{(2c,y),(2c+1,y)\}$, and let $C_0$ be the tiling of the box with $P_0$ on floor $0$ and vertical dominoes on floors $1,2$. Write $H_0=H_{C_0}$. Every tiling $T$ with $H_T=H_0$ is connected to $C_0$ by flips in vertical planes.</p></div>
+
+<p class="proof"><i>Proof.</i> Since $H$ determines $m$, the signed matching of $T$ is the indicator of $P_0$. By Lemma 3.2 we may assume that $T$ is in normal form. As $m$ never equals $-1$ or $2$, $M_1$ is empty and no site-edge lies on both outer floors. So every middle cell is vertical and every site is a U-site or a W-site. Each edge of $P_0$ lies on exactly one outer floor, and no other site-edge lies on any floor. An edge of $M_2$ would join two W-sites, since the floor-two cell of a U-site is vertical, and normal form excludes this. Hence $M_0=P_0$ and every site is a U-site, that is, $T=C_0$. <span class="qed">$\square$</span></p>
+
+<h2>4. Descent toward the straight target</h2>
+
+<p>Fix $L$ even and $P_0$, $C_0$, $H_0$ as in Lemma 3.3. For a tiling $T$ put
+$$\psi_T=\tfrac14(H_T-H_0),\qquad \Phi(T)=\sum_p|\psi_T(p)|.$$
+Along every segment the differences of $H_T$ and $H_0$ differ by a multiple of four, and both vanish at $(0,0)$. So $\psi_T$ is integer valued, and by Lemma 2.2 it vanishes on the boundary of $D$.</p>
+
+<div class="env"><p><b>Definition 4.1.</b> A <i>push toward $H_0$</i> from $T$ consists of a tiling $T'$ obtained from $T$ by flips in vertical planes and a flip or trit from $T'$ to a tiling $T''$ with
+$$\psi_{T''}=\psi_T-\operatorname{sign}\big(\psi_T(p)\big)\mathbf 1_p$$
+for some interior corner $p$ with $\psi_T(p)\ne0$. Then $\Phi(T'')=\Phi(T)-1$.</p></div>
+
+<div class="env thm"><p><b>Theorem 4.2</b> (computer-assisted)<b>.</b> Let $L$ be even. Every tiling $T$ of $D\times[0,3]$ with $H_T\ne H_0$ admits a push toward $H_0$.</p></div>
+
+<p class="proof"><i>Proof of Theorem 1.1.</i> Since $LM$ is even we may assume that $L$ is even. Starting from any tiling, apply Theorem 4.2 as long as $H\ne H_0$. Each step uses flips and trits and lowers $\Phi$ by one, so after $\Phi(T)$ steps we reach a tiling with $H=H_0$. By Lemma 3.3 it is connected to $C_0$. So every tiling is connected to $C_0$. <span class="qed">$\square$</span></p>
+
+<p>The argument needs neither the two-floor theorem nor induction on the size of the box. All of the difficulty is in Theorem 4.2.</p>
+
+<h2>5. Proof of Theorem 4.2</h2>
+
+<h3>5.1 Moves at a corner</h3>
+
+<p>Let $T$ be a tiling in normal form. Call a site a <i>V-site</i> if it is a W-site, or an end of an edge of $M_0$ whose two ends are U-sites. A site-edge $e=ab$ is <i>available</i></p>
+<ul>
+<li>on floor $0$ if $e\in M_0$ or $a,b$ are both V-sites,</li>
+<li>on floor $1$ if $e\in M_1$, or $a,b$ are both U-sites, or $a,b$ are both V-sites,</li>
+<li>on floor $2$ if $e\in M_2$ or $a,b$ are both U-sites.</li>
+</ul>
+<p>For a corner $q=(i,j)$ let $s_0,s_1,s_2,s_3$ be the sites of $Q_q$ counterclockwise from the south-west one. Let $\sigma_k=s_ks_{k+1}$, with indices mod $4$, be its south, east, north and west sides (Figure 1b). Put $\tau_k=(-1)^{i+j+k}$.</p>
+
+<div class="env thm"><p><b>Lemma 5.1.</b> Let $T$ be in normal form and let $q$ be an interior corner of $D$. Suppose that for some $k$ one of the following holds.</p>
+<ul>
+<li>(F0) $\sigma_k$ and $\sigma_{k+2}$ are both available on floor $0$. Put $d=\tau_k$.</li>
+<li>(F2) $\sigma_k$ and $\sigma_{k+2}$ are both available on floor $2$. Put $d=\tau_k$.</li>
+<li>(F1) $\sigma_k\in M_1$ and $\sigma_{k+2}$ is available on floor $1$. Put $d=-\tau_k$.</li>
+<li>(F1&prime;) All four sites of $Q_q$ are U-sites, or all four are V-sites. Put $d=-\tau_k$.</li>
+<li>(T0) $\sigma_k\in M_0$, one of $\sigma_{k\pm1}$ lies in $M_1$, and the site of $Q_q$ on neither of these two sides is a V-site. Put $d=\tau_k$.</li>
+<li>(T2) $\sigma_k\in M_2$, one of $\sigma_{k\pm1}$ lies in $M_1$, and the site of $Q_q$ on neither of these two sides is a U-site. Put $d=\tau_k$.</li>
+</ul>
+<p>Then flips in vertical planes take $T$ to a tiling $T'$, and a flip or trit takes $T'$ to $T''$ with $\psi_{T''}=\psi_T+d\,\mathbf 1_q$. All these moves take place in the columns of $Q_q$ and of sites adjacent to $Q_q$.</p></div>
+
+<p class="proof"><i>Proof.</i> <i>The sign.</i> By Lemma 2.4 the last move changes $H$ only at $q$. Suppose it lowers $m(\sigma_k)$ by one. If the segment from $q$ across $\sigma_k$ points into $q$, the difference $H(q)-H(r)=1-4m(\sigma_k)$ to its other end $r$ grows by four, so $H(q)$ grows by four. Otherwise $H(q)$ drops by four. For $k=0$ this segment runs from $(i,j-1)$ to $q$. Traversed upward it has $s_0=(i-1,j-1)$ on its left, which is black exactly when $i+j$ is even. The direction alternates with $k$, so the segment points into $q$ exactly when $i+j+k$ is even. Hence a move lowering $m(\sigma_k)$ changes $\psi(q)$ by $\tau_k$, and one raising $m(\sigma_k)$ changes it by $-\tau_k$. In (F0), (F2), (T0) and (T2) the last move removes $\sigma_k$ from an outer floor. In (F1) and (F1&prime;) it removes $\sigma_k$ from floor $1$. This gives the stated values of $d$.</p>
+
+<p><i>Slides at V-sites.</i> If a V-site $v$ is not a W-site, it is an end of an edge $vu\in M_0$ joining two U-sites. Sliding $vu$ makes $v$ and $u$ W-sites and changes only their columns. Different such edges are disjoint. So any set of V-sites can be made W-sites simultaneously.</p>
+
+<p><i>(F2).</i> If $\sigma_k\notin M_2$, its ends are U-sites. Merging them puts $\sigma_k$ on floors $1$ and $2$. Do the same for $\sigma_{k+2}$. The two merges use disjoint pairs of sites and leave a domino of $M_2$ on the other side in place. Now both sides lie on floor $2$, and the flip on floor $2$ in $Q_q$ removes them.</p>
+
+<p><i>(F0).</i> For each side not in $M_0$, make its ends W-sites by slides and merge them, putting the side on floors $0$ and $1$. Then flip on floor $0$. It remains to see that the slides keep a side that lies in $M_0$. Let $\sigma_k=ab\notin M_0$ with $a,b$ V-sites, and let $\sigma_{k+2}=cd\in M_0$, with $d$ adjacent to $a$. A slide at $a$ moves an edge $au\in M_0$. Here $u\ne b$ because $ab\notin M_0$, and $u\ne d$ because the floor-zero cell of $d$ lies in $cd$, and $u\ne c$ because $c$ is not adjacent to $a$. The same holds at $b$, so the slides do not touch $cd$.</p>
+
+<p><i>(F1).</i> The ends of $\sigma_k\in M_1$ are central. Slides and merges change only the columns of U-, W- and V-sites, which are not central, so $\sigma_k$ stays on floor $1$. If $\sigma_{k+2}\notin M_1$, merge its ends, after slides if they are V-sites, which puts it on floor $1$. Then flip on floor $1$.</p>
+
+<p><i>(F1&prime;).</i> If all four sites are U-sites, merge along $\sigma_k$ and along $\sigma_{k+2}$. Both sides then lie on floors $1$ and $2$, and we flip on floor $1$. If all four are V-sites, first make them W-sites by slides, then merge along $\sigma_k$ and $\sigma_{k+2}$, which puts both sides on floors $0$ and $1$, and flip on floor $1$.</p>
+
+<p><i>(T0).</i> Write $\sigma_k=xy$ and let the side in $M_1$ be $yw$, so that it shares the site $y$ with $\sigma_k$. Let $v$ be the fourth site of $Q_q$. The middle cells of $y$ and $w$ are horizontal, so both are central. If $v$ is not a W-site, slide the edge $vu\in M_0$ at $v$. Here $u\ne x$ because the floor-zero cell of $x$ lies in $xy$, and $u\ne w$ because $w$ is central, and $u\ne y$ because $y$ is not adjacent to $v$. So the slide keeps $xy$ and $yw$ and makes $v$ a W-site. Now $xy$ on floor $0$, $yw$ on floor $1$ and the vertical domino at $v$ on floors $0,1$ are pairwise non-parallel and fill six cells of the cube $Q_q\times[0,2]$. The trit replaces them by $xv$ on floor $0$, $vw$ on floor $1$ and a vertical domino at $y$. <i>(T2)</i> is the same on floors $1,2$, with no slide needed since $v$ is a U-site.</p>
+
+<p>Every site used is in $Q_q$ or is the other end of an edge of $M_0$ at a site of $Q_q$. <span class="qed">$\square$</span></p>
+
+<h3>5.2 Extension to the plane and the window</h3>
+
+<p>Suppose that $T$ is a tiling with $H_T\ne H_0$ and no push toward $H_0$. Tilings joined by flips in vertical planes have the same height and the same pushes. By Lemma 3.2 we may therefore assume that $T$ is in normal form.</p>
+
+<p><i>Extension.</i> Extend $T$ to a tiling $\hat T$ of the slab $\mathbb R^2\times[0,3]$. Outside $D$ use the dominoes $\{(2c,y),(2c+1,y)\}$ on floor $0$ and vertical dominoes on floors $1,2$. This is a tiling because $L$ is even, so no domino of this pattern crosses the boundary of $D$. It is in normal form: the new sites are U-sites and the new dominoes on floor $0$ join U-sites. Define $\hat m$, $\hat H$, $\hat H_0$ and $\hat\psi=\frac14(\hat H-\hat H_0)$ by the same rules, with $\hat H_0$ the height of the corresponding extension of $C_0$. The two signed matchings agree on every site-edge not contained in $D$, and the site-edges crossing the boundary of $D$ have $\hat m=0$ for both. Hence $\hat\psi=\psi_T$ on $D$ and $\hat\psi=0$ outside $D$.</p>
+
+<p><i>Choice of corner.</i> Among the corners of $D$ maximizing $|\psi_T|$, let $p$ be the first in the order of increasing second coordinate, then increasing first coordinate. Put $K=|\psi_T(p)|\ge1$.</p>
+
+<p><i>Translation.</i> Translate $\hat T$ by a vector $(2a,b)$ so that both coordinates of $p$ become $6$ or $7$. The first coordinate is determined by its parity. For the second there are two choices of $b$, one even and one odd. Take $b$ even if $\psi_T(p)\gt0$ and odd if $\psi_T(p)\lt0$. The pattern used outside $D$ is invariant under such translations. An even translation preserves the coloring, and hence $\hat\psi$. An odd vertical translation exchanges the colors, which reverses every segment and negates both heights, so it replaces $\hat\psi$ by $-\hat\psi$. Moves are defined without reference to colors, and $|\hat\psi|$ and the order of corners are preserved. So $p$ is still the first corner maximizing $|\hat\psi|$, and a push toward zero in the new coordinates is a push toward zero in the old ones. After translation, call the tiling $T^\ast$, the translate of $D$ $D^\ast$, and the corner $p^\ast=(x,y)\in\{6,7\}^2$. Then $\psi^\ast(p^\ast)=K\gt0$, where $\psi^\ast$ is computed in the new coordinates.</p>
+
+<p><i>Window.</i> Let $S=\{0,\dots,13\}^2$ be the window of $14\times14$ sites and $\Lambda=\{1,\dots,13\}^2$ its $169$ interior corners. Every $q\in\Lambda$ has $Q_q\subset S$. Write $q\prec p^\ast$ if $q$ precedes $p^\ast$ in the order above. Then for every $q\in\Lambda$:</p>
+<ol class="roman">
+<li>$-K\le\psi^\ast(q)\le K$, and $\psi^\ast(q)\lt K$ if $q\prec p^\ast$. This holds by the choice of $p$ inside $D^\ast$, and outside $D^\ast$ because $\psi^\ast=0$ there.</li>
+<li>A step east from $(i,j)$ across the site-edge $e$ changes $\psi^\ast$ by $-(-1)^{i+j}m(e)$, and a step north changes it by $-(-1)^{i+j}\big((i\bmod2)-m(e)\big)$. Here $m$ is the signed matching of $T^\ast$. The east step is oriented eastward exactly when its northern site $(i,j)$ is black. It crosses the site-edge between $(i,j-1)$ and $(i,j)$, where the target has no domino. The north step is oriented northward exactly when its western site $(i-1,j)$ is black. It crosses the site-edge between $(i-1,j)$ and $(i,j)$, which is a domino of the target exactly when $i$ is odd. In particular $\psi^\ast$ changes by at most two per step.</li>
+<li>If a condition of Lemma 5.1 holds in $T^\ast$ at $q$ with sign $d$, then $d\,\psi^\ast(q)\ge0$. For $q$ outside the interior of $D^\ast$ this holds because $\psi^\ast(q)=0$. For $q$ in the interior, the sites used by Lemma 5.1 lie in $D^\ast$, because dominoes of $T$ do not cross its boundary. So the move is a move of the translate of $T$, and $d\,\psi^\ast(q)\lt0$ would give a push toward $H_0$.</li>
+</ol>
+<p>Every corner of $\Lambda$ is within $14$ steps of $p^\ast$, so (ii) gives $\psi^\ast\ge K-28$ on $\Lambda$. If $K\gt29$, subtract $K-29$ from $\psi^\ast$ on $\Lambda$. The new values lie in $[1,29]$ and still satisfy (i) with $K=29$, the step equations (ii), and (iii), since the sign of $\psi^\ast$ does not change. In all cases we obtain integers $\psi(q)\in[-29,29]$ on $\Lambda$ satisfying (i)&ndash;(iii) with $\psi(p^\ast)=\min(K,29)\ge1$.</p>
+
+<h3>5.3 The formula</h3>
+
+<p>For $(x,y)\in\{6,7\}^2$ let $F(x,y)$ be the following formula in conjunctive normal form. Indices $k$ of the variables $B_{q,k}$ run over $-28,\dots,29$, and $B_{q,k}$ means $\psi(q)\ge k$. We read $B_{q,k}$ as true for $k\le-29$ and as false for $k\ge30$.</p>
+<ul>
+<li><i>Variables.</i> $X_{e,z}$ for each site-edge $e$ inside $S$ and $z\in\{0,1,2\}$, meaning $e\in M_z$. $U_a$, $W_a$, $V_a$ for each site $a\in S$. $A_{e,z}$ for &ldquo;available on floor $z$&rdquo;. $B_{q,k}$ for $q\in\Lambda$. There are $1092+588+1092+9802=12{,}574$ variables.</li>
+<li><i>Cells.</i> The possible dominoes covering the cell of $a$ on floor $0$ are $W_a$ and the $X_{e,0}$ with $e\ni a$. On floor $1$ they are $U_a$, $W_a$ and the $X_{e,1}$, and on floor $2$ they are $U_a$ and the $X_{e,2}$. At most one of them holds. At least one holds if $a$ has four neighbors in $S$.</li>
+<li><i>Normal form.</i> $\neg X_{e,0}\vee\neg X_{e,1}$, $\neg X_{e,1}\vee\neg X_{e,2}$, and $\neg X_{ab,2}\vee\neg W_a\vee\neg W_b$.</li>
+<li><i>Marks.</i> $W_a\to V_a$. $X_{ab,0}\wedge U_a\wedge U_b\to V_a\wedge V_b$. $X_{e,z}\to A_{e,z}$. $V_a\wedge V_b\to A_{ab,0}\wedge A_{ab,1}$. $U_a\wedge U_b\to A_{ab,1}\wedge A_{ab,2}$.</li>
+<li><i>Range.</i> $B_{q,k}\to B_{q,k-1}$ and $B_{p^\ast,1}$. For $1\le k\le29$: $\neg B_{q,1-k}\to B_{p^\ast,k}$, and $B_{q,k}\to B_{p^\ast,k+[q\prec p^\ast]}$ for $q\ne p^\ast$. These encode (i).</li>
+<li><i>Steps.</i> For each east or north step from $q$ to $r$ inside $\Lambda$, crossing $e$, and each of the five patterns of $(X_{e,0},X_{e,1},X_{e,2})$ in a clean tiling, let $\delta$ be the increment of (ii) for the value of $m(e)$ in that pattern. The patterns are $X_{e,1}$ ($m=-1$), all three false ($m=0$), $X_{e,0}\wedge\neg X_{e,2}$ and $X_{e,2}\wedge\neg X_{e,0}$ ($m=1$), and $X_{e,0}\wedge X_{e,2}$ ($m=2$). For every $k$, require pattern $\wedge\,B_{q,k}\to B_{r,k+\delta}$ and pattern $\wedge\,B_{r,k}\to B_{q,k-\delta}$.</li>
+<li><i>No push toward zero.</i> For each $q\in\Lambda$ and each condition of Lemma 5.1 with sign $d$, written with the variables above, require the condition to imply $B_{q,0}$ if $d=1$ and $\neg B_{q,1}$ if $d=-1$.</li>
+</ul>
+<p>Each formula has $215{,}927$ clauses.</p>
+
+<div class="env thm"><p><b>Proposition 5.2.</b> If Theorem 4.2 fails, then $F(x,y)$ is satisfiable for some $(x,y)\in\{6,7\}^2$.</p></div>
+
+<p class="proof"><i>Proof.</i> Take $T^\ast$, $p^\ast=(x,y)$ and $\psi$ from Section 5.2. Set $X_{e,z}$, $U_a$ and $W_a$ from $T^\ast$, keeping only dominoes inside the window. Set $V_a$ and $A_{e,z}$ to the true marks of $T^\ast$ and $B_{q,k}=[\psi(q)\ge k]$. Every cell of the window is covered exactly once by $T^\ast$. Discarding dominoes that leave the window can only uncover cells of sites with fewer than four neighbors in $S$, so the cell clauses hold. The normal-form clauses hold because $T^\ast$ is in normal form. The mark clauses restate the definitions. The range clauses restate (i), and the step clauses restate (ii) for the actual pattern on each site-edge. The other patterns make their clauses true. The last group restates (iii). <span class="qed">$\square$</span></p>
+
+<p>In the formula the marks are only implied by their definitions. They occur in the push clauses only as hypotheses, so setting more of them true only adds constraints.</p>
+
+<div class="env thm"><p><b>Proposition 5.3</b> (computer)<b>.</b> The four formulas $F(6,6)$, $F(6,7)$, $F(7,6)$ and $F(7,7)$ are unsatisfiable.</p></div>
+
+<p>Each certificate is a list of clauses that ends with the empty clause. Each clause comes with indices of earlier clauses, numbered from one starting with the formula. To check a line, assume every literal of the new clause false and go through the cited clauses in order. Each must have exactly one literal not yet false, which is then forced true, except the last, which must have none. This derives the new clause by unit propagation, a reverse unit propagation step with hints as in the LRAT format. The certificates were found with the CP-SAT solver of OR-Tools 9.15 and keep only the derivations needed.</p>
+
+<table>
+<tr><th>$(x,y)$</th><th>variables</th><th>clauses</th><th>derived clauses</th></tr>
+<tr><td>$(6,6)$</td><td class="r">12,574</td><td class="r">215,927</td><td class="r">248</td></tr>
+<tr><td>$(6,7)$</td><td class="r">12,574</td><td class="r">215,927</td><td class="r">551</td></tr>
+<tr><td>$(7,6)$</td><td class="r">12,574</td><td class="r">215,927</td><td class="r">125</td></tr>
+<tr><td>$(7,7)$</td><td class="r">12,574</td><td class="r">215,927</td><td class="r">2,196</td></tr>
+</table>
+
+<p>The program <code>code/height3/straight_window.py</code> in the repository [9] builds the four formulas and checks the certificates <code>straight66.txt.gz</code>, &hellip;, <code>straight77.txt.gz</code> beside it. It uses only the Python standard library and runs in about a second. To audit the encoding, compare the description above with its parts. The function <code>moves</code> (lines 6&ndash;18) lists the conditions of Lemma 5.1 with the sign at even $i+j$. Lines 33&ndash;64 of <code>formula</code> define the variables $X$, $U$, $W$, $V$, $A$ and give the cell, normal-form and mark clauses, lines 66&ndash;83 the range clauses, lines 85&ndash;89 the push clauses and lines 91&ndash;104 the step clauses. The function <code>check</code> (lines 107&ndash;127) is the certificate checker.</p>
+
+<p class="proof"><i>Proof of Theorem 4.2.</i> Combine Propositions 5.2 and 5.3. <span class="qed">$\square$</span></p>
+
+<h2>6. Checks and remarks</h2>
+
+<p><b>6.1 Independent checks.</b> Two further programs test the encoding against real tilings. They are not used in the proof. <code>straight_check.py</code> compares the step equations and the conditions of Lemma 5.1 with an exact local criterion for pushes [9, HEIGHT3, Proposition 8], itself checked against a search over all flips in vertical planes. It does so at every corner of every tiling up to flips in vertical planes of the $4\times3$ and $4\times4$ bases, $8{,}406$ and $307{,}008$ corners. <code>straight_embed.py</code> places tilings in the window exactly as in Section 5.2, sets every variable of $F(x,y)$ and evaluates every clause. It covers every tiling up to flips in vertical planes of the $4\times3$ and $4\times4$ bases, every 200th of the $4\times5$ base and every 10,000th of the $6\times4$ and $4\times6$ bases. All clauses other than the push clauses hold. Every move the formula asserts at a corner of the box is a real move of the stated sign, $679{,}394$ moves in all.</p>
+
+<p><b>6.2 Smaller windows.</b> The same construction with an $n\times n$ window, $p^\ast$ at a central corner and the range adjusted to the distances in the window, gives formulas that the SAT solver CaDiCaL finds unsatisfiable already for $n=12$ in all four cases. For $n=6$ the cases corresponding to $(6,6)$ and $(7,6)$ are unsatisfiable, and the case $(6,7)$ needs $n=10$. We have no certificates for these. They suggest that a proof of Theorem 4.2 by hand may be within reach (<code>window_size.py</code>).</p>
+
+<p><b>Remark 6.3.</b> The target matters. The analogue of Theorem 4.2 for an arbitrary planar target is false, even for tilings $T$ such that no tiling obtained from $T$ by flips in vertical planes has a vertical cut. On every base with even area and both sides at least ten there is such a tiling with no push toward a suitable planar target [9, HEIGHT3, Proposition 16]. The proof above uses that the straight target extends periodically to the plane, so that the window formulas depend neither on $L$ and $M$ nor on the position of $p$.</p>
+
+<p><b>6.4 Open questions.</b> The general question remains open for boxes with all sides at least four. The smallest by volume not covered by [9] is $4\times6\times6$. In height four the signed matching $m=[e\in M_0]-[e\in M_1]+[e\in M_2]-[e\in M_3]$ satisfies $\sum_{e\ni s}m(e)=0$ at every site, so the steps $-4m(e)$ define a height function, and flips inside a floor and trits again change it at a single corner. The missing ingredient is an analogue of Lemma 3.3: a site-edge used on floors $0$ and $3$ contributes nothing to $m$, so a tiling with the target height need not be close to the target. A proof of Theorem 4.2 without computer would also be of interest.</p>
+
+<p><b>Acknowledgements.</b> The arguments and programs were developed with the help of AI assistants (Anthropic's Claude and OpenAI's Codex). The computer-assisted step was checked as described in Sections 5.3 and 6.1.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] I. Hartarsky, L. Lichev and F. Toninelli, Local dimer dynamics in higher dimensions, arXiv:2304.10930.</p>
+<p>[2] J. Freire, C. J. Klivans, P. H. Milet and N. C. Saldanha, On the connectivity of spaces of three-dimensional tilings, arXiv:1702.00798.</p>
+<p>[3] C. J. Klivans and N. C. Saldanha, Domino tilings beyond 2D, arXiv:2507.22625 (2025).</p>
+<p>[4] P. H. Milet and N. C. Saldanha, Flip invariance for domino tilings of three-dimensional regions with two floors, Discrete Comput. Geom. (2015), doi:10.1007/s00454-015-9685-y, arXiv:1404.6509.</p>
+<p>[5] P. H. Milet and N. C. Saldanha, Domino tilings of three-dimensional regions: flips, trits and twists, arXiv:1410.7693.</p>
+<p>[6] P. H. Milet, Domino tilings of three-dimensional regions, Ph.D. thesis, arXiv:1503.04617 (2015).</p>
+<p>[7] N. C. Saldanha, Domino tilings of cylinders: the domino group and connected components under flips, arXiv:1912.12102.</p>
+<p>[8] N. C. Saldanha, Domino tilings of cylinders: connected components under flips and normal distribution of the twist, Electron. J. Combin. 28(1) (2021) #P1.28, arXiv:2007.09500.</p>
+<p>[9] S. Hiseman, Connectivity of domino tilings in three-dimensional boxes, notes and programs, github.com/SeanHiseman/Connectivity-of-domino-tilings-in-3D-boxes (2026).</p>
+<p>[10] W. P. Thurston, Conway's tiling groups, Amer. Math. Monthly 97 (1990) 757&ndash;773.</p>
+</div>
+
+</body>
+</html>
