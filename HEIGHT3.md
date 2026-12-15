@@ -6,6 +6,8 @@
 
 The stronger statement for every planar target fails. [Proposition 16](#a-counterexample-to-conjecture-13) gives a cut-free counterexample to the witness-pair conjecture on every even-area base with both sides at least ten.
 
+**Relation to the literature.** The survey of [Klivans and Saldanha (2025)](https://arxiv.org/abs/2507.22625) lists connectivity of boxes by flips and trits as open (Question 4.3): "Even for these nicest of regions, the question of connectedness remains open." [Milet and Saldanha](https://arxiv.org/abs/1404.6509) proved connectivity for regions with two identical floors, which include the boxes with a side of length two. A search in December 2026 found no earlier result for boxes with a side of length three. Theorem 17 rests on a computer-assisted step and has not yet been reviewed outside this repository.
+
 Every box with a side of length three is $D\times\{0,1,2\}$ for a rectangle $D$ of even area. We give such a tiling a planar height function on the corners of $D$. It is an alternating sum of the three floor heights. The singularities that the vertical dominoes create in each floor cancel, so the sum is an ordinary single-valued function with fixed boundary values.
 
 * Every flip inside a floor and every trit changes the height by $\pm4$ at a single corner. Flips in vertical planes leave it unchanged.
@@ -331,6 +333,8 @@ To remove the new cuts, make the following planar flips in both $P$ and floor ze
 
 The first flip of each kind uses a common domino visible in the table. The squares are disjoint. The old grid lines still cross nonzero edges and the two isolated sites remain isolated. The flips change the two heights equally. All affected sites in the original square end single-edge strands before and after the changes, so none belongs to any of the 28 blocked squares. The difference is zero outside the original square. This proves the extension. $\square$
 
+[counterexample_ext.py](counterexample_ext.py) builds this extension and checks it on the $10\times10$, $10\times11$, $12\times10$, $12\times11$ and $14\times13$ bases, computing pushes both with [localpush.py](localpush.py) and by Proposition 8. In each case the class is cut-free, the discrepancy stays in the original square, and there is no push toward $G$ and no witness pair.
+
 ### The straight target in every rectangle
 
 **Theorem 17 (computer-assisted).** Let $L$ be even and let $H_0$ be the height of the planar tiling pairing consecutive columns starting at zero. In every height class with $H\ne H_0$ there is a push toward $H_0$.
@@ -391,9 +395,11 @@ The search used OR-Tools CP-SAT 9.15.6755. The proofs retain only the needed ded
 
 As a separate test, [straight_check.py](straight_check.py) checks the step equations and compares the move conditions with Proposition 8 at all 8,406 corners of the 1,401 classes on $4\times3$ and all 307,008 corners of the 34,112 classes on $4\times4$. Every predicted push is valid. The tests omit 208 and 13,852 push directions respectively, but still find a push toward the straight target whenever the discrepancy is nonzero.
 
+[straight_embed.py](straight_embed.py) tests the formula of straight_window.py itself on real classes. It places each class in the window as in the proof, with the extension to the plane and the first maximum of $|\psi|$. It sets every variable from the tiling and evaluates every clause. On every class of the $4\times3$ and $4\times4$ bases other than the straight one, and on every 200th class of the $4\times5$ base, every clause other than the push clauses holds. Every move the formula asserts at a corner of the box is a push of that sign by Proposition 8, 594,545 moves in all. So the formula is consistent apart from the absence of pushes, and its move conditions are sound on these classes.
+
 ### Reproduction
 
-* Run `python straight_window.py` to verify Theorem 17 using [straight66.txt.gz](straight66.txt.gz), [straight67.txt.gz](straight67.txt.gz), [straight76.txt.gz](straight76.txt.gz) and [straight77.txt.gz](straight77.txt.gz) alongside the script. Run `python straight_check.py 4 3` and `python straight_check.py 4 4` for the small-base comparison. Run `python counterexample.py` to verify Proposition 16 on the original base. Use Python with assertions enabled.
+* Run `python straight_window.py` to verify Theorem 17 using [straight66.txt.gz](straight66.txt.gz), [straight67.txt.gz](straight67.txt.gz), [straight76.txt.gz](straight76.txt.gz) and [straight77.txt.gz](straight77.txt.gz) alongside the script. Run `python straight_check.py 4 3` and `python straight_check.py 4 4` for the small-base comparison. Run `python counterexample.py` to verify Proposition 16 on the original base. Use Python with assertions enabled. `python straight_embed.py 4 4 1` runs the embedding test of the formula, and `python counterexample_ext.py 12 11` checks the extension of Proposition 16. [central_extremal.py](central_extremal.py) gives the all-central data of Section 8 (`python central_extremal.py 4 6`).
 
 * [height3.rs](height3.rs) is a standalone Rust program. Compile it with `rustc -O height3.rs -o height3.exe`. It enumerates the tilings of $L\times M\times3$, computes $H$, and has two modes. `height3 L M` tests every strict local extremum of every tiling and prints the counts quoted under "A fixed corner is not enough". `height3 L M fibre` partitions the tilings into height classes and tests the push property for every planar target, giving the first table. On one core the $4\times4$ base takes about 25 minutes in the first mode and 12 minutes in the second.
 * [detour.py](detour.py) and [random_test.py](random_test.py) run the window searches. `python random_test.py L M samples seed 2` prints the radius counts.
@@ -408,5 +414,7 @@ As a separate test, [straight_check.py](straight_check.py) checks the step equat
 Theorem 17 settles the straight-target case of Theorem 5. Proposition 16 shows why requiring a push toward every planar target is too strong, even for classes without cuts. The obstruction at a prescribed corner in Section 7 is compatible with Theorem 17. The proof uses the global maximum of the absolute discrepancy and allows a push elsewhere in its window.
 
 It remains to find a proof of the straight-target result without the finite calculation. The all-central case of the witness-pair question also remains open. The counterexample uses noncentral sites. When all sites are central, the question concerns three planar tilings whose middle one shares no domino with the other two.
+
+There a natural extremal argument fails. Let $\psi=H-G$ for a planar target $G$. Because the middle tiling shares no domino with the outer ones, the corner maximizing $\psi$ and then $h_0+h_2$ is a strict local maximum of $h_0+h_2$. It cannot be lowered exactly when its hot sides lie one in $T_0\setminus T_2$ and one in $T_2\setminus T_0$ and $T_1$ contains at most one cold side. Requiring that this corner can be lowered or its counterpart at the minimum raised holds for every class and target on the $3\times4$, $4\times4$ and $4\times5$ bases. It fails for 1,250 of the 4,080,682 pairs on $4\times6$ and for 3,744 of 9,046,200 sampled pairs on $5\times6$ ([central_extremal.py](central_extremal.py)). So a proof of the all-central case cannot rest on these two corners alone.
 
 For boxes with all three sides greater than three the general connectivity question remains open here.
