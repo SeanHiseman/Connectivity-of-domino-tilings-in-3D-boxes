@@ -137,8 +137,12 @@ Run the programs from `code/layers`. They use only the Python standard library. 
 
 Both the Exchange Claim and the Escape Claim are open. For the Exchange Claim one needs to know which sets $C'$ of layer $l$ give a region $R(l,C')$ with a tiling. By the matroid description this holds if $C'$ has the right size and $|C'\cap F|\le r(F)$ for a suitable list of sets $F$ with rank $r(F)$.
 
-> **Question.** Without low walls, is it enough to take the convex sets $F=\{u:v_m\le u_m\le a_m\text{ for }m=1,2,3\}$ of the layer and the unions of two such sets that overlap?
+An earlier version of this note asked whether, without low walls, it is enough to take the convex sets $F=\{u:v_m\le u_m\le a_m\text{ for }m=1,2,3\}$ of the layer and the unions of two such sets that overlap. **The answer is no.** The sets below are circuits of the matroid: they are dependent, and they become independent when any one cell is removed.
 
-`counting.py` found no exception. For $l=3,4,5$ it tries every $C'$ of the right size, and convex sets alone are enough. For $l=6,7,8$ it tries random sets that fill one or two convex sets almost completely. Here 14,299 of the sets without a tiling break a condition for a convex set, and the other 55 break one for a union of two. A typical set of the second kind consists of two side rows without their common corner cell.
+**Example A, layer 9.** Let $H$ consist of the three side rows $\{u:\min_m u_m=0\}$ without the corners $(9,0,0)$ and $(0,9,0)$. It has 25 cells, which is the rank, and it is a circuit whose closure is the three side rows. So $R(9,H)$ has no tiling. If $|H\cap F|>r(F)$, then $F$ contains $H$ and lies in its closure. No two convex sets inside the three side rows cover $H$, so none of the conditions in the question shows that $R(9,H)$ has no tiling.
 
-If the answer is yes, the Exchange Claim is a statement about matchings in a planar triangle with counting conditions, and the cases of Proposition 3 can be studied with the sets $F$ for which equality holds. The Escape Claim then remains, in the two cases of Lemma 4.
+**Example B, layer 11.** Let $F=\{u:u_1\le1\text{ or }u_2\le1\}\cap\{u:u_3\le8\}$. It has 36 cells, which is the rank, it is a circuit, and it is equal to its closure. So $R(11,F)$ has no tiling, and by the same argument the condition for $F$ itself is the only one that shows this. Every correct list of conditions contains $F$.
+
+`two_sets.py` checks both examples by exact matching computations. The tests in `counting.py` found no exception for $l\le8$. For $l=3,4,5$ it tries every $C'$ of the right size, and convex sets alone are enough. For $l=6,7,8$ it tries random sets that fill one or two convex sets almost completely. In layers $l\le8$ the set of Example A has more cells than the rank, so these tests could not find it.
+
+We do not know a description of all sets $F$ that are needed. The Escape Claim remains open in the two cases of Lemma 4.

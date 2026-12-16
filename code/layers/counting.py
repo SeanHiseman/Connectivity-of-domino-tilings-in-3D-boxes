@@ -1,5 +1,6 @@
 """Section 7 of notes/LAYERS.md: which sets H of layer l give a tiling of the layers < l together with H?  Tests whether a set without a tiling always
-breaks |H & F| <= rank(F) for a convex set F = {v_m <= u_m <= a_m} or for a union of two overlapping ones.   usage: python counting.py l all | seconds [seed]"""
+breaks |H & F| <= rank(F) for a convex set F = {v_m <= u_m <= a_m} or for a union of two overlapping ones.
+True in all tests for l <= 8, false for l = 9 (two_sets.py).   usage: python counting.py l all | seconds [seed]"""
 import sys, time, random
 from itertools import combinations, product
 from collections import Counter
