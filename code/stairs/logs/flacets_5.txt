@@ -1,0 +1,2 @@
+l 5 circuits up to symmetry 50353 connected flats 3 of these irredundant (M/F connected) 3 least hits 1
+  F convex 3 complement convex 3 neither 0

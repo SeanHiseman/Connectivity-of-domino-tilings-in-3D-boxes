@@ -1,0 +1,16 @@
+box (24, 25, 24) region 2756 exterior 11644 total dominoes 7200
+alternating cycle sizes [8, 22, 30, 48, 222]
+interior steps 440 flips 309 trits 131
+11 local 8 walk 448 flips 314 trits 134
+12 local 10 walk 450 flips 316 trits 134
+13 local 6 walk 446 flips 314 trits 132
+22 local 6 walk 446 flips 314 trits 132
+23 local 6 walk 446 flips 314 trits 132
+31 local 4 walk 444 flips 312 trits 132
+32 local 4 walk 444 flips 312 trits 132
+33 local 4 walk 444 flips 312 trits 132
+All eight representative extensions joined by the earlier walks.
+helper (3, 19, 2) (4, 19, 2) local 16 walk 456 flips 316 trits 140 isolated and in type 13 without parallel domino
+helper (3, 19, 2) (3, 20, 2) local 12 walk 452 flips 318 trits 134 isolated and in type 13 without parallel domino
+helper (3, 19, 2) (3, 19, 3) local 12 walk 452 flips 318 trits 134 isolated and in type 13 without parallel domino
+All possible partners of the single exterior helper checked.

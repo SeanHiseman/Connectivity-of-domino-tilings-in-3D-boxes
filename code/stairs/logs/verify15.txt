@@ -1,0 +1,5 @@
+region 744 top 64 dominoes 372 different cells 8
+states 158 components for links and (X) [1, 1, 156]
+partner (3, 11, 2) moves 16 flips 7 trits 9 exterior feasible, isolated replay OK
+partner (2, 12, 2) moves 12 flips 9 trits 3 exterior feasible, isolated replay OK
+partner (2, 11, 3) moves 12 flips 9 trits 3 exterior feasible, isolated replay OK

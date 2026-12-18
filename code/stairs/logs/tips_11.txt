@@ -1,0 +1,27 @@
+l 11 TRAP, Q = [(0, 0, 11), (0, 1, 10), (0, 2, 9), (1, 0, 10), (2, 0, 9), (3, 0, 8)] cells 7
+           O
+          O O
+         O O O
+        O O O .
+       O O O . .
+      O O O . . .
+     O O O . . . .
+    O O O . . . . .
+   Q O O . . . . . .
+  Q O O . . . . . . .
+ Q O O . . . . . . . .
+Q Q Q . . . . . . . . .
+l 11 DOUBLE TIP at [(0, 11, 0)]
+           O
+          O O
+         O O O
+        O O . O
+       O O . . O
+      O O . . . O
+     O O . . . . O
+    O O . . . . . O
+   O O . . . . . . O
+  O O . . . . . . . O
+ O O . . . . . . . . O
+O O . . . . . . . . . O
+l 11 {'flats': 108, 'double_tip': 42, 'trap': 81}

@@ -1,0 +1,4 @@
+all (3, 4, 4) order x {'filters': 8506, "('directions', 1)": 15237, "('directions', 2)": 30910, "('directions', 3)": 10208} 15s
+all (3, 4, 4) order x,-y {'filters': 8506, "('directions', 1)": 15237, "('directions', 2)": 30910, "('directions', 3)": 10208} 16s
+all (3, 4, 4) order -x {'filters': 8506, "('directions', 1)": 9956, "('directions', 2)": 29135, "('directions', 3)": 11022} 16s
+all (3, 4, 4) order -x,-y {'filters': 8506, "('directions', 1)": 9956, "('directions', 2)": 29135, "('directions', 3)": 11022} 15s

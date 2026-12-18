@@ -1,0 +1,2 @@
+l 6 circuits up to symmetry 62023 connected flats 6 of these irredundant (M/F connected) 6 least hits 1
+  F convex 4 complement convex 6 neither 0

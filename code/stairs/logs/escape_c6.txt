@@ -1,0 +1,3 @@
+t 6 states 18 of 18 
+  ('other cells used', 1): 36 
+  ('path length', 3): 36

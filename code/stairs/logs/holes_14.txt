@@ -1,0 +1,17 @@
+l 14 nullity 1 delta -1
+              O
+             O O
+            O O O
+           . O O O
+          . . O O O
+         . . . O O O
+        . . . . O O O
+       . . . . . O O O
+      . . . . . . O O O
+     . . . . . . . O O O
+    . . . . . . . . O O O
+   . . . . . . . . . O O .
+  . . . . . . . . . . O . .
+ O O O O O O O O O O O . . .
+O O O O O O O O O O O . . . .
+l 14 {'draws': 25472, 'flats': 233, 'DIFFERENT': 1}

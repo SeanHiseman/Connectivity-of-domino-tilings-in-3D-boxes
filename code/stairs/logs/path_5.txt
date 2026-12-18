@@ -1,0 +1,2 @@
+t 5 {'ends': 872, 'reducible': 6542303, 'sets C': 51052, ('ends', 2): 872} 
+   rest: (n, shortest way, other cells moved) {} 400s

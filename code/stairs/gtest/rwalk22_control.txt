@@ -1,0 +1,4 @@
+CONTROL R+(2, 15, 5)-(2, 16, 5): 953 moves applied, 0 touching row h, landing half unchanged
+CONTROL R+(17, 1, 4)-(18, 1, 4): 903 moves applied, 0 touching row h, landing half unchanged
+CONTROL R+(2, 18, 2)-(2, 19, 2): 598 moves applied, 0 touching row h, landing half unchanged
+CONTROL R+(12, 1, 9)-(13, 1, 9): 1486 moves applied, 24 touching row h, landing half unchanged

@@ -1,0 +1,3 @@
+axis 1 41 links OK via direct cube supports, exhaustive local tilings, independent completion
+axis 2 74 links OK via direct cube supports, exhaustive local tilings, independent completion
+axis 3 70 links OK via direct cube supports, exhaustive local tilings, independent completion

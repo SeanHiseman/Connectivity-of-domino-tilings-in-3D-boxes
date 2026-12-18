@@ -1,0 +1,4 @@
+all (2, 4, 4) order x {'filters': 683, "('directions', 1)": 795, "('directions', 2)": 1323, "('directions', 3)": 290} 0s
+all (2, 4, 4) order x,-y {'filters': 683, "('directions', 1)": 795, "('directions', 2)": 1323, "('directions', 3)": 290} 1s
+all (2, 4, 4) order -x {'filters': 683, "('directions', 1)": 496, "('directions', 2)": 1282, "('directions', 3)": 309} 0s
+all (2, 4, 4) order -x,-y {'filters': 683, "('directions', 1)": 496, "('directions', 2)": 1282, "('directions', 3)": 309} 0s

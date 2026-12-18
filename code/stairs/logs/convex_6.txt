@@ -1,0 +1,2 @@
+l 6 convex shapes 279 unions 2837 13s
+l 6 {('no tiling', 'convex fails', ''): 2920, ('tiling', 'convex ok', 'unions ok'): 32960}

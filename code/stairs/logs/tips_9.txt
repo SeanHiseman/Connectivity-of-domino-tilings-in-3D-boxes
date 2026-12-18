@@ -1,0 +1,23 @@
+l 9 TRAP, Q = [(0, 8, 1), (0, 9, 0), (1, 7, 1), (1, 8, 0), (2, 7, 0), (3, 6, 0), (4, 5, 0), (5, 4, 0), (6, 3, 0), (7, 2, 0), (8, 1, 0), (9, 0, 0)] cells 13
+         Q
+        O Q
+       O O Q
+      O O O Q
+     O O O O Q
+    O O O O O Q
+   O O O O O O Q
+  O O O O O O O Q
+ O O O O O O O Q Q
+O O O O O O O O Q Q
+l 9 DOUBLE TIP at [(0, 0, 9), (0, 9, 0)]
+         .
+        . .
+       . . .
+      . . . .
+     . . . . .
+    . . . . . .
+   . . . . . . .
+  . . . . . . . .
+ . . . . . . . . .
+O O O O O O O O O O
+l 9 {'flats': 71, 'double_tip': 28, 'trap': 47}

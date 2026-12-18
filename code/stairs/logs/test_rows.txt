@@ -1,0 +1,23 @@
+i+j=1 nonempty sets 3 OK
+i+j=2 nonempty sets 7 OK
+i+j=3 nonempty sets 15 OK
+i+j=4 nonempty sets 31 OK
+i+j=5 nonempty sets 63 OK
+i+j=6 nonempty sets 127 OK
+i+j=7 nonempty sets 255 OK
+i+j=8 nonempty sets 511 OK
+i+j=9 nonempty sets 1023 OK
+i+j=10 nonempty sets 2047 OK
+i+j=11 nonempty sets 4095 OK
+i+j=12 nonempty sets 8191 OK
+t=15 w=3 original 293 black cells all deletions OK
+t=15 w=3 shuffled 293 black cells all deletions OK
+t=17 w=3 original 427 black cells all deletions OK
+t=17 w=3 shuffled 427 black cells all deletions OK
+t=24 w=6 original 1179 black cells all deletions OK
+t=24 w=6 shuffled 1179 black cells all deletions OK
+t=32 w=8 original 2769 black cells all deletions OK
+t=32 w=8 shuffled 2769 black cells all deletions OK
+t=35 w=9 boundary failure 65 vs 64 OK
+t=40 w=11 original 5326 black cells all deletions OK
+t=40 w=11 shuffled 5326 black cells all deletions OK

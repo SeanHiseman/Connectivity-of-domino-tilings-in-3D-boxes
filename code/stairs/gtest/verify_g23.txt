@@ -1,0 +1,8 @@
+1. W tiles the complement (13806 cells); two tilings of R (2444 cells): OK
+2. C = X + E + 41 loose cells of the triangle, apex (2, 1, 20) loose: OK
+3. |X|=60 |Y|=59 |E|=43 |P|=104 = |X|+|E|+1; X->Y+O, E->Row0+O, 22 cells of level t-2 row 0 see 21 below: OK
+4. row h: 3 cells, 2 places; row n halves 2+1 balanced; strips disjoint below n; only the apex joins the halves: OK
+5. all 156 missing cells use side-safe partners (rule i: 152, rule ii: 4): OK
+6. left tiling lands in the left half (exit (0, 21, 2)), right tiling in the right half (exit (21, 0, 2)): OK
+7. 157 regions; 157 half-changing supports through row h, every one has an untileable rest: OK
+ALL CHECKS PASSED

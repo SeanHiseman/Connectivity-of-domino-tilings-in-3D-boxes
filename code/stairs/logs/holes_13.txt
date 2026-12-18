@@ -1,0 +1,16 @@
+l 13 nullity 1 delta 0
+             O
+            O O
+           O O .
+          O O . .
+         O O . . .
+        O O . . . .
+       O O . . . . .
+      O O . . . . . .
+     O O . . . . . . .
+    O O . . . . . . . .
+   O O . . . . . . . . .
+  . O . . . . . . . . . .
+ . . O O O O O O O O O O O
+. . . O O O O O O O O O O O
+l 13 {'draws': 35264, 'flats': 200, 'DIFFERENT': 1}

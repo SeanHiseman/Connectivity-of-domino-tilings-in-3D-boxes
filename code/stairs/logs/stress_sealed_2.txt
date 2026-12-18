@@ -1,0 +1,41 @@
+no tiling: 26444
+one direction: 19897
+('both c-d and c-g, distances', (1, 1), 'D_m', 1): 1306
+('both c-d and c-g, distances', (1, 1), 'D_m', 2): 1360
+('both c-d and c-g, distances', (1, 1), 'D_m', 3): 1433
+('both c-d and c-g, distances', (1, 2), 'D_m', 1): 2817
+('both c-d and c-g, distances', (1, 2), 'D_m', 2): 3096
+('both c-d and c-g, distances', (1, 2), 'D_m', 3): 3047
+('both c-d and c-g, distances', (1, 3), 'D_m', 1): 2798
+('both c-d and c-g, distances', (1, 3), 'D_m', 2): 3075
+('both c-d and c-g, distances', (1, 3), 'D_m', 3): 3052
+('both c-d and c-g, distances', (1, 4), 'D_m', 1): 2811
+('both c-d and c-g, distances', (1, 4), 'D_m', 2): 3044
+('both c-d and c-g, distances', (1, 4), 'D_m', 3): 3129
+('both c-d and c-g, distances', (2, 2), 'D_m', 1): 1363
+('both c-d and c-g, distances', (2, 2), 'D_m', 2): 1504
+('both c-d and c-g, distances', (2, 2), 'D_m', 3): 1492
+('both c-d and c-g, distances', (2, 3), 'D_m', 1): 2601
+('both c-d and c-g, distances', (2, 3), 'D_m', 2): 2677
+('both c-d and c-g, distances', (2, 3), 'D_m', 3): 2793
+('both c-d and c-g, distances', (2, 4), 'D_m', 1): 2149
+('both c-d and c-g, distances', (2, 4), 'D_m', 2): 2631
+('both c-d and c-g, distances', (2, 4), 'D_m', 3): 2480
+('both c-d and c-g, distances', (3, 3), 'D_m', 1): 1052
+('both c-d and c-g, distances', (3, 3), 'D_m', 2): 1240
+('both c-d and c-g, distances', (3, 3), 'D_m', 3): 1213
+('both c-d and c-g, distances', (3, 4), 'D_m', 1): 1410
+('both c-d and c-g, distances', (3, 4), 'D_m', 2): 1652
+('both c-d and c-g, distances', (3, 4), 'D_m', 3): 1452
+('both c-d and c-g, distances', (4, 4), 'D_m', 1): 119
+('both c-d and c-g, distances', (4, 4), 'D_m', 2): 337
+('both c-d and c-g, distances', (4, 4), 'D_m', 3): 148
+('directions', (1, 2), 'links', ('b',), 'joined'): 35882
+('directions', (1, 2, 3), 'links', ('b', 'a', 'a'), 'joined'): 20214
+('directions', (1, 2, 3), 'links', ('b', 'a', 'd'), 'joined'): 1108
+('directions', (1, 2, 3), 'links', ('b', 'a', None), 'joined'): 2
+('directions', (1, 2, 3), 'links', ('b', 'd', 'a'), 'joined'): 886
+('directions', (1, 2, 3), 'links', (None, 'a', 'a'), 'joined'): 1186
+('directions', (1, 2, 3), 'links', (None, 'd', 'd'), 'joined'): 3
+('directions', (1, 3), 'links', ('a',), 'joined'): 8772
+('directions', (1, 3), 'links', ('d',), 'joined'): 84

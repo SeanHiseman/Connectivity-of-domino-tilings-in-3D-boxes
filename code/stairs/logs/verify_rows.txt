@@ -1,0 +1,2 @@
+through level 80 {'passed': 105, 'parameters': 14535, 'tokens': 1552786, 'one': 8, 'wide': 47}
+All certificates matched. Every non-corner top white and every remaining black can be deleted together.

@@ -1,0 +1,5 @@
+t 8 states 15 of 15 
+  ('other cells used', 1): 18 
+  ('other cells used', 3): 12 
+  ('path length', 3): 18 
+  ('path length', 5): 12

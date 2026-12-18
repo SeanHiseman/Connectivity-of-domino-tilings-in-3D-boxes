@@ -1,0 +1,10 @@
+exit 1 strip matchings 18 states 2646
+exit 2 strip matchings 1 states 7
+exit 20 strip matchings 1 states 7
+exit 21 strip matchings 18 states 126
+exit 22 strip matchings 171 states 1197
+states 3983 ordinary component sizes [2646, 7, 1330]
+ordinary groups 175 tree links 172 flip 25 trit 147
+partner (4, 19, 2) links 41 flip 5 trit 36
+partner (3, 20, 2) links 74 flip 8 trit 66
+partner (3, 19, 3) links 70 flip 4 trit 66

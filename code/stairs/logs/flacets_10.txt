@@ -1,0 +1,15 @@
+l 10 circuits up to symmetry 89948 connected flats 21 of these irredundant (M/F connected) 21 least hits 1
+  F convex 11 complement convex 16 neither 2
+          .                       .                       .                       .                       .          
+         . .                     . .                     . .                     . .                     . .         
+        . . .                   . . .                   . . .                   . . .                   . . .        
+       . . . .                 . . . .                 . . . .                 . . . .                 . . . .       
+      . . . . .               . . . . .               . . . . .               . . . . .               . . . . .      
+     . . . . . .             . . . . . .             . . . . . .             . . . . . .             O . . . . .     
+    . . . . . . .           . . . . . . .           . . . . . . .           . . . . . . .           O O . . . . .    
+   . . . . . . . .         O O O O O . . .         O O O O O . . .         O O O O O O . .         O O O . . . . .   
+  O O O O O O O . .       O O O O O O . . .       O O O O O O . . .       O O O O O O O . .       O O O O O O O . .  
+ O O O O O O O O . .     O O O O O O O . . .     O O O O O O O . . .     O O O O O O O O . .     O O O O O O O O . . 
+O O O O O O O O O . .   O O O O O O O O . . .   O O O O O O O O O O O   O O O O O O O O O . .   O O O O O O O O O . .
+F- 1                    F- 1                    -- 2                    F- 59                   -- 2                 
+

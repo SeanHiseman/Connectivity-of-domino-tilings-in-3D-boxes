@@ -1,0 +1,5 @@
+t 6 rule corner first {'layers': 8191, 'steps': 98292} failures at (cell, cells left): {}
+t 6 rule corner first, wall last {'layers': 7030, 'steps': 84360} failures at (cell, cells left): {}
+t 6 rule middle first {'layers': 6349, 'steps': 76180, 'fail': 1} failures at (cell, cells left): {((1, 2, 3), 9): 1}
+t 6 rule fixed order {'layers': 6993, 'steps': 83916} failures at (cell, cells left): {}
+t 6 rule wall first {'layers': 7907, 'steps': 94884} failures at (cell, cells left): {}

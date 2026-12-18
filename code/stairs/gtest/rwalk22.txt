@@ -1,0 +1,9 @@
+R: 828 moves applied, 0 touching row h, landing half unchanged
+R+(8, 7, 7)-(8, 7, 8): 1060 moves applied, 0 touching row h, landing half unchanged
+R+(4, 5, 13)-(5, 5, 13): 1143 moves applied, 0 touching row h, landing half unchanged
+R+(10, 5, 7)-(10, 6, 7): 1191 moves applied, 0 touching row h, landing half unchanged
+R+(2, 11, 9)-(3, 11, 9): 992 moves applied, 0 touching row h, landing half unchanged
+R+(2, 17, 3)-(3, 17, 3): 809 moves applied, 0 touching row h, landing half unchanged
+R+(15, 5, 2)-(15, 5, 3): 572 moves applied, 0 touching row h, landing half unchanged
+R+(3, 5, 14)-(4, 5, 14): 915 moves applied, 0 touching row h, landing half unchanged
+R+(9, 8, 5)-(9, 8, 6): 917 moves applied, 0 touching row h, landing half unchanged

@@ -1,0 +1,2 @@
+t 11 {'states': 3284, 'paths': 48, 'searched': 19, 'chord': 2, 'split': 27, 'cap hit': 1} 
+  (n, length of the way) {(2, 3): 7, (2, 4): 1, (2, 5): 1, (3, 2): 8, (3, 4): 1}

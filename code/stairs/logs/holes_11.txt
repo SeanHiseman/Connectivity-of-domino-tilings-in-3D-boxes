@@ -1,0 +1,27 @@
+l 11 nullity 1 delta 0
+           O
+          O O
+         O O .
+        O O . .
+       O O . . .
+      O O . . . .
+     O O . . . . .
+    O O . . . . . .
+   O O . . . . . . .
+  . O . . . . . . . .
+ . . O O O O O O O O O
+. . . O O O O O O O O O
+l 11 nullity 1 delta 0
+           .
+          . .
+         . . .
+        O O O O
+       O O . O O
+      O O . . O O
+     O O . . . O O
+    O O . . . . O O
+   O O . . . . . O O
+  O O . . . . . . O O
+ O O . . . . . . . O O
+O O . . . . . . . . O O
+l 11 {'draws': 72954, 'flats': 140, 'DIFFERENT': 3}

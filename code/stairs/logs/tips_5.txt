@@ -1,0 +1,15 @@
+l 5 TRAP, Q = [(0, 0, 5), (0, 1, 4), (0, 2, 3), (0, 3, 2), (0, 4, 1), (0, 5, 0), (1, 4, 0)] cells 8
+     O
+    O O
+   O O O
+  O O O O
+ O O O O Q
+Q Q Q Q Q Q
+l 5 DOUBLE TIP at [(0, 5, 0), (5, 0, 0)]
+     O
+    . O
+   . . O
+  . . . O
+ . . . . O
+. . . . . O
+l 5 {'flats': 10, 'double_tip': 3, 'trap': 7}

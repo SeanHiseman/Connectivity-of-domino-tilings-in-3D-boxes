@@ -1,0 +1,34 @@
+DEAD C [(2, 1, 6)] dirs [((2, 1, 6), ([0, 2], {(0, 2): None}))]
+            O               .
+           O O              . .
+          O . .             . . .
+         O . . .            . . . .
+        O . . . .           . . . . .
+       O . . . . .          . . . . . .
+      . O . . . . .         . . . . . . .
+     . O O O O O O O        . O . . . . . .
+    . . . O O O O O O       . . . . . . . . .
+          . . . . . . . . . .
+DEAD C [(1, 1, 7)] dirs [((1, 1, 7), ([1, 2], {(1, 2): None}))]
+            O               .
+           O .              . .
+          O . .             . . .
+         O . . .            . . . .
+        O . . . .           . . . . .
+       O . . . . .          . . . . . .
+      O . . . . . O         . . . . . . .
+     O O . . O O O O        . . . . . . . .
+    . . O O O O O O O       . O . . . . . . .
+          . . . . . . . . . .
+DEAD C [(1, 1, 7)] dirs [((1, 1, 7), ([0, 2], {(0, 2): None}))]
+            O               .
+           O O              . .
+          O O O             . . .
+         O O . .            . . . .
+        O O . . .           . . . . .
+       O . . . . .          . . . . . .
+      O . . . . . .         . . . . . . .
+     . O . . . . . .        . . . . . . . .
+    . O O O O O O O O       . O . . . . . . .
+          . . . . . . . . . .
+t 9 box no low walls {'DEAD: no cell works': 9, 'checks': 79063, 'failing cell, another works': 10, 'holes not reachable': 1181, 'no state': 88, 'states': 37880, "('cells left', 1)": 16381, "('cells left', 10)": 36, "('cells left', 11)": 831, "('cells left', 12)": 1395, "('cells left', 2)": 6480, "('cells left', 3)": 3525, "('cells left', 4)": 2496, "('cells left', 5)": 1006, "('cells left', 6)": 2386, "('cells left', 7)": 1128, "('cells left', 8)": 1875, "('cells left', 9)": 341, "('directions', 1)": 44924, "('directions', 2)": 28289, "('directions', 3)": 5850, "('link', 'a')": 31633, "('link', 'b')": 12596, "('link', 'd')": 1483, "('link', None)": 127} FAILURES {((1, 2, 6), 1): 4, ((1, 1, 7), 1): 5, ((2, 3, 4), 9): 4, ((1, 4, 4), 9): 1, ((1, 2, 6), 2): 2, ((1, 2, 6), 3): 2, ((1, 1, 7), 4): 1} DEAD {((1, 2, 6),): 4, ((1, 1, 7),): 5}

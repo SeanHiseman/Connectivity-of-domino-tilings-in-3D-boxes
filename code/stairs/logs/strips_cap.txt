@@ -1,0 +1,4 @@
+t=27 a=2 b=5 q=5 k=22 filler untileable
+t=27 a=3 b=4 q=5 k=22 filler untileable
+t=27 a=4 b=3 q=5 k=22 filler untileable
+t=27 a=5 b=2 q=5 k=22 filler untileable

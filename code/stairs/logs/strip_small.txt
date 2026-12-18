@@ -1,0 +1,14 @@
+box (2, 2, 2) regions 7 deletion tests 92 OK
+box (2, 2, 3) regions 13 deletion tests 336 OK
+box (2, 3, 3) regions 27 deletion tests 1452 OK
+level 2 two cuts from full tilings deletion tests 6 OK
+level 3 two cuts from full tilings deletion tests 12 OK
+level 4 two cuts from full tilings deletion tests 20 OK
+level 5 two cuts from full tilings deletion tests 30 OK
+level 6 two cuts from full tilings deletion tests 42 OK
+level 7 two cuts from full tilings deletion tests 56 OK
+level 8 two cuts from full tilings deletion tests 72 OK
+level 9 two cuts from full tilings deletion tests 90 OK
+level 10 two cuts from full tilings deletion tests 110 OK
+level 11 two cuts from full tilings deletion tests 132 OK
+level 12 two cuts from full tilings deletion tests 156 OK

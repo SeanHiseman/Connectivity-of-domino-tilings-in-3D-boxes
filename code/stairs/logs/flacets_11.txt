@@ -1,0 +1,30 @@
+l 11 circuits up to symmetry 56375 connected flats 30 of these irredundant (M/F connected) 30 least hits 1
+  F convex 16 complement convex 18 neither 5
+           .                         .                         .                         .                         .                         .                         .           
+          . .                       . .                       . .                       . .                       . .                       . .                       . .          
+         . . .                     . . .                     . . .                     . . .                     . . .                     . . .                     . . .         
+        . . . .                   . . . .                   . . . .                   . . . .                   . . . .                   . . . .                   . . . .        
+       . . . . .                 . . . . .                 . . . . .                 . . . . .                 . . . . .                 . . . . .                 . . . . .       
+      . . . . . .               . . . . . .               . . . . . .               . . . . . .               . . . . . .               . . . . . .               . . . . . .      
+     . . . . . . .             . . . . . . .             . . . . . . .             . . . . . . .             . . . . . . .             . . . . . . .             . . . . . . .     
+    . . . . . . . .           . . . . . . . .           O O O O . . . .           . . . . . . . .           . . . . . . . .           O O O O . . . .           O O O O O . . .    
+   . . . . . . . . .         O O O O O O . . .         O O O O O . . . .         O O O O O O . . .         O O O O O O O . .         O O O O O . . . .         O O O O O O . . .   
+  O O O O O O O O . .       O O O O O O O . . .       O O O O O O . . . .       O O O O O O O . . .       O O O O O O O O . .       O O O O O O . . . .       O O O O O O O . . .  
+ O O O O O O O O O . .     O O O O O O O O . . .     O O O O O O O . . . .     O O O O O O O O . . .     O O O O O O O O O . .     O O O O O O O . . . .     O O O O O O O O . . . 
+O O O O O O O O O O . .   O O O O O O O O O . . .   O O O O O O O O . . . .   O O O O O O O O O O O O   O O O O O O O O O O . .   O O O O O O O O O O O O   O O O O O O O O O . . .
+F- 1                      F- 1                      F- 1                      -- 1                      F- 30                     -- 1                      F- 46                  
+
+           .                         .                         .                         .                         .           
+          . .                       . .                       . .                       . .                       . .          
+         . . .                     . . .                     . . .                     . . .                     . . .         
+        . . . .                   . . . .                   . . . .                   . . . .                   . . . .        
+       . . O . .                 . . . . .                 . . . . .                 . . . . .                 . . . . .       
+      . . O O . .               O . . . . .               . . . . . .               . . . . . .               . . . . . .      
+     . . O O O . .             O O . . . . .             . . . . . . .             . . . . . . .             . . . . . . .     
+    . . O O O O . .           O O O . . . . .           O O O O O . . .           O O O O . . . .           O O O O O O . .    
+   . . O O O O O . .         O O O O . . . . .         O O O O O O . . .         O O O O O . . . .         O O O O O O O . .   
+  . . O O O O O O . .       O O O O O O O O . .       O O O O O O O . . .       O O O O O O . . . .       O O O O O O O O . .  
+ . . O O O O O O O . .     O O O O O O O O O . .     O O O O O O O O . . .     O O O O O O O O O O O     O O O O O O O O O . . 
+. . O O O O O O O O . .   O O O O O O O O O O . .   O O O O O O O O O O O O   O O O O O O O O O O O O   O O O O O O O O O O . .
+F- 2                      -- 3                      -- 2                      -- 4                      F- 96                  
+

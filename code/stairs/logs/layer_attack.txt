@@ -1,0 +1,8 @@
+t 6 ring box none {'sets C': 22187, 'no tiling': 5789} graphs by size (10 = 10 or more) {1: 594, 2: 474, 3: 2197, 4: 168, 5: 121, 6: 489, 7: 797, 8: 924, 9: 204, 10: 16219} 480s
+t 6 few box none {'sets C': 130416, 'no tiling': 2834} graphs by size (10 = 10 or more) {1: 4463, 2: 12681, 3: 6212, 4: 13339, 5: 4841, 6: 10946, 7: 1422, 8: 7633, 9: 2612, 10: 66267} 480s
+t 6 ring box none {'no tiling': 5831, 'sets C': 22685} graphs by size (10 = 10 or more) {1: 578, 2: 499, 3: 2183, 4: 196, 5: 131, 6: 471, 7: 842, 8: 968, 9: 217, 10: 16600} 480s
+t 6 few box none {'sets C': 136967, 'no tiling': 3092} graphs by size (10 = 10 or more) {1: 4522, 2: 12852, 3: 6695, 4: 13511, 5: 5049, 6: 11738, 7: 1391, 8: 7969, 9: 2777, 10: 70463} 480s
+t 7 ring box none {'sets C': 150, 'no tiling': 67} graphs by size (10 = 10 or more) {1: 4, 2: 2, 3: 14, 5: 1, 7: 4, 8: 7, 9: 1, 10: 117} 480s
+t 7 few box 4,4,4 {'sets C': 11839} graphs by size (10 = 10 or more) {10: 11839} 480s
+t 7 few box none {'sets C': 3430, 'no tiling': 69} graphs by size (10 = 10 or more) {1: 67, 2: 227, 3: 115, 4: 270, 5: 92, 6: 246, 7: 17, 8: 144, 9: 52, 10: 2200} 484s
+t 7 few box none {'sets C': 1154, 'no tiling': 22} graphs by size (10 = 10 or more) {1: 21, 2: 95, 3: 35, 4: 105, 5: 19, 6: 89, 7: 11, 8: 69, 9: 12, 10: 698} 486s

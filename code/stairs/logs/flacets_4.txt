@@ -1,0 +1,2 @@
+l 4 circuits up to symmetry 1082 connected flats 2 of these irredundant (M/F connected) 2 least hits 1
+  F convex 2 complement convex 2 neither 0
