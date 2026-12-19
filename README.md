@@ -35,6 +35,7 @@ A domino covers two face-adjacent cells. A flip switches two dominoes in a squar
   * The note gives the exhaustive and SAT evidence (SAT results are uncertified) and the open questions.
   * [The funnel fails for simply connected duplexes](notes/DUPLEX.md) gives a checked two-floor counterexample on a hole-free base of 153 cells. Every one of its 28 trits raises the twist. Run `python verify_duplex.py` in `code/twist`.
   * [The funnel holds in every two-floor box](notes/FUNNEL.md) gives a hand proof. In a tiling with the most vertical dominoes in its flip component, an outermost bend always gives a twist-lowering trit, because its fourth corner exists in a rectangle. It also gives finite checks on three floors.
+  * [A single excursion raises the best vertical count in two floors](notes/EXCURSION.md) proves by hand that every twist-zero flip component of a two-floor box reaches one with more vertical dominoes through twist ±1. With the funnel this gives a proof of two-floor connectivity that uses only the rectangle boundary. The note also shows that an $a\times b\times4$ box is connected exactly when every tiling can reach a tiling with no vertical domino crossing the middle plane.
 
 The proofs identify the finite computations they use. The accompanying certificates and independent checks include the local rematching verifier from the [original box-dimer repository](https://github.com/SeanHiseman/box-dimer-flip-trit/tree/f45396e565ac995968fabeba32c08b81d3e7fe84).
 
@@ -48,7 +49,7 @@ The proofs identify the finite computations they use. The accompanying certifica
 * `code/cycles/`: the programs for [CYCLES](notes/CYCLES.md).
 * `code/layers/`: the programs for [LAYERS](notes/LAYERS.md).
 * `code/stairs/`: the programs, logs and certificates for [STAIRS](notes/STAIRS.md), [PATHS](notes/PATHS.md), [TWOSTRIPS](notes/TWOSTRIPS.md), [ROWS](notes/ROWS.md), [COUNTING](notes/COUNTING.md) and [SIDE](notes/SIDE.md). The checkers `verify15.py`, `verify24.py`, `verify_rows.py`, `verify_strips.py` and `gtest/verify_g.py` use only the standard library.
-* `code/twist/`: the programs and the certificate `duplex.txt` for [TWIST](notes/TWIST.md), [DUPLEX](notes/DUPLEX.md) and [FUNNEL](notes/FUNNEL.md). `verify_duplex.py` uses only the standard library. The SAT scripts, and `check_funnel.py` which calls them, need `python-sat`.
+* `code/twist/`: the programs and the certificate `duplex.txt` for [TWIST](notes/TWIST.md), [DUPLEX](notes/DUPLEX.md), [FUNNEL](notes/FUNNEL.md) and [EXCURSION](notes/EXCURSION.md). `verify_duplex.py` uses only the standard library. The SAT scripts, and `check_funnel.py` which calls them, need `python-sat`.
 * `references/`: notes on related papers by others. The papers themselves are kept in `references/papers/` locally and are not in the repository.
 
 Each note says from which folder to run its programs.

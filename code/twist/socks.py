@@ -1,7 +1,9 @@
 """All duplex flip components, contracting doubled edges. See notes/DUPLEX.md.
 python socks.py rect 4 6
+python socks.py rect 3 7 --z
 python socks.py poly 10
 """
+from array import array
 from collections import Counter
 from functools import cache
 import sys
@@ -59,7 +61,7 @@ def enumerate_socks(D):
     return rec(0, 0, 0), faces, cells
 
 
-def check(D, test_bends=False):
+def check(D, test_bends=False, test_z=False):
     socks, faces, cells = enumerate_socks(D)
     if test_bends:
         from check_bends import tester
@@ -88,6 +90,7 @@ def check(D, test_bends=False):
     assert min(len({p[k] for p in D}) for k in (0, 1)) < 16
     steps = [16**i for i in range(len(faces))]
     seen, parent, weights, twists, jewel = {}, [], [], [], []
+    trits = array('I')
     exits, lower, direct = set(), set(), set()
     def root(i):
         while i != parent[i]:
@@ -115,6 +118,8 @@ def check(D, test_bends=False):
             big, small = (i, j) if h[k] > 0 else (j, i)
             if J ^ jewel[j] in diagonals:
                 assert abs(w - twists[j]) == 1
+                if test_z:
+                    trits.extend((i, j))
                 src = i if abs(w) > abs(twists[j]) else j
                 exits.add(src)
                 if src == big:
@@ -145,9 +150,61 @@ def check(D, test_bends=False):
                     print('local obstacle', sorted(D), faces, code, twists[i], i in exits, flush=True)
                 stats['stuck'] += 1
     count.cache_clear()
+    if test_z:
+        report_z(cells, seen, jewel, twists, sizes, root, trits)
     if test_bends:
         print('bend cases', test.counts)
     return stats
+
+
+def report_z(cells, seen, jewel, twists, sizes, root, trits):
+    """Contract flip edges first, then add trit edges in increasing twist windows."""
+    best, rep = {}, {}
+    for code, i in seen.items():
+        c = root(i)
+        v = jewel[i].bit_count()
+        if v > best.get(c, -1):
+            best[c], rep[c] = v, code
+    edges = {c: set() for c in sizes}
+    pairs = iter(trits)
+    for i, j in zip(pairs, pairs):
+        c, d = root(i), root(j)
+        edges[c].add(d)
+        edges[d].add(c)
+    zero = {c for c in sizes if twists[c] == 0}
+    top = root(seen[0])
+    assert top in zero and best[top] == len(cells)
+    parent = {c: c for c in sizes}
+
+    def find(c):
+        while c != parent[c]:
+            parent[c] = parent[parent[c]]
+            c = parent[c]
+        return c
+
+    window = 0 if len(zero) == 1 else None
+    for k in range(1, max(1, max(twists), -min(twists)) + 1):
+        for c in sizes:
+            if abs(twists[c]) == k:
+                for d in edges[c]:
+                    if abs(twists[d]) < k:
+                        parent[find(c)] = find(d)
+        if k == 1:
+            groups = {find(c) for c in zero}
+            weak = [c for c in zero - {top} if not any(
+                find(d) == find(c) and best[d] > best[c] for d in zero)]
+        if all(find(c) == find(top) for c in zero):
+            if window is None:
+                window = k
+            break
+    fail = [c for c in zero - {top} if not any(
+        d in zero and best[d] > best[c] for m in edges[c] for d in edges[m])]
+    print('twist range', min(twists), max(twists), 'zero (size, maxV)',
+          sorted(((sizes[c], best[c]) for c in zero), reverse=True),
+          'Z1 groups', len(groups), 'window', window,
+          'Z+ failures', len(fail), 'weak failures', len(weak))
+    for c in fail:
+        print('Z+ fails: size', sizes[c], 'maxV', best[c], 'code', rep[c])
 
 
 def canonical(D):
@@ -193,6 +250,7 @@ if __name__ == '__main__':
     else:
         from count import count
         a, b = map(int, sys.argv[2:4])
-        stats = check({(x, y) for x in range(a) for y in range(b)}, '--bends' in sys.argv)
+        stats = check({(x, y) for x in range(a) for y in range(b)},
+                      '--bends' in sys.argv, '--z' in sys.argv)
         print(a, b, stats)
         assert stats['tilings'] == count(2, min(a, b), max(a, b))

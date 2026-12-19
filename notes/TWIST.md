@@ -41,6 +41,7 @@ See [DUPLEX.md](DUPLEX.md) for the duplex certificate, exhaustive tests and thei
 | SAT, flip-isolated, twist ≥ 1, no down-trit | none in 4×5×6, 4×6×6, 5×6×6, 6×6×6 |
 | Two floors, every component on 3×3 to 3×11, 4×4 to 4×8, 5×5 and 5×6 | F passes. Multiple zero components occur, including nine on 4×8 |
 | [All two-floor rectangles](FUNNEL.md) | **F proved by hand.** At positive twist either a down-trit is available or at most three flips add two verticals. No outside review |
+| [Two-floor zero components](EXCURSION.md) | **Z+ and Z1 proved by hand.** A single excursion raises the best vertical count by at least two. No outside review |
 | Hole-free polyomino bases | No failure through 17 cells. All shapes through 12, then all with a 3×3 square, necessary for nonzero twist |
 | [153-cell base](../code/twist/duplex.txt), two floors | **F fails.** Twist +1, no flips, 28 trits all raising. Verified by `verify_duplex.py`. The vertical completion in 15×17×2 has 16 down-trits |
 | Three floors, every component in 2×4×3, 3×4×3 and 4×4×3 | F passes. The last box has 10,885,344 tilings and 37 components, 17 at zero |
@@ -104,7 +105,11 @@ All passed on every a×b×2 through 3×7 and 4×5. Only 3×7×2 is non-vacuous t
 
 **Above two floors, verticals shifted by one floor are the obstacle.** Counting only verticals on floors 2k, 2k+1, the superlevel sets are connected on 2×2×4, 2×3×4, 3×3×4, 2×2×6 and 2×4×4. They fail on 2×3×6: two twist-0 components of 9 tilings each, whose middle floors are shifted verticals, are trapped at level 8. This is the same obstruction as the 3×6×3 example in [FUNNEL.md](FUNNEL.md) §6.
 
-**The Z half.** `z1_two.py`: in 3×7×2 the twist-0 flip components (856,617, 7, 7) join within |twist| ≤ 1. The twist range there is only −2..2, so this is weak evidence.
+**The Z half, 2026-12-19.** [EXCURSION.md](EXCURSION.md) proves Z+ for every two-floor rectangle. Among maximizers of the number of verticals, minimize the sum of their row numbers. A corner trit at the first face of maximum positive height exposes a gain of two within three flips. Otherwise two adjacent jewels could move down by four flips in the original component. F at a maximizer of the new component supplies the return trit. The strict gain gives Z1, hence another proof of two-floor connectivity.
+
+`python socks.py rect a b --z` checked all lengths through 3×11, 4×8 and 5×6. Nine bases have multiple zero components, all with least window one. All 38 smaller components pass Z+. The two seven-tiling components of 3×7×2 start with five verticals at best and reach seven by the return trit. The independent `z1_two.py` agreed on 3×5 and 3×7. `check_z_rect2.py` replayed the local moves through 3×7 and 4×5.
+
+**Four floors.** If the minimum number of middle-gap verticals in a zero component is zero, apply F in the two slabs in pairs, then Z1 separately. In 4×4×4, eight isolated zero tilings each have four middle-gap verticals. Every neighbouring flip component has minimum four, yet a return trit reaches a component with minimum zero (`check_z_four.py`). This is why the final flips matter.
 
 ## 4. Smaller observations
 
@@ -113,6 +118,5 @@ All passed on every a×b×2 through 3×7 and 4×5. Only 3×7×2 is non-vacuous t
 
 ## 5. Open questions
 
-1. **Z in two floors.** In two-floor rectangles, does every twist-zero flip component not containing the all-vertical tiling have an excursion (a trit to twist ±1, flips, a trit back to twist 0) that reaches a twist-zero component with more vertical dominoes? This would give Z1 by induction, and with [FUNNEL.md](FUNNEL.md) a proof of two-floor connectivity that uses only the rectangle boundary. Trits keep the vertical count, so only strictness is in question.
-2. **Three floors.** At a positive bend the fourth site may use the other pair of floors. Control these cases after maximizing verticals, minimizing lower verticals and then minimizing x-dominoes, allowing setup flips before the down-trit. See the tests in [FUNNEL.md](FUNNEL.md).
-3. **Four floors**, the first height with open boxes (4×6×6): F and Z there, against verticals shifted by one floor.
+1. **Four floors: reaching the middle cut.** Let D count the verticals crossing the middle gap of an a×b×4 box. Tilings with D = 0 split into two two-floor slabs. Those are connected, so the box is connected if and only if every tiling reaches D = 0 (the cut reduction of [PC4168.md](PC4168.md) for one plane). The extremal argument of [EXCURSION.md](EXCURSION.md) §2 uses no twist. Does a bounded excursion always lower the minimum of D over a flip component? In 4×4×4, one trit followed by flips is not enough (`check_z_four.py`). The first open box is 6×6×4.
+2. **Three floors** (lower priority, since boxes with a side of three are already connected). At a positive bend the fourth site may use the other pair of floors. Control these cases after maximizing verticals, minimizing lower verticals and then minimizing x-dominoes, allowing setup flips before the down-trit. See the tests in [FUNNEL.md](FUNNEL.md).
