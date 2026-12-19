@@ -81,9 +81,7 @@ All lengths in the following ranges passed. Counts are for the last length only.
 
 The [SAT table](TWIST.md) is uncertified evidence only. No SAT conclusion or enumeration result is a premise of the theorem.
 
-## 6. What survives on three floors?
-
-The fourth site still exists, but the two-floor dichotomy is lost. At a bottom-middle bend, $q$ may have a middle-top vertical domino and a bottom horizontal partner. That gives neither the required jewel nor two horizontal directions. The third floor also contributes to the shade sum.
+## 6. Three floors: finite checks
 
 **Maximizing verticals alone fails.** Run `python check_three_min.py`. The $3\times6\times3$ partner array in `example()` has twist $+1$, 16 verticals and no down-trit. A middle floor of 18 cubes leaves an even number of horizontal endpoints, so a higher vertical count would have to be 18. At 18 every column has only one horizontal partner and the shade sum vanishes. Thus the example really maximizes verticals in its positive component. The flip on indices $\{1,4,19,22\}$ exposes a down-trit on $\{19,21,22,36,37,39\}$, using $x+3y+18z$.
 
@@ -111,10 +109,6 @@ The brute-force comparison in `check_three_min.py` checked the predicates and de
 
 These are finite computational checks. Survivors need only satisfy the necessary local conditions. They need not be actual lexicographic minima. In particular the two long width-five runs do not disprove a one-flip assertion at true minima.
 
-## 7. Reread and limits
+## 7. Status
 
-I rechecked the two-floor proof from the partner directions. The trit also changes the contributions at $r,s$. Each contributes $-\epsilon$ to the change. In case 3 the first flip creates precisely the edge used by the second. Both occur before creating the two verticals. The first maximum uses a **fixed** transverse vector even for a reversed bend. The second maximum fixes the ordered pair, so it cannot switch direction along the diagonal. The sole geometric implication requiring a rectangle is the existence of $q$.
-
-I found no remaining gap in sections 1–3. A second check re-derived sections 1–3 step by step and found no gap either. Its black-box test `python review_rect2.py a b` uses only `landscape.py` and checks the twist formula, the trit at every vertical maximizer, both trit signs at twist zero and the three-flip claim. It passed on every a×b×2 box through 3×7 and 4×5. The proof has no outside review. The three-floor program has small-box cross-checks but no independent certification of its large counts. F on all three-floor boxes, F in higher boxes and connectivity of the zero-twist components in general remain open here.
-
-**Next question.** At a true three-floor minimum in §6, can a bend obstructed by a vertical in the other gap always be replaced by another bend farther out, a better representative, or an exit after flips? The 3×6 example requires a setup move. The 5×18 and 5×20 tests show why a search based only on the listed local exclusions should permit at least two.
+The only geometric fact in §§1–3 that needs a rectangle is the existence of $q$. A second check re-derived sections 1–3 step by step and found no gap. Its black-box test `python review_rect2.py a b` uses only `landscape.py` and checks the twist formula, the trit at every vertical maximizer, both trit signs at twist zero and the three-flip claim. It passed on every a×b×2 box through 3×7 and 4×5. The proof has no outside review. The three-floor program has small-box cross-checks but no independent certification of its large counts. F for boxes with three or more floors is open.

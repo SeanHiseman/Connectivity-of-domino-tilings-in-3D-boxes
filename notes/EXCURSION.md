@@ -116,29 +116,18 @@ There were **zero failures** of either improvement test among the 38 smaller zer
 
 The separate checks of F, including the larger sock runs, are in [FUNNEL.md §5](FUNNEL.md).
 
-## 6. What carries to four floors?
+## 6. Four floors
 
 Number the floors $0,1,2,3$. Write $D(t)$ for the number of verticals between floors 1 and 2. Call a tiling split if $D=0$.
 
 **Reduction.** Any flip component containing a split tiling satisfies F if its twist is nonzero and Z1 if its twist is zero. Indeed the two independent slab twists add by [Milet–Saldanha, Theorem 1(iv)](https://arxiv.org/abs/1410.7693). The constant in that theorem vanishes by evaluating on $T_0$. For positive total twist one slab is positive and supplies the desired trit after flips. Likewise for negative. At zero write the twists as $(k,-k)$. For $k\ne0$ apply F once in each slab toward its own zero, staying in the total window $[-1,1]$ and reducing $|k|$ by one. Repeat, then use Z1 in one slab at a time. As a check, all 52,441 ordered pairs of $3\times3\times2$ tilings gave the additive twist by the four-floor shade formula. The 51,531 pairs of total twist zero joined within the window by moves in single slabs.
 
-For the other components the steps have different prospects.
-
-* **Height and corner.** A middle-gap domino leaves a site with only one horizontal partner in each slab. Projecting either slab can produce open paths. The full projection can have multiple strands at a site. A highest face need not give two edges on the two floors of one pair. The single-cycle local picture in §1 is lost.
-* **Moves.** The trit, doubled-edge flip and four-flip replacement remain valid on their exact supports in any adjacent pair of floors. A middle-gap vertical at $q$ cannot play the role of the required jewel on floors 0 and 1. The rectangle supplies the column but cannot supply a free cube on the required floor. Counting only aligned verticals also gives no credit for creating two middle-gap verticals.
-* **Sign.** Trit signs still have the local rule, but the shade sum includes pairs on nonadjacent floors. The two-floor inference from a positive determinant sum to an available positive bend in one slab needs a new argument. Even a vertical maximum can require setup flips, as in [FUNNEL.md §6](FUNNEL.md).
-* **Induction.** A strict improvement at zero after each excursion would still suffice. The split reduction suggests minimizing $D$ over the full flip component. A trit preserves $D$ because its vertical stays in the same gap. The improvement can occur after the return trit, including subsequent flips.
-
 **A test of the timing of the gain.** Run `python check_z_four.py`. Of the 12 isolated zero tilings in the orbit in `z1.py`, four are already split. The two disjoint flip components of size 283,044 each contain 32,768 split tilings apiece. For each of the other eight singletons, $D=4$. Each of its 16 trit neighbours has a flip closure of size 236 with minimum $D=4$. Thus no first trit and subsequent flips can reduce $D$. Nevertheless a trit, two flips and a return trit with $D=4$ throughout reach one of the two components with minimum zero. The checker enumerates the closures and replays the moves. Completeness of the list of smaller components of $4^3$ uses [Milet, Table 4.1](https://arxiv.org/abs/1503.04617).
 
-The rerun of `python va_test.py 2 3 6` found two nine-tiling classes outside the main class at aligned-vertical level 8. This rules out insisting on monotone aligned count along the entire path. The component argument allows dips, as the four-flip replacement illustrates, but does not by itself remove shifted verticals.
+The rerun of `python va_test.py 2 3 6` found two nine-tiling classes outside the main class at aligned-vertical level 8. So these tilings cannot reach the all-vertical tiling without a temporary decrease in the aligned vertical count.
 
 **For connectivity alone the twist is not needed.** Section 2 uses no twist, and in four floors every split tiling is a pair of two-floor tilings. Two-floor boxes are connected, so all split tilings form one class. Hence an $a\times b\times4$ box is connected if and only if every tiling reaches $D=0$. This is the cut reduction of [PC4168.md](PC4168.md) for one fixed plane, and it is equivalent to the four-floor theorem.
 
-**Next test.** In four floors, for a zero component $C$ with $\min_C D>0$, can one excursion reach a zero component with strictly smaller minimum $D$? Measure the minimum after allowing the final flips. This suffices for Z1 by the split reduction. It leaves F for nonsplit components separate. The first open box to target is $6\times6\times4$.
+## 7. Status
 
-## 7. Reread and limits
-
-I rechecked the proof with the two floor names interchanged. The east edge $ra$ follows from the lower row bound only when $g$ is high, exactly when it is needed. The trit changes just $f$, so the same choice of sign selects $g$ next. The four-flip comparison starts before the trit, and it restores the count while lowering the row sum. Strictness in §3 uses the middle **maximum**. An arbitrary return trit need not keep that maximum.
-
-A second check re-derived §§1–3 and found no gap. Its black-box test `python review_z2.py a b` uses only `landscape.py`. It checks the twist-free claim of §2 at every chosen maximizer and Z+ on every component. It passed on all two-floor boxes through 3×7, transposed orientations included. The hand proof has no outside review or formal verification. Enumeration tests are checks, with no SAT step or computational premise in the two-floor theorem. The four-floor census was not independently reproduced. The proposed reduction of the minimum number of middle-gap verticals and general box connectivity remain open.
+A second check re-derived §§1–3 and found no gap. Its black-box test `python review_z2.py a b` uses only `landscape.py`. It checks the twist-free claim of §2 at every chosen maximizer and Z+ on every component. It passed on all two-floor boxes through 3×7, transposed orientations included. The hand proof has no outside review or formal verification. The two-floor theorem has no SAT step or computational premise. The $4^3$ component census was not independently reproduced.

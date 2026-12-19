@@ -29,10 +29,10 @@ A domino covers two face-adjacent cells. A flip switches two dominoes in a squar
 
 ## The twist landscape
 
-* [The twist landscape and a funnel conjecture](notes/TWIST.md) explains why the peeling and local-descent routes fail, then tests a route through the Milet–Saldanha twist. Flips keep the twist and each trit changes it by ±1.
+* [The twist landscape and a funnel conjecture](notes/TWIST.md) tests a route through the Milet–Saldanha twist. Flips keep the twist and each trit changes it by ±1.
   * Climbing to the extreme twist fails.
   * The **Funnel Conjecture**: in every box, each flip component of positive twist contains a tiling with a twist-lowering trit. Together with joining the twist-zero components it would prove connectivity.
-  * The note gives the exhaustive and SAT evidence (SAT results are uncertified) and the open questions.
+  * The note gives the exhaustive and SAT evidence (SAT results are uncertified).
   * [The funnel fails for simply connected duplexes](notes/DUPLEX.md) gives a checked two-floor counterexample on a hole-free base of 153 cells. Every one of its 28 trits raises the twist. Run `python verify_duplex.py` in `code/twist`.
   * [The funnel holds in every two-floor box](notes/FUNNEL.md) gives a hand proof. In a tiling with the most vertical dominoes in its flip component, an outermost bend always gives a twist-lowering trit, because its fourth corner exists in a rectangle. It also gives finite checks on three floors.
   * [A single excursion raises the best vertical count in two floors](notes/EXCURSION.md) proves by hand that every twist-zero flip component of a two-floor box reaches one with more vertical dominoes through twist ±1. With the funnel this gives a proof of two-floor connectivity that uses only the rectangle boundary. The note also shows that an $a\times b\times4$ box is connected exactly when every tiling can reach a tiling with no vertical domino crossing the middle plane.
