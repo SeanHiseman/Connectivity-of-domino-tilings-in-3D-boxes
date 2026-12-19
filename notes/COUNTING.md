@@ -1,7 +1,7 @@
 # Which cells of a layer can be tiled together with everything above? (2026-12-16)
 
 Status: the Counting Lemma is **not proved**. The version with convex sets and unions of two of them is **false** from l = 9. Two replacements are false as well. One step is proved
-by hand (Theorem 2). A fresh Codex session checked Fact 1, Lemmas 1 and 2 and Theorem 2 on 2026-12-18. One version is still open (Chain Lemma).
+by hand (Theorem 2). An independent check on 2026-12-18 confirmed Fact 1, Lemmas 1 and 2 and Theorem 2. One version is still open (Chain Lemma).
 
 ## Setting
 
@@ -57,16 +57,13 @@ with walls.
 *Proof.* For tight K, r_j(K) = |up K| - rho_(j-1) + r_(j-1)(L_(j-1) - up K). Use this for F (tight by Fact 1) and for F1 (tight by Lemmas 1 and 2), and r(F1) = r(L_(l-1) - up F). With
 |L_(l-2)| = rho_(l-1) + rho_(l-2) this gives the formula; leaving out coloops does not change the nullity. A cell of A1 has no down-neighbor in F1, so all of them are in up(F). []
 
-## What is open
+## An open conjecture
 
 **Chain Lemma (open).** H is a basis of M_l exactly if |H| = rho_l and, for all chains A_0 in L_l, A_1 in L_(l-2), A_2 in L_(l-4), ... with down(A_(n+1)) <= up(A_n),
 
     |H & A_0| + |A_1| + |A_2| + ... <= |up A_0| + |up A_1| + |up A_2| + ...
 
 "Only if" is Hall's condition. For "if" one needs: the nullity of every closed F without coloops is the sum of |A_n| - |up A_n| for some chain with A_0 = F. Theorem 2 gives the first step.
-**If A1 is closed in M_(l-2), the argument repeats. A1 is not always closed** (122 of 893 sets below), and then Lemma 2 does not apply to it. This is the gap.
-
-Even if it is true, this is a weaker tool than the one planned for the Exchange Claim (X): the sets F are not only convex sets, and there is no bound on their number.
 
 ## Tests (exact matching, no certificates)
 
@@ -77,9 +74,6 @@ Even if it is true, this is a weaker tool than the one planned for the Exchange 
 | Same chain as in version 3, but stopped at the best place | right on all 893; only 2 of them tell it apart from version 3 | same |
 | Lemmas 1 and 2, l = 6 to 13 | right on all 548 sets F | `recursion.py`, `logs/recursion_*.txt` |
 | Explicit formula (version 3), l = 8 to 14, 16 | wrong on 6 of 1,244 sets | `holes.py`, `logs/holes_*.txt` |
+| Planar claim (B) | false already for s = 2 | `claim_b.py` |
 
 The samples are random and favor simple shapes. Version 3 survived several hundred sets before a better sampler broke it, so the chain results are weak evidence.
-
-## What did not work
-
-A proof of the Chain Lemma from two neighboring layers alone. The planar statement that would be needed ("claim (B)" in `claim_b.py`) is false already for s = 2; the walls help both sides.

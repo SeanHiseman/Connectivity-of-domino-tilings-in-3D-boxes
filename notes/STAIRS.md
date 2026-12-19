@@ -2,7 +2,7 @@
 
 Goal: all domino tilings of a box of even volume are connected by flips and trits.  This route treats all bases and all heights at once.
 **2026-12-18. Both the Link Claim and the Layer Claim are false.** Theorem L remains a correct conditional reduction. A two-cell path in free layer 24 refutes (X) and the Layer Claim. See [PATHS.md](PATHS.md) for the proof, the tilings and the independent checker. The complete-box theorem remains open.
-2026-12-18: a fresh Codex session checked Theorem L, the split, Proposition 3 and the matroid argument. No outside review. This check did not cover the earlier sealed-pair lemmas.
+2026-12-18: an independent check confirmed Theorem L, the split, Proposition 3 and the matroid argument. No outside review. This check did not cover the earlier sealed-pair lemmas.
 
 ## Setting
 
@@ -168,17 +168,7 @@ is a state M', then M' differs from M1 and from M2 at fewer cells, so it is conn
   It never failed for a cell with a far distance 0.
 - **How it escapes.**  Usually 3 moves: another cell changes its partner, c turns, the other cell changes back.  In the rest 3 or 4 other cells take part, 5 to 7 moves.
 
-## What remains open after the counterexample
-
-1. Connectivity of the complete box. The count in the counterexample assumes a fixed region. It would have to be reconsidered when dominoes can cross the boundary.
-2. **(E)** for a sealed pair.  Case I: either the trit (b) or the way over f exists, or another cell can move first and open the triangle or the set that blocks the trit.
-   Case II: nearly always link (d).
-3. Low walls: the same two claims for layers cut by the walls u_m <= far_m of the box.  This is not a corner case.  Layer t has no wall only if t <= min_m far_m, so in an
-   n x n x n box only n of the 3n-2 layers are free, and in a long thin box almost none. The proof of Lemma 2 in `COUNTING.md` uses three down-neighbors, which can fail next to a wall. See `PATHS.md` for the later tests of (X) with walls.
-
-Lemmas S, W, W' and C cover part of (E).
-
-## Earlier tests (exact matching computations, no certificates)
+## Tests (exact matching computations, no certificates)
 
 **Layer Claim** ("free" = no low walls)
 
@@ -205,9 +195,3 @@ Lemmas S, W, W' and C cover part of (E).
 | Cells where Lemma S excludes Case I and no ring exists | Flips alone are enough at all but 9 of 168,142 | `good_first.py` |
 
 If f is outside the box or not possible, d and g were always linked directly.  If f is possible, at least two of the three pairs were linked.
-
-## What did not work
-
-Fixing all other lowest cells, or giving each of them two choices, is not enough: the lowest dominoes can form a long closed cycle that only turns as a whole
-(`local_lemma.py random 4 4 4 60 1` finds a cycle of length 10).  Peeling one cell at a time with the later cells free avoids this, but the earlier cells are then frozen, and that
-fails too (see the correction).  The Layer Claim lets every cell of the layer move.

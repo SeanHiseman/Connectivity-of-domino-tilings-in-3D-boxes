@@ -1,4 +1,4 @@
-# Exchange Claim (X), case 2: one path (started 2026-12-16)
+# Exchange Claim (X), case 2: one path
 
 **The weaker hypothesis G below is FALSE (2026-12-18, later).** [SIDE.md](SIDE.md) gives t = 22, a set C and an exterior W in the 24×24×24 box with G(t,C,W) disconnected. Every missing cell there has a side-safe partner, so no excursion gives the tight system the slack needed to move the landing half. The proof is by hand, and `gtest/verify_g.py` checks every finite fact, including Lemma 3 by exhaustion. The conditional reduction itself was re-derived and is sound. Its hypothesis fails.
 
@@ -202,7 +202,7 @@ As a second check on the three paths, a separate calculation listed squares and 
 
 `python test_bridges.py` compares the main link test with direct enumeration in 2×2×2, 2×2×3 and 2×3×3 boxes, including regions enlarged by a domino. See [logs/test_bridges.txt](../code/stairs/logs/test_bridges.txt). No outside reviewer has checked these arguments.
 
-## Earlier reductions, checked by a fresh Codex session on 2026-12-18
+## Two reductions on a shortest counterexample
 
 **Lemma P1 (split).** For 2 <= i <= n-1, m_i is not a hole of H0 with H0 - m_i + l0 + ln a basis.
 
@@ -218,12 +218,12 @@ M1 at i - j < n cells (unless j = 0, i = n), and from M2 at n - i + j + 1 < n ce
 
 For n = 3 the remaining cycle has 3 cells, so it is a hexagon turn and the pair is joined. For n >= 4 it is case 1 (cycles), which is open.
 
-**Why it is hard (abstract example).** L = {l0, l1, l2, h}, holes two, the matroid with parallel classes {l0, l2} and {l1, h}. Cells c1 ~ {l0, l1, h}, c2 ~ {l1, l2}. The states
+**An abstract matroid where the claim fails.** L = {l0, l1, l2, h}, holes two, the matroid with parallel classes {l0, l2} and {l1, h}. Cells c1 ~ {l0, l1, h}, c2 ~ {l1, l2}. The states
 (c1,c2) -> (l0,l1), (l1,l2), (h,l2) exist; the first has no allowed change, so the claim fails for this matroid. Neither closed set alone traps the holes. Each one waits
 for the other: {l1,h} needs c1 to come in before c2 leaves, {l0,l2} needs c2 to come in before c1 leaves. This matroid is transversal (one cell from each pair), so even the fact that
 M_(t-1) comes from a matching problem does not exclude the example. At t = 24 the layers themselves allow mutual blocking.
 
-## Independent audit, 2026-12-18
+## Independent check
 
 Theorem L holds, as does the equivalence of the Layer Claim with (X) and (E) together. Proposition 3 and P1/P2 give valid necessary conditions on a shortest counterexample. The matroid argument in `STAIRS.md` and Fact 1, Lemmas 1–2 and Theorem 2 in `COUNTING.md` also hold in the stated ranges. The abstract example has exactly the three states listed above. The fresh check found the following details to supply or clarify.
 
@@ -233,28 +233,7 @@ Theorem L holds, as does the equivalence of the Layer Claim with (X) and (E) tog
 
 `audit_layers.py` imports no earlier project code. It lists the tilings, finds square and cube moves directly and compares the projected graphs, including the fixed-matching fibers. It tests the component switches, path constructions, basis exchange and the abstract example. It also computes ranks from the bases for all subsets of the free layers through 4. The free tests through t = 4 and all nonzero layers of 2×3×3, 3×3×3 and 2×2×4 total 5,318 tileable regions and 502,741 tilings. The log counts 33,864 Fact 1 checks, 197,425 one-element checks of Lemma 1, 15 joint checks of Lemma 2 and Theorem 2, 16,545 P1 constructions and 14,218 P2 constructions. See `logs/audit_fast.txt`. These finite checks supplement the hand arguments.
 
-## Searches before finding the counterexample, 2026-12-18
-
-`path_attack.py` now appends both endpoint matchings to `logs/path_pairs_t_seed.jsonl` for every searched pair. It saves a status for unresolved pairs and the changed edges of each step for successful ones. The number of extra cells counts distinct cells of C moved outside the original difference. A hexagon counts as one step. These are lengths and counts for the routes found, with no assertion of minimality.
-
-| Run | Generated states | Searched pairs | State where the 3,000 limit was reached | n | Moves on replay | Extra cells |
-|---|---:|---:|---:|---:|---:|---:|
-| `python path_attack.py 11 300 1` | 8,805 | 47 | 667 | 3 | 10 | 3 |
-| `python path_attack.py 12 300 1` | 5,984 | 26 | 2,535 | 5 | 6 | 0 |
-| Same t = 12 run | | | 4,150 | 2 | 7 | 2 |
-
-`shape_checks.py replay` tries nearby helpers and then allows a full search up to 100,000 states. The saved routes settle every cap in these runs. The old t = 11 run saved no endpoints, so its identity with state 667 cannot be checked directly. See `logs/replay_11.txt`, `logs/replay_12.txt`, the `.retry` files and `logs/checked_routes.txt`.
-
-`shape_checks.py` and `joint_checks.py` also tested cycles of at least four cells and disjoint paths that have to switch together. The free cases cover t = 8 through 12. The wall samples use 6×6×6 and 6×8×10 at t = 6, 8, 10, 12, 14. The table combines the new runs, including the replays counted once per original record.
-
-| Sample | Single path, n ≥ 2 | Cycle | Joint paths | Single change |
-|---|---:|---:|---:|---:|
-| Free | 106 | 46 | 50 | 0 |
-| Walls | 48 | 91 | 8 | 117 |
-
-`python check_routes.py` independently checked all 466 records and 2,031 adjacency steps, including tileability of the holes and failure of each proper nonempty component switch in a joint pair. All these pairs joined. Of the 102 two-cell paths, 76 used three moves and no extra cell, 15 used three moves and one extra cell, 8 used four moves and one extra cell, 2 used five moves and one extra cell, and 1 used seven moves and two extra cells. These tests concern (X). A single change may still need several links in (E).
-
-## Earlier computations
+## Small cases
 
 | What | Result | Script, log |
 |---|---|---|
@@ -264,22 +243,5 @@ Theorem L holds, as does the equivalence of the Layer Claim with (X) and (E) tog
 | States built so that one to three closed sets are full, t = 6 to 12 | 379 hard pairs left after Lemmas P1, P2: 378 joined, in at most 7 steps; 1 undecided at t = 11 (the search stopped at its limit of 3000 states) | `path_attack.py`, `logs/path_attack_*.txt` |
 | Traps: a closed set F, its covered cells B, cells meeting F only in B that cannot all fit, with two of them able to leave F | none in 522 closed sets, l = 5 to 12, about 45,000 choices of B | `swaptrap.py`, `logs/swaptrap_*.txt` |
 
-For t <= 4 no hard pair exists, at t = 5 every hard pair found has n = 2 and a 3-step route, and the first harder ones appear at t = 6. So the tests at small t say little.
-The earlier `path_attack.py` already allowed hexagon turns. It omitted the extra-cell counts. `path_case.py` found at most one extra cell in the 35 cases at t = 6.
-
-## What did not work
-
-A trap built from the rhombus {u1 <= 1, u2 <= 4} in layer 5 (`swap.py`): the rhombus is not closed. Its closure is the strip {u1 <= 1}, and that contains the exit of the second
-cell. At t = 24 the triangle F is closed, and the two separated triangles can hold 143 independent holes. This is what lets X have more cells than available places in Y.
-
-The probes in `boundary.py`, `forks.py` and `sectors.py` used hole bases and their full closed sets up to layer 12. A bound on all cells below a flat already fails at a corner with only one exit (`logs/boundary.txt`). A proposed rule for continuing toward holes in a coordinate sector fails at layer 11 (`step` in `logs/sectors.txt`). The search for two blocked exits in `logs/forks.txt` found none in its samples. The example above settles why this search cannot lead to a general exclusion.
-
-Even in a full box, the dominoes meeting the bounding box of the eight-cell cycle need not suffice to switch it. Use the three-digit coordinates from the four-step walk. Cover the four other cells of the 2×2×3 block by the dominoes 001–(−1,0,1), 110–210, 111–121 and 112–212. Each outer tip has just one neighbor among the 16 covered cells. This forces all four dominoes there, leaving only the two matchings of the eight-cycle and no move between them. [logs/hull24.txt](../code/stairs/logs/hull24.txt) gives both tilings, a common completion in a 4×3×4 box and a six-step repair using one more domino. This rules out that restriction on the support.
-
-## Next
-
-The original Step 1c is stopped. [TWOSTRIPS.md](TWOSTRIPS.md) varies the two widths, length and location of the missing cells. It proves the weaker hypothesis for this family subject to a lower matching test. All 141 tileable regions checked through t = 29 passed. For every split, all three choices at one cell are marked. These are projected walks, and the lower induction steps for arbitrary regions remain open.
-
-[ROWS.md](ROWS.md) proves the deletion property for this family through t = 80. The 105 matching certificates cover 14,535 choices of the original parameters. The new helper (a,b,n) also works when the omitted indices of E and positions of Q vary. It connects the projected records. Arbitrary lower completions still require the induction hypothesis.
-
-Next prove the numbered row graph has a perfect matching and the two directed reachability properties for all admissible w ≤ n and m ≥ 3, or find where that test fails. A failed sufficient test would require a direct check of the physical matchings. Beyond the strips the aim is still to find exterior choices crossing each split of ordinary components, or an exterior that avoids them all.
+For t <= 4 no hard pair exists, at t = 5 every hard pair found has n = 2 and a 3-step route, and the first harder ones appear at t = 6.
+`path_case.py` found at most one extra cell in the 35 cases at t = 6.

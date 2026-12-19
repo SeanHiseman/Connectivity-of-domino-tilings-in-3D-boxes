@@ -114,12 +114,8 @@ In that region the apex has no side-safe partner, so every exterior bridges. The
 * The strip formula gives exactly q = 34 = 2·19 − 4 loose cells at t = 22 with a = 2, b = 1.
 * `scan.py` found no instance for t ≤ 21, w ≤ 6, testing two choices of the middle omission per parameter set. A different family might be smaller.
 
-## What this means
+## Consequences
 
 * **The obstruction.** It is the same as for the Layer Claim: a tight count on P plus a one-bit invariant, the landing half. An excursion can change the bit only if it gives the tight system one unit of slack. That means taking a cell of X or E while r is free to go below into S. Side-safe exteriors never do this.
 * **The weaker induction (PATHS.md) cannot prove the box theorem.** Its hypothesis fails in a box.
-* **The box itself is presumably still connected.** What the lemmas prove is this: every box tiling that agrees with W outside R ∪ {r, W(r)}, for a single missing r, has a landing half, and moves within such a region keep it. So any box walk between the two halves must at some point disturb the exterior by more than one domino at a missing cell. One natural way is to reroute W so that a missing cell next to X or E gets an unsafe partner. Whether such a walk exists here is untested.
-* **Two possible repairs, both untested.**
-  * **G₂ or G_k:** allow excursions that move k exterior dominoes. In this family a missing cell next to E always exists: the row-2 gap has n−1 cells but only n−2 places for loose cells. So a local reroute of W, probably with k = 2, may join the halves.
-  * **Exterior allowed to change:** M ~ N if the extensions are joined for *some* exterior. The reduction then needs connectivity of the complement's tilings with R fixed. That is the same problem peeled from the near corner, so the induction becomes two-sided and has to be made well-founded.
-* **Decisive next question.** Is there a family where no missing cell of the layer is next to X ∪ E at all, apart from rule-(ii) cells? Then every exterior would be side-safe, and no version that moves only partners of missing cells could work. That would retire the exterior-helper idea and point toward inductions in which C itself may change.
+* **What the lemmas prove about box walks.** Every box tiling that agrees with W outside R ∪ {r, W(r)}, for a single missing r, has a landing half, and moves within such a region keep it. So any box walk between the two halves must at some point disturb the exterior by more than one domino at a missing cell.

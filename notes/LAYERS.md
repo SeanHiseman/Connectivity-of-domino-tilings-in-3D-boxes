@@ -135,11 +135,11 @@ Run the programs from `code/layers`. They use only the Python standard library. 
 
 `brute.py` compares the program with a complete list of tilings and with flips and trits found directly from the cells. It agreed on 205 random sets with $t\le4$. The searches with a time limit are random, so their counts vary between machines.
 
-## 7. What is open
+## 7. Convex sets are not enough
 
-Both the Exchange Claim and the Escape Claim are open. For the Exchange Claim one needs to know which sets $C'$ of layer $l$ give a region $R(l,C')$ with a tiling. By the matroid description this holds if $C'$ has the right size and $|C'\cap F|\le r(F)$ for a suitable list of sets $F$ with rank $r(F)$.
+By the matroid description, a set $C'$ of layer $l$ gives a region $R(l,C')$ with a tiling if $C'$ has the right size and $|C'\cap F|\le r(F)$ for a suitable list of sets $F$ with rank $r(F)$.
 
-An earlier version of this note asked whether, without low walls, it is enough to take the convex sets $F=\{u:v_m\le u_m\le a_m\text{ for }m=1,2,3\}$ of the layer and the unions of two such sets that overlap. **The answer is no.** The sets below are circuits of the matroid: they are dependent, and they become independent when any one cell is removed.
+One may ask whether, without low walls, it is enough to take the convex sets $F=\{u:v_m\le u_m\le a_m\text{ for }m=1,2,3\}$ of the layer and the unions of two such sets that overlap. **The answer is no.** The sets below are circuits of the matroid: they are dependent, and they become independent when any one cell is removed.
 
 **Example A, layer 9.** Let $H$ consist of the three side rows $\{u:\min_m u_m=0\}$ without the corners $(9,0,0)$ and $(0,9,0)$. It has 25 cells, which is the rank, and it is a circuit whose closure is the three side rows. So $R(9,H)$ has no tiling. If $|H\cap F|>r(F)$, then $F$ contains $H$ and lies in its closure. No two convex sets inside the three side rows cover $H$, so none of the conditions in the question shows that $R(9,H)$ has no tiling.
 
