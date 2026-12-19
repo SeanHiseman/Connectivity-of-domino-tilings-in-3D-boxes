@@ -27,6 +27,15 @@ A domino covers two face-adjacent cells. A flip switches two dominoes in a squar
   * [The weaker hypothesis G is false](notes/SIDE.md) gives a certified counterexample at t = 22 in the $24\times24\times24$ box.
 * [Midpoint conflicts](notes/MIDPOINT.md) characterizes the obstruction from winding at fixed common holes and gives a cut with a single common hole. In every $3\times M\times 2h$ box with $h\ge2$, each component has a minimum-conflict representative whose projection has only paths, monotone along the strip after removing their endpoints.
 
+## The twist landscape
+
+* [The twist landscape and a funnel conjecture](notes/TWIST.md) explains why the peeling and local-descent routes fail, then tests a route through the Milet–Saldanha twist. Flips keep the twist and each trit changes it by ±1.
+  * Climbing to the extreme twist fails.
+  * The **Funnel Conjecture**: in every box, each flip component of positive twist contains a tiling with a twist-lowering trit. Together with joining the twist-zero components it would prove connectivity.
+  * The note gives the exhaustive and SAT evidence (SAT results are uncertified) and the open questions.
+  * [The funnel fails for simply connected duplexes](notes/DUPLEX.md) gives a checked two-floor counterexample on a hole-free base of 153 cells. Every one of its 28 trits raises the twist. Run `python verify_duplex.py` in `code/twist`.
+  * [The funnel holds in every two-floor box](notes/FUNNEL.md) gives a hand proof. In a tiling with the most vertical dominoes in its flip component, an outermost bend always gives a twist-lowering trit, because its fourth corner exists in a rectangle. It also gives finite checks on three floors.
+
 The proofs identify the finite computations they use. The accompanying certificates and independent checks include the local rematching verifier from the [original box-dimer repository](https://github.com/SeanHiseman/box-dimer-flip-trit/tree/f45396e565ac995968fabeba32c08b81d3e7fe84).
 
 ## Layout
@@ -39,6 +48,7 @@ The proofs identify the finite computations they use. The accompanying certifica
 * `code/cycles/`: the programs for [CYCLES](notes/CYCLES.md).
 * `code/layers/`: the programs for [LAYERS](notes/LAYERS.md).
 * `code/stairs/`: the programs, logs and certificates for [STAIRS](notes/STAIRS.md), [PATHS](notes/PATHS.md), [TWOSTRIPS](notes/TWOSTRIPS.md), [ROWS](notes/ROWS.md), [COUNTING](notes/COUNTING.md) and [SIDE](notes/SIDE.md). The checkers `verify15.py`, `verify24.py`, `verify_rows.py`, `verify_strips.py` and `gtest/verify_g.py` use only the standard library.
+* `code/twist/`: the programs and the certificate `duplex.txt` for [TWIST](notes/TWIST.md), [DUPLEX](notes/DUPLEX.md) and [FUNNEL](notes/FUNNEL.md). `verify_duplex.py` uses only the standard library. The SAT scripts, and `check_funnel.py` which calls them, need `python-sat`.
 * `references/`: notes on related papers by others. The papers themselves are kept in `references/papers/` locally and are not in the repository.
 
 Each note says from which folder to run its programs.
