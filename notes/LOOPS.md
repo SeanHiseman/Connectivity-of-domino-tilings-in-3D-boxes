@@ -5,8 +5,8 @@
 Stand an even-volume box on an even side, so it has $N=2k$ floors, and pair the floors $(0,1),(2,3),\dots$. Two-floor boxes are connected, so all stacks of two-floor tilings form one class. Hence **a box is connected if and only if every tiling reaches one in which no vertical domino joins two different pairs.** At height four this is the middle-cut reduction of [MIDDLECUT](MIDDLECUT.md). This note studies one measure for every height.
 
 * **One-trit descent at every height tested.** For the measure $b=(E,-O)$ of §1, every flip component with $E>0$ in 15 boxes of 6 to 12 floors ($2.57\cdot10^{13}$ tilings) has a single trit edge to a component of smaller minimum (§2). A second program replayed an improving certificate for every such component. Three variants of the measure pass as well, except that one of them was not checked on 52 large components. Of these boxes, 3×3×6, 3×4×6, 3×3×8 and 3×3×10 have no side of length two.
-* **Locality.** The improving move can be found near the outermost point of the crossing loops, in the four floors around one crossing level, and within horizontal distance 2 at all 2,988 exhaustive minimizers where this was measured (§3). The literal rule fails where the loop runs straight up through a pair at its nearest end. There the four-floor window at the nearest level can be stuck, with certified examples. Some window at another level of the run worked in every case tested.
-* **A local conjecture.** LP1′ (§6) is a four-floor statement with holes in the outer floors. It held at all 120,823 window minimizers tested. Its hole-free case would imply the one-trit conjecture of MIDDLECUT, and so the connectivity of every box with a side of length four.
+* **Locality.** The improving move can be found near the outermost point of the crossing loops, in the four floors around one crossing level, and within horizontal distance 2 at all 2,988 exhaustive minimizers where this was measured (§3). The literal rule fails where the loop runs straight up through a pair at its nearest end. There the four-floor window at the nearest level can be stuck, with certified examples. Some window at another level of the run worked in every case tested, but this corrected rule fails in larger boxes (§6).
+* **The four-floor rule is false.** LP1′ (§6) says that a minimizer improves inside the four floors around the level of the outermost loop vertex, with holes allowed in the outer floors. It held at all 117,757 qualifying windows cut from small boxes, but it is false: in certified 7×7×8 and 8×8×8 tilings that window has no move at all, while the windows two floors lower and higher improve. Without holes no fixed radius around the outermost vertex suffices either, for tilings that are not minimizers. The hole-free case of LP1′ is the one-trit conjecture of MIDDLECUT and stays open.
 * **Twist accounting.** The twist splits exactly into the two-floor twists of the pairs and cross terms between pairs (§5). We prove the identities behind this split. The resulting enclosure count is not invariant under flips.
 
 ## 1. Crossing loops and the measure
@@ -115,7 +115,7 @@ The sweep dumps are `six_out/six_*.jsonl`, the certificates `six_out/cert_*.json
 | **R2** | **0 of 3,900** |
 | R3 | 24 (2×5×8) |
 
-The four boxes without a side of length two pass even the literal rule. So do 2×3×6, 2×4×6, 2×3×8, 2×4×8, 2×3×10, 2×3×12 and 2×4×10. At each of the 42 site-rule failures the site rule works when "outermost" is taken in another of the eight directions $(\pm3,\pm2),(\pm2,\pm3)$.
+R2 is false in general: §6 gives tilings with no through site whose window at the nearest level has no move at all. The four boxes without a side of length two pass even the literal rule. So do 2×3×6, 2×4×6, 2×3×8, 2×4×8, 2×3×10, 2×3×12 and 2×4×10. At each of the 42 site-rule failures the site rule works when "outermost" is taken in another of the eight directions $(\pm3,\pm2),(\pm2,\pm3)$.
 
 **The failures.** Every one of the 42 site-rule failures has a vertical run at the nearest end. The first, in 2×5×6, reads as follows. The floors are shown in pairs, $x$ across each pair, $y$ down. The symbols `><` and `v^` point to partners in $x$ and $y$, and `+` and `-` go up and down a floor.
 
@@ -243,7 +243,7 @@ Its values in the data are as follows.
 * In random walks of flips and trits from samples with $\mathrm{enc}\ne0$, flips changed it in 3 of 4,999 steps on 4×4×8, 3 of 3,254 on 5×6×6 and 7 of 4,231 on 6×6×6, and in none of 3,053 on 4×6×6 and 4,001 on 6×6×8. Trits change it more often, for example 61 of 1,001 on 4×4×8.
 * At the replayed improving trits with $E$ unchanged and $\mathrm{enc}\ne0$, $|\mathrm{enc}|$ went down 20 times, up 12 times and stayed the same 41 times.
 
-## 6. A local conjecture
+## 6. The four-floor rule is false
 
 **LP1′.** Let $R$ be floors 0–3 over an $a\times b$ base, with hole sets $H_0$ in floor 0 and $H_3$ in floor 3. Pair floors $(0,1)$ and $(2,3)$. For a tiling $T$ of $R$ minus the holes:
 
@@ -256,9 +256,32 @@ Let $v$ be the arc site or through column that maximizes $3x+2y$, then $x$, then
 * $T$ minimizes $(D,-O)$ over its flip component in $R$, and
 * an end of $v$'s arc nearest to $v$ (in steps along the arc) is a middle crossing whose column has no hole.
 
-**Conjecture.** Then flips, one trit and flips inside $R$ reach a tiling with smaller $(D,-O)$.
+LP1′ asserts that then flips, one trit and flips inside $R$ reach a tiling with smaller $(D,-O)$. Applied to the window around the level of the outermost vertex of a $b$-minimizer, it would give $P_N$ for $b$ whenever the nearest end of that vertex is a plain crossing. Window moves change $b$ exactly as they change $(D,-O)$ of the window, and a $b$-minimizer minimizes $(D,-O)$ in each of its windows.
 
-**Test** (`six_window.py a b N`). Every tiling of every not-done component of the boxes below was cut at every level (components up to $3\cdot10^5$ tilings; 4 components of 2×5×6 skipped). In each window component every window minimizer was classified by the nearest end of $v$: *mid*, a middle crossing with no hole; *tie*, two ends at equal distance of different kinds; *through*, $v$ or its nearest end is a through column; and *hole*.
+**Proposition 6.1.** LP1′ is false, and so is rule R2 of §3.
+
+*Certificates.* `frozen_windows.py` contains two complete tilings, END of the 7×7×8 box and CORNER of the 8×8×8 box, and checks everything below with its own parser, move finder and loop tracer. Take the window around gap 4, floors 2–5. The verticals at gaps 2 and 6 give its holes.
+
+| Quantity | END | CORNER |
+|---|---|---|
+| Verticals at gaps 1 to 7 | 11, 12, 5, 2, 7, 14, 11 | 10, 10, 4, 2, 4, 14, 10 |
+| Global $(E,-O)$ | $(28,-34)$ | $(26,-28)$ |
+| Window $(D,-O)$ | $(2,-12)$ | $(2,-8)$ |
+| Arcs per pair | 6, 7, 8, 7 | 5, 6, 8, 7 |
+| Through sites, closed slab curves | 0, 0 | 0, 0 |
+| Flips in the whole box | 0 | 0 |
+| Trits at gaps 1 to 7 | 9, 10, 0, 0, 0, 13, 7 | 11, 12, 0, 0, 0, 16, 10 |
+
+*Proof.*
+
+1. Neither box has a flip, so each tiling is a whole flip component by itself, globally and in the window. This proves both minimality hypotheses and leaves no other minimizer to choose.
+2. The outermost vertex is the top right corner of the base, which strictly maximizes $3x+2y$. In END it is $(6,6)$, which carries the gap-4 crossing and lies on one arc of pair 1 and one of pair 2. In both pairs its nearest end is the crossing itself, at distance zero, and the column has verticals only at gaps 1, 4 and 7, so no hole. In CORNER it is $(7,7)$, which lies only on an arc of pair 2. That arc runs from the gap-4 crossing $(7,6)$ to the hole $(0,7)$ at gap 6, at distances 1 and 7. The column of $(7,6)$ has no hole. So the hypothesis of LP1′ holds.
+3. A move in the window uses only floors 2–5, so a trit there is at gap 3, 4 or 5. There is none, and there is no flip. So the window has no first move at all, even allowing several trits, which contradicts LP1′.
+4. There is no through site, so R2 allows only gap 4, even if every pair at the outermost site is tried. This contradicts R2. ∎
+
+Both tilings still descend. In each, one trit at gap 2 or at gap 6, followed by one flip of the new vertical with a neighbouring one, lowers $E$ by two at fixed $O$. `frozen_windows.py` replays all four moves. In END the two trits start at the far ends of the two arcs through the outermost vertex.
+
+**Small boxes** (`six_window.py a b N`). Every tiling of every not-done component of the boxes below was cut at every level (components up to $3\cdot10^5$ tilings; 4 components of 2×5×6 skipped). In each window component every window minimizer was classified by the nearest end of $v$: *mid*, a middle crossing with no hole; *tie*, two ends at equal distance of different kinds; *through*, $v$ or its nearest end is a through column; and *hole*.
 
 | Box | Window minimizers | mid | tie | LP1′ fails | through: improves / stuck |
 |---|---:|---:|---:|---:|---|
@@ -270,16 +293,44 @@ Let $v$ be the arc site or through column that maximizes $3x+2y$, then $x$, then
 | 3×4×6 | 21,996 | 9,596 | 463 | 0 | 6,798 / 0 |
 | 3×3×8 | 91,488 | 15,440 | 2,432 | 0 | 24,082 / 0 |
 
-Ties were tested along with *mid*, so all 120,823 windows meeting the hypothesis improved. The 8 stuck windows (`six_out/lp1_fail_2x5x6.json`) are the windows of §3 and lie outside the hypothesis. Such a window is not optimal for its holes: the best tiling of the 2×5×4 window with these holes has $(4,-14)<(6,-10)$, but no single trit reaches it.
+A tie of a hole with a through column has no plain end, so it does not meet the hypothesis. This applies to 634 of the ties of 2×3×8 and to all 2,432 of 3×3×8. The other 117,757 *mid* and *tie* windows meet the hypothesis, and all of them improved. The 8 stuck windows (`six_out/lp1_fail_2x5x6.json`) are the windows of §3 and lie outside the hypothesis. Such a window is not optimal for its holes: the best tiling of the 2×5×4 window with these holes has $(4,-14)<(6,-10)$, but no single trit reaches it. So LP1′ holds on every window cut from these boxes, and the first failures found are in the 7×7×8 and 8×8×8 boxes.
 
-**Two consequences.**
+**Proposition 6.2 (no fixed radius without holes).** For every integer $r\ge1$ there is a tiling of a $(4r+5)\times(4r+4)\times4$ box with a single crossing loop and exactly two middle crossings, in which the whole square of Chebyshev radius $r$ about the outermost loop vertex lies in the box and supports no flip or trit.
 
-* *Without holes.* Every arc end is then a middle crossing and there is no through column, so the hypothesis always holds. LP1′ for hole-free $R$ is therefore the one-trit conjecture of MIDDLECUT with the sign $-O$. It would imply that every $a\times b\times4$ box is connected, hence every box with a side of length four.
-* *At every height.* Window flips are flips of the box, and window moves change $b$ exactly as they change $(D,-O)$ of the window, because the crossings at the outer gaps and the rest of the tiling are frozen. So a $b$-minimizer $T$ of its flip component minimizes $(D,-O)$ in each window. The window's loop vertices are loop vertices of $T$, so the outermost vertex $v$ of $T$ is also the outermost vertex of the window around a level of its own pair. Suppose that $v$ lies on an arc whose nearest end is a crossing with no vertical run. Then LP1′ in the window at that crossing's level gives a tiling of smaller $b$, reached by one trit from the component of $T$. So LP1′ proves $P_N$ for $b$ at every such minimizer. The remaining minimizers are those where $v$ or its nearest end is a through site, which is the case of rule R2 in §3.
+*Construction.* Put $k=2r+1$, $a=k+2$, $b=k+1$, and use the sites of $[-a,k]\times[-b,k]$. Put the middle crossings at $p=(0,0)$ and $q=(-a,-b)$. Draw directed curves separately in each pair.
+
+* In pair 0 go from $p$ south to $(0,-b)$ and west to $q$.
+* In pair 1 go from $q$ north to $(-a,0)$ and east to $p$.
+
+In each pair use four disjoint $k\times k$ squares. The table gives the corner nearest $p$ and the signs of the two coordinate directions extending from it. For example, a corner $(s,t)$ with signs $(-,+)$ means the sites $(s-i,t+j)$ for $0\le i,j<k$.
+
+| Signs | Pair 0 | Pair 1 |
+|---|---|---|
+| (+,+) | (0,1) | (0,1) |
+| (+,−) | (1,0) | (1,0) |
+| (−,+) | (−1,0) | (−1,1) |
+| (−,−) | (−1,−1) | (0,−1) |
+
+In each square draw all $r$ concentric perimeter cycles, of side lengths $k,k-2,\dots,3$ in sites. At the corner nearest $p$, each cycle comes in horizontally and leaves vertically. All sites of the pair off these curves and the path get in-pair verticals, including the centre of each square. For every arrow put a domino over its edge, on the lower floor of the pair if its tail has even $x+y$ and on the upper floor otherwise.
+
+*Proof.* The squares of each pair miss its path. A cycle vertex or an internal path vertex has one arrow in and one out, with tails of opposite parities, so both floors are covered once. Since $p$ is even and $q$ odd, the path edges at both ends occupy floor 0 in pair 0 and floor 3 in pair 1, and the middle crossings fill exactly the remaining cells. The two paths form a single crossing loop. All its sites other than $p$ have nonpositive coordinates with at least one negative, so $p$ is the outermost vertex.
+
+Inside $B=[-r,r]^2$ the squares leave only the south ray of pair 0 and the west ray of pair 1 to the paths, and all centres lie outside $B$. In local coordinates $i,j$ of a square, the sites in $B$ have $i,j\le r$, and on a perimeter of depth $h<r$ the far sides have coordinate $2r-h>r$. Hence every horizontal arrow inside $B$ points toward the $y$-axis, and every vertical arrow in the base points away from the $x$-axis, the two rays included.
+
+* Arrows on opposite parallel edges of a unit square have the same direction, hence tails of opposite parities, so they are not on the same floor. This excludes flips in horizontal planes.
+* The same projected edge in two pairs would have the same direction in both, hence floors of the same parity, and no edge is doubled within a pair. The only vertical domino in $B$ is at $p$. This excludes flips in vertical planes.
+* A trit must use the vertical at $p$ and two perpendicular dominoes on floors 1 and 2 at a site diagonal to $p$. From the corners above, the directions from that site to its partners on floors 1 and 2 are west and east at $(-1,-1)$, south and north at $(-1,1)$, north and south at $(1,-1)$, and east and west at $(1,1)$. They are parallel in every case. ∎
+
+`frozen_windows.py` builds these boxes for $r=1,\dots,6$ and checks coverage, the loop, the outermost vertex and the absence of moves in the square. The tilings have flips farther away, and they make no claim of minimality. With two middle crossings they are covered by [TWOCROSSINGS](TWOCROSSINGS.md): their flip components do reach a split tiling.
+
+**Consequences.**
+
+* *Without holes.* Every arc end is a middle crossing and there is no through column, so the hypothesis always holds. LP1′ for hole-free $R$ is therefore the one-trit conjecture of MIDDLECUT with the sign $-O$, which stays open. By Proposition 6.2, a proof of it cannot rely on the neighbourhood of the outermost vertex alone. It must use minimality over the whole flip component.
+* *At every height.* In Proposition 6.1 the tilings are whole flip components, their window at the level of the outermost vertex is completely frozen, and the windows two floors lower and higher improve. So a proof of $P_N$ cannot work in the four floors around the level of the outermost vertex. It has to use other levels.
 
 ## 7. Status
 
-The hand proofs of §5 have no outside review or formal verification. The exhaustive tables are finite computations by two programs that share only `landscape.py`. Of the 42 locality failures, 6 were confirmed by the second program and 36 rest on `six_local.py`. $b'$ was not checked on the 52 large components named in §2. All of §4 is uncertified evidence. LP1′ and the extension of $P_N$ to every height are open.
+The hand proofs of §5 have no outside review or formal verification. The exhaustive tables are finite computations by two programs that share only `landscape.py`. Of the 42 locality failures, 6 were confirmed by the second program and 36 rest on `six_local.py`. $b'$ was not checked on the 52 large components named in §2. All of §4 is uncertified evidence. The certificates of §6 are checked by `frozen_windows.py`, which shares no code with the other programs. LP1′ is false. Its hole-free case and the extension of $P_N$ to every height are open.
 
 ## Programs
 
@@ -292,5 +343,6 @@ The hand proofs of §5 have no outside review or formal verification. The exhaus
 | `six_local.py a b N [b2] [horizontal]` | Windows at the outermost site of every minimizer, and the horizontal radius. |
 | `six_runs.py`, `six_verify_local.py` | Which levels of a vertical run work. Independent exhaustive check of the locality failures. |
 | `six_window.py a b N` | The test of LP1′ on windows cut from the six- to eight-floor data. |
+| `frozen_windows.py` | Standard library only. The counterexamples of Proposition 6.1, their escape moves, and the construction of Proposition 6.2 for $r\le6$. |
 | `six_stress.py a b N iso\|loc count seed` | Uncertified SAT samples. |
 | `six_taskd.py`, `six_enc.py`, `six_show.py` | Checks of §5, flips changing the enclosure count, printing tilings. |

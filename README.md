@@ -45,7 +45,7 @@ A domino covers two face-adjacent cells. A flip switches two dominoes in a squar
   * The one-trit descent holds on 15 exhaustive boxes of 6 to 12 floors, $2.57\cdot10^{13}$ tilings, with an independent replay of every certificate.
   * The improving move lies near the outermost point of the loops, except where a loop runs straight up through a pair. There the nearest four-floor window can be stuck (certified examples).
   * The note proves the identities behind a split of the twist into pairs of floors, and shows that the resulting enclosure count changes under flips.
-  * It states a four-floor conjecture with holes, LP1′, which held at 120,823 test windows. Its hole-free case would imply connectivity of every box with a side of length four.
+  * A four-floor rule at the outermost point, LP1′, held at 117,757 test windows but is false: certified 7×7×8 and 8×8×8 tilings have no move at all in that window, and improve two floors lower or higher. Run `python frozen_windows.py` in `code/twist`. Without holes, no fixed radius around the outermost point suffices for tilings that are not minimizers.
 
 The proofs identify the finite computations they use. The accompanying certificates and independent checks include the local rematching verifier from the [original box-dimer repository](https://github.com/SeanHiseman/box-dimer-flip-trit/tree/f45396e565ac995968fabeba32c08b81d3e7fe84).
 
