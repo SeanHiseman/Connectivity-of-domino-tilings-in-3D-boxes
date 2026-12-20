@@ -1,0 +1,5 @@
+3x3x8: 16 components checked, 40 certificates replayed, 0 unresolved, 97s; 0 components too large to enumerate (started from stored minimizers, m from the sweep)
+3x4x6: 134 components checked, 464 certificates replayed, 0 unresolved, 87s; 0 components too large to enumerate (started from stored minimizers, m from the sweep)
+2x5x6: 32 components checked, 112 certificates replayed, 0 unresolved, 196s; 4 components too large to enumerate (started from stored minimizers, m from the sweep)
+2x6x6: 92 components checked, 340 certificates replayed, 0 unresolved, 1094s; 14 components too large to enumerate (started from stored minimizers, m from the sweep)
+2x3x10: 28 components checked, 68 certificates replayed, 0 unresolved, 57s; 4 components over 1000000 tilings not enumerated (started from stored minimizers, m from the sweep)

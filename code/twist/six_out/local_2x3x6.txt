@@ -1,0 +1,15 @@
+2x3x6 potential b: 1s
+  R2 (vertical runs free) works: 18
+  canonical window works: 18
+  components: 6
+  enc constant on X: 6
+  minimizers: 18
+  nearest level unique: 18
+  needs flips after trit: 18
+  outermost site has several pairs: 10
+  outermost site in one pair: 8
+  some pair at the outermost site works: 18
+  tested: 18
+  works at every nearest level: 18
+  improving window trits (first 200 per minimizer):
+    ('E drops', 'enc same', '|enc| same'): 18

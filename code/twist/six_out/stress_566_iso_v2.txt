@@ -1,0 +1,11 @@
+5x6x6 mode iso: 2000 uncertified SAT samples in 11s
+  22s
+  P_N: improving trit found (replayed): 2000
+  R2 works: 2000
+  complete components: 2000
+  minimizers tested: 2000
+  outermost site works: 2000
+  size 1: 2000
+  enclosure count at minimizers: {-2.0: 9, 0.0: 1978, 2.0: 7, 4.0: 6}
+  enclosure count at the improving trit: {('E drops', 'enc 0 -> 0'): 1193, ('E drops', 'enc same'): 9, ('E drops', '|enc| down'): 8, ('E drops', '|enc| up'): 3, ('E same', 'enc 0 -> 0'): 778, ('E same', 'enc same'): 4, ('E same', '|enc| down'): 1, ('E same', '|enc| up'): 4}
+  random walks from 22 samples with enc != 0: {('flip', 'enc changes'): 3, ('flip', 'enc same'): 3251, ('trit', 'enc changes'): 31, ('trit', 'enc same'): 1115}

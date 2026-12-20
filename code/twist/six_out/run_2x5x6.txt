@@ -1,0 +1,12 @@
+  step 1/30: 3 groups, 3 rows, 6 links, 0s
+  step 10/30: 928 groups, 1408 rows, 7735 links, 0s
+  step 19/30: 2994 groups, 4935 rows, 25806 links, 0s
+  step 28/30: 217 groups, 749 rows, 1059 links, 1s
+  step 30/30: 33 groups, 83 rows, 96 links, 1s
+2x5x6: 692276437 tilings, 33 flip components, 48 trit edges (loops 0), peak 4480 groups, 1s
+  potential b: 32 components not done, 0 with no improving trit
+  potential b2: 32 components not done, 0 with no improving trit
+  potential c: 24 components not done, 0 with no improving trit
+  potential a: 24 components not done, 0 with no improving trit
+  minima of b over components not done: [((2, -22), 4), ((2, -18), 4), ((4, -16), 4), ((4, -14), 4), ((4, -12), 4), ((6, -10), 8), ((6, -8), 4)]
+  wrote six_2x5x6.jsonl

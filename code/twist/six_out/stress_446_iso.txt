@@ -1,0 +1,8 @@
+4x4x6 mode iso: 64 uncertified SAT samples in 0s
+  0s
+  P_N: improving trit found (replayed): 64
+  complete components: 64
+  minimizers tested: 64
+  outermost site works: 64
+  size 1: 64
+  enclosure count at minimizers: {-2.0: 8, 0.0: 48, 2.0: 8}

@@ -1,0 +1,5 @@
+2x3x6: 6 components checked, 16 certificates replayed, 0 unresolved, 1s
+2x4x6: 16 components checked, 48 certificates replayed, 0 unresolved, 104s
+2x3x8: 16 components checked, 42 certificates replayed, 0 unresolved, 28s
+3x3x6: 8 components checked, 32 certificates replayed, 0 unresolved, 1s
+3x3x8: 16 components checked, 40 certificates replayed, 0 unresolved, 79s

@@ -40,6 +40,12 @@ A domino covers two face-adjacent cells. A flip switches two dominoes in a squar
     * It states a one-trit descent conjecture that would imply connectivity of every $a\times b\times4$ box.
     * The conjecture passes every exhaustive test through bases 2×12, 3×6 and 4×5, and an uncertified search of isolated tilings of 6×6×4.
     * Some cases are proved.
+  * [One trit at a minimum of two middle crossings](notes/TWOCROSSINGS.md) proves that conjecture for every component whose minimum has two middle crossings, including cycles around the crossings. Four or more crossings remain open.
+* [Crossing loops in boxes of every height](notes/LOOPS.md) pairs the floors of a box of any even height. A box is connected if and only if every tiling can lose its crossing loops, the curves that thread between pairs of floors.
+  * The one-trit descent holds on 15 exhaustive boxes of 6 to 12 floors, $2.57\cdot10^{13}$ tilings, with an independent replay of every certificate.
+  * The improving move lies near the outermost point of the loops, except where a loop runs straight up through a pair. There the nearest four-floor window can be stuck (certified examples).
+  * The note proves the identities behind a split of the twist into pairs of floors, and shows that the resulting enclosure count changes under flips.
+  * It states a four-floor conjecture with holes, LP1′, which held at 120,823 test windows. Its hole-free case would imply connectivity of every box with a side of length four.
 
 The proofs identify the finite computations they use. The accompanying certificates and independent checks include the local rematching verifier from the [original box-dimer repository](https://github.com/SeanHiseman/box-dimer-flip-trit/tree/f45396e565ac995968fabeba32c08b81d3e7fe84).
 
@@ -53,7 +59,7 @@ The proofs identify the finite computations they use. The accompanying certifica
 * `code/cycles/`: the programs for [CYCLES](notes/CYCLES.md).
 * `code/layers/`: the programs for [LAYERS](notes/LAYERS.md).
 * `code/stairs/`: the programs, logs and certificates for [STAIRS](notes/STAIRS.md), [PATHS](notes/PATHS.md), [TWOSTRIPS](notes/TWOSTRIPS.md), [ROWS](notes/ROWS.md), [COUNTING](notes/COUNTING.md) and [SIDE](notes/SIDE.md). The checkers `verify15.py`, `verify24.py`, `verify_rows.py`, `verify_strips.py` and `gtest/verify_g.py` use only the standard library.
-* `code/twist/`: the programs and the certificate `duplex.txt` for [TWIST](notes/TWIST.md), [DUPLEX](notes/DUPLEX.md), [FUNNEL](notes/FUNNEL.md), [EXCURSION](notes/EXCURSION.md) and [MIDDLECUT](notes/MIDDLECUT.md). `verify_duplex.py` uses only the standard library. The SAT scripts, and `check_funnel.py` which calls them, need `python-sat`.
+* `code/twist/`: the programs and the certificate `duplex.txt` for [TWIST](notes/TWIST.md), [DUPLEX](notes/DUPLEX.md), [FUNNEL](notes/FUNNEL.md), [EXCURSION](notes/EXCURSION.md), [MIDDLECUT](notes/MIDDLECUT.md), [TWOCROSSINGS](notes/TWOCROSSINGS.md) and [LOOPS](notes/LOOPS.md). The sweep dumps, certificates and logs for LOOPS are in `six_out/`. `verify_duplex.py` uses only the standard library. The SAT scripts, and `check_funnel.py` which calls them, need `python-sat`; so do `stress_paths4.py`, `six_stress.py` and `six_taskd.py`.
 * `references/`: notes on related papers by others. The papers themselves are kept in `references/papers/` locally and are not in the repository.
 
 Each note says from which folder to run its programs.

@@ -1,0 +1,8 @@
+6x6x6 mode iso: 150 uncertified SAT samples in 1s
+  1s
+  P_N: improving trit found (replayed): 150
+  complete components: 150
+  minimizers tested: 150
+  outermost site works: 150
+  size 1: 150
+  enclosure count at minimizers: {-2.0: 1, 0.0: 148, 2.0: 1}

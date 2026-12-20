@@ -1,0 +1,11 @@
+6x6x6 mode loc: 400 uncertified SAT samples in 10s
+  179s
+  P_N: improving trit found (replayed): 14
+  complete components: 14
+  component over 100000 (skipped): 386
+  minimizers tested: 43
+  outermost site works: 43
+  size 1: 1
+  size 100+: 7
+  size 2-99: 6
+  enclosure count at minimizers: {0.0: 43}

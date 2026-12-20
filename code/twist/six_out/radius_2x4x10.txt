@@ -1,0 +1,27 @@
+2x4x10 potential b: 142s
+  R2 (vertical runs free) works: 408
+  R2 trit: base distance to the outermost site 0: 20
+  R2 trit: base distance to the outermost site 1: 148
+  R2 trit: base distance to the outermost site 2: 240
+  R2: flips needed before the trit: 32
+  R2: trit directly at the minimizer: 376
+  R3 (far end of run) works: 408
+  X too large: stored minimizer only: 20
+  canonical window works: 408
+  components: 128
+  enc constant on X: 92
+  enc not checked (large X): 16
+  minimizers: 408
+  nearest level unique: 408
+  needs flips after trit: 408
+  no run at outermost site: 408
+  outermost site has several pairs: 331
+  outermost site in one pair: 77
+  radius A (after-flips anywhere in window): 1: 408
+  radius B (after-flips local too): 1: 408
+  some pair at the outermost site works: 408
+  tested: 408
+  works at every nearest level: 408
+  improving window trits (first 200 per minimizer):
+    ('E drops', 'enc same', '|enc| same'): 172
+    ('E same', 'enc same', '|enc| same'): 236

@@ -1,0 +1,32 @@
+2x5x8 potential b: 46s
+    R3 works there: 30
+    site rule fails with a vertical run at the nearest end: 30
+    site rule: another direction works: 30
+    some level works: 30
+  CANONICAL WINDOW FAILS: 99
+  NO PAIR AT THE OUTERMOST SITE WORKS: 30
+  R2 (vertical runs free) works: 804
+  R3 (far end of run) works: 780
+  R3 FAILS: 24
+  X too large: stored minimizer only: 20
+  another direction works: 97
+  canonical window works: 705
+  components: 132
+  enc constant on X: 88
+  enc not checked (large X): 24
+  minimizers: 804
+  nearest level unique: 804
+  needs flips after trit: 705
+  no direction works: 2
+  no run at outermost site: 656
+  outermost site has several pairs: 614
+  outermost site in one pair: 190
+  run at outermost site: 148
+  some level works: 99
+  some pair at the outermost site works: 774
+  tested: 804
+  works at every nearest level: 705
+  improving window trits (first 200 per minimizer):
+    ('E drops', 'enc same', '|enc| same'): 317
+    ('E same', 'enc same', '|enc| same'): 388
+  failures written to six_out/local_fail_2x5x8_b.json

@@ -1,0 +1,10 @@
+  skipped not-done components over 300000 tilings: 0
+3x3x6: 2s, sources 8 components
+  LP1 holds [mid-through]: 368
+  LP1 holds [mid]: 260
+  needs flips after trit: 628
+  outermost nearest end: hole: 396
+  outermost nearest end: mid: 260
+  outermost nearest end: mid-through: 368
+  window components: 512
+  window minimizers: 1024

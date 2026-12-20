@@ -1,0 +1,14 @@
+6x6x8 mode iso: 800 uncertified SAT samples in 34s
+  53s
+  P_N: improving trit found (replayed): 800
+  R2 radius (trit and earlier flips near the outermost site): 1: 649
+  R2 radius (trit and earlier flips near the outermost site): 2: 142
+  R2 radius (trit and earlier flips near the outermost site): 3: 9
+  R2 works: 800
+  complete components: 800
+  minimizers tested: 800
+  outermost site works: 800
+  size 1: 800
+  enclosure count at minimizers: {-6.0: 1, -2.0: 9, 0.0: 783, 2.0: 7}
+  enclosure count at the improving trit: {('E drops', 'enc 0 -> 0'): 508, ('E drops', 'enc same'): 2, ('E drops', '|enc| down'): 6, ('E same', 'enc 0 -> 0'): 275, ('E same', 'enc same'): 7, ('E same', '|enc| down'): 2}
+  random walks from 17 samples with enc != 0: {('flip', 'enc same'): 1512, ('flip changing E', 'enc changes'): 3, ('flip changing E', 'enc same'): 669, ('trit', 'enc changes'): 30, ('trit', 'enc same'): 1186}

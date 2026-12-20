@@ -1,0 +1,16 @@
+6x6x6 mode loc: 200 uncertified SAT samples in 10s
+  122s
+  P_N: improving trit found (replayed): 15
+  R2 radius (trit and earlier flips near the outermost site): 1: 26
+  R2 radius (trit and earlier flips near the outermost site): 2: 12
+  R2 radius (trit and earlier flips near the outermost site): 3: 5
+  R2 works: 43
+  complete components: 15
+  component over 100000 (skipped): 185
+  minimizers tested: 43
+  outermost site works: 43
+  size 1: 3
+  size 100+: 6
+  size 2-99: 6
+  enclosure count at minimizers: {0.0: 43}
+  enclosure count at the improving trit: {('E drops', 'enc 0 -> 0'): 5, ('E same', 'enc 0 -> 0'): 10}

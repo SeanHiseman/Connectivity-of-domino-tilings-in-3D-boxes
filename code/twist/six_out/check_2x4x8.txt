@@ -1,0 +1,1 @@
+2x4x8: 48 components checked, 128 certificates replayed, 0 unresolved, 79s; 8 components over 300000 tilings not enumerated (started from stored minimizers, m from the sweep)

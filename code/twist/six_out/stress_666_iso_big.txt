@@ -1,0 +1,8 @@
+6x6x6 mode iso: 3000 uncertified SAT samples in 10s
+  17s
+  P_N: improving trit found (replayed): 3000
+  complete components: 3000
+  minimizers tested: 3000
+  outermost site works: 3000
+  size 1: 3000
+  enclosure count at minimizers: {-6.0: 1, -4.0: 5, -2.0: 15, 0.0: 2959, 2.0: 19, 4.0: 1}

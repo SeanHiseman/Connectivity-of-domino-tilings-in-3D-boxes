@@ -1,0 +1,14 @@
+  skipped not-done components over 300000 tilings: 4
+2x5x6: 240s, sources 28 components
+  LP1 FAILS [mid-through]: 8
+  LP1 holds [mid-through]: 5882
+  LP1 holds [mid]: 18020
+  LP1 holds [tie]: 1040
+  needs flips after trit: 24942
+  outermost nearest end: hole: 9030
+  outermost nearest end: mid: 18020
+  outermost nearest end: mid-through: 5890
+  outermost nearest end: tie: 1040
+  window components: 21772
+  window minimizers: 33980
+  failures written to six_out/lp1_fail_2x5x6.json

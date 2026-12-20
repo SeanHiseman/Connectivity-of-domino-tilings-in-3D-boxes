@@ -1,0 +1,12 @@
+  step 1/45: 3 groups, 3 rows, 6 links, 0s
+  step 10/45: 191 groups, 289 rows, 1117 links, 0s
+  step 19/45: 515 groups, 769 rows, 3603 links, 0s
+  step 28/45: 1671 groups, 2493 rows, 12460 links, 1s
+  step 37/45: 3667 groups, 5405 rows, 28346 links, 2s
+  step 45/45: 99 groups, 494 rows, 264 links, 3s
+3x3x10: 19690797527709 tilings, 99 flip components, 138 trit edges (loops 0), peak 4849 groups, 3s
+  potential b: 88 components not done, 0 with no improving trit
+  potential c: 64 components not done, 0 with no improving trit
+  potential a: 72 components not done, 0 with no improving trit
+  minima of b over components not done: [((4, -15), 24), ((8, -21), 8), ((8, -19), 24), ((8, -17), 32)]
+  wrote six_3x3x10.jsonl
