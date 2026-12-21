@@ -1,0 +1,9 @@
+4x4 seed 1 sign + evaluated 98206 classes by depth for (Phi, jewels) {'1': 24126}
+4x5 seed 2 sign + evaluated 61982 classes by depth for (Phi, jewels) {'1': 16091}
+4x6 seed 3 sign + evaluated 42980 classes by depth for (Phi, jewels) {'1': 7132}
+5x5 seed 4 sign + evaluated 81240 classes by depth for (Phi, jewels) {'1': 19475}
+5x6 seed 5 sign + evaluated 47253 classes by depth for (Phi, jewels) {'1': 13671}
+3x6 seed 6 sign + evaluated 179057 classes by depth for (Phi, jewels) {'1': 43910, '2': 5}
+4x4 seed 1 sign - evaluated 5011 classes by depth for (Phi, jewels) {'-5': 586, '1': 1372, '2': 76, '3': 20, '5': 7, 'None': 32}
+4x5 seed 1 sign - evaluated 3455 classes by depth for (Phi, jewels) {'-4': 4, '-5': 366, '1': 1207, '2': 10, '3': 17, '4': 1, '5': 1, 'None': 12}
+4x6 seed 1 sign - evaluated 1664 classes by depth for (Phi, jewels) {'-4': 4, '-5': 178, '1': 538, 'None': 1}

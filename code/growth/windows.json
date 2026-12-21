@@ -1,0 +1,14 @@
+{
+ "rule fails": [
+  "ou^   udu   dud   ^do\nu^v   d<>   <>u   v^d\n^vu   <>d   u<>   dvo\nvuu   udd   duu   odd",
+  "ou^   udu   dud   ^do\nu^v   d<>   <>u   v^d\novu   <>d   u<>   dv^\nouo   udu   dud   odv",
+  "ou^   udu   dud   ^do\nuov   d<>   <>u   v^d\n^ou   <>d   u<>   dv^\nvuo   udu   dud   odv",
+  "ou^   udu   dud   ^do\nu^v   d<>   <>u   v^d\n^vu   <>d   u<>   dv^\nvuo   udu   dud   odv"
+ ],
+ "variants": {
+  "one set by inclusion": "^<>o   u^^u   d^ud   <>do\nv^ou   ^vvd   uv^u   d<>d\n^v<>   v<>u   <>vd   oo^o\nvuou   udud   dudu   odvd",
+  "both sets by inclusion": "^u   ud   du   od\nv^   ^u   ^d   ^o\nov   v^   vu   vd\nu^   dv   <>   o^\n^v   <>   <>   ^v\nvu   ud   du   vd",
+  "no double created": "u^u   dud   ud^   d<>\nuvu   d^d   <>v   ^o^\nu^u   dvd   ^<>   vov\nuvu   dud   vdu   <>d",
+  "excess not positive": "ouou   udud   dudu   odod\nuouo   dudu   udud   dodo\nouou   udud   dud^   odoo\nuouu   dudd   uduv   dodo"
+ }
+}

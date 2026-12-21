@@ -1,0 +1,9 @@
+2 3 {'positive': 13568, 'adjacent': 12992, 'double': 336, 'stuck': 76, 'longer': 164} 0.0
+2 4 {'positive': 805982, 'adjacent': 784872, 'double': 16358, 'stuck': 1556, 'longer': 3196} 0.0
+3 3 {'positive': 7226056, 'adjacent': 7009936, 'double': 175960, 'stuck': 6824, 'longer': 33336} 0.0
+2 5 {'positive': 47076256, 'adjacent': 46250634, 'double': 718308, 'stuck': 31652, 'longer': 75662} 0.0
+2 6 {'positive': 2752440163, 'adjacent': 2721694123, 'double': 28228336, 'stuck': 619836, 'longer': 1897868} 0.4
+3 4 {'positive': 4222966609, 'adjacent': 4144678185, 'double': 70670218, 'stuck': 1512316, 'longer': 6105890} 0.6
+2 7 {'positive': 160966626935, 'adjacent': 159847055007, 'double': 1061122082, 'stuck': 12072844, 'longer': 46377002} 5.7
+3 5 {'positive': 2432294362666, 'adjacent': 2410727760234, 'double': 20464233612, 'stuck': 152446088, 'longer': 949922732} 37.8
+4 4 {'positive': 24577483791744, 'adjacent': 24396494540312, 'double': 172646759060, 'stuck': 1148026806, 'longer': 7194465566} 68.9

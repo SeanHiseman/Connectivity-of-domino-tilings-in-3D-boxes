@@ -1,0 +1,2 @@
+3x5 stuck 152446088 sample 39895 {"('growth', 0)": 9011, "('growth', 1)": 30884, "('rule', 0)": 39472, "('rule', 1)": 423} exceptions [] seconds 32.4
+4x4 stuck 1148026806 sample 40127 {"('growth', 0)": 12522, "('growth', 1)": 27605, "('rule', 0)": 39768, "('rule', 1)": 359} exceptions [] seconds 81.8

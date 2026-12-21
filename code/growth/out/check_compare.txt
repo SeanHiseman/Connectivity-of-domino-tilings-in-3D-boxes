@@ -1,0 +1,3 @@
+2x4 stride 1 {"('class depth', 1)": 542, "('rule, preliminary moves', 0)": 277, "('rule, preliminary moves', 1)": 10} both programs agree
+2x5 stride 40 {"('class depth', 1)": 392, "('rule, preliminary moves', 0)": 122, "('rule, preliminary moves', 1)": 6} both programs agree
+3x4 stride 1500 {"('class depth', 1)": 442, "('rule, preliminary moves', 0)": 156, "('rule, preliminary moves', 1)": 1} both programs agree

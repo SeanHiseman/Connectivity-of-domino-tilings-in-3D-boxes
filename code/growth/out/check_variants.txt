@@ -1,0 +1,30 @@
+one set by inclusion (base 4x4, e = 2)
+^<>o   u^^u   d^ud   <>do
+v^ou   ^vvd   uv^u   d<>d
+^v<>   v<>u   <>vd   oo^o
+vuou   udud   dudu   odvd
+windows with the same set: 1 none leads to a larger one; depth 1 
+
+both sets by inclusion (base 2x6, e = 2)
+^u   ud   du   od
+v^   ^u   ^d   ^o
+ov   v^   vu   vd
+u^   dv   <>   o^
+^v   <>   <>   ^v
+vu   ud   du   vd
+windows with the same pair: 2 none leads to a larger one; depth 1 
+
+no double created (base 3x4, e = 2)
+u^u   dud   ud^   d<>
+uvu   d^d   <>v   ^o^
+u^u   dvd   ^<>   vov
+uvu   dud   vdu   <>d
+classes reached without creating a double: 1 none has larger Phi or jewels with neither smaller; depth with all moves 2 
+
+excess not positive (base 4x4, e = -2)
+ouou   udud   dudu   odod
+uouo   dudu   udud   dodo
+ouou   udud   dud^   odoo
+uouu   dudd   uduv   dodo
+classes reached: 5 none has a larger pair
+

@@ -1,0 +1,5 @@
+2x4 strides 1 1 {'windows': 6312, 'windows with an opening': 6224, 'classes': 3468, 'classes with an opening': 3460} seconds 0.5
+2x5 strides 1 1 {'windows': 240900, 'windows with an opening': 236128, 'classes': 97784, 'classes with an opening': 97328} seconds 6.8
+3x3 strides 1 1 {'windows': 42784, 'windows with an opening': 38736, 'classes': 15112, 'classes with an opening': 14984} seconds 1.2
+3x4 strides 23 101 {'windows': 823840, 'windows with an opening': 780962, 'classes': 43558, 'classes with an opening': 43152} seconds 159.0
+2x6 strides 101 101 {'windows': 81280, 'windows with an opening': 79664, 'classes': 25512, 'classes with an opening': 25424} seconds 63.6

@@ -1,0 +1,7 @@
+2x3 stride 1 stuck 76 no preliminary 76 one 0 FAIL 0 representatives 0 seconds 0.2
+2x4 stride 1 stuck 1556 no preliminary 1516 one 40 FAIL 0 representatives 0 seconds 0.2
+3x3 stride 1 stuck 6824 no preliminary 6768 one 56 FAIL 0 representatives 0 seconds 0.3
+2x5 stride 1 stuck 31652 no preliminary 30664 one 988 FAIL 0 representatives 0 seconds 0.4
+2x6 stride 1 stuck 619836 no preliminary 602836 one 17000 FAIL 0 representatives 0 seconds 2.9
+3x4 stride 1 stuck 1512316 no preliminary 1489202 one 23092 FAIL 22 representatives 4 seconds 7.3
+2x7 stride 16 stuck 754820 no preliminary 737316 one 17504 FAIL 0 representatives 0 seconds 32.2

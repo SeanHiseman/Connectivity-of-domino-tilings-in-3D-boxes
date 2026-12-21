@@ -1,0 +1,4 @@
+R 2 k 9: 46x45x4, innermost side 7, other moves 5802, cut condition holds at n = 1 => no growth of (|Xb|+|Xw|, jewels) in 1 moves
+R 3 k 11: 56x55x4, innermost side 7, other moves 8426, cut condition holds at n = 2 => no growth of (|Xb|+|Xw|, jewels) in 2 moves
+R 4 k 15: 74x73x4, innermost side 9, other moves 14850, cut condition holds at n = 3 => no growth of (|Xb|+|Xw|, jewels) in 3 moves
+R 6 k 21: 102x101x4, innermost side 11, other moves 28122, cut condition holds at n = 5 => no growth of (|Xb|+|Xw|, jewels) in 5 moves

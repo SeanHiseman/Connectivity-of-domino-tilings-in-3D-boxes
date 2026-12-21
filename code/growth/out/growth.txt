@@ -1,0 +1,6 @@
+2x3 stride 1 stuck classes 108 depth for (Phi, jewels) {'1': 108} seconds 0.3
+2x4 stride 1 stuck classes 3468 depth for (Phi, jewels) {'1': 3468} seconds 0.3
+3x3 stride 1 stuck classes 15112 depth for (Phi, jewels) {'1': 15112} seconds 0.3
+2x5 stride 1 stuck classes 97784 depth for (Phi, jewels) {'1': 97784} seconds 0.8
+2x6 stride 1 stuck classes 2564976 depth for (Phi, jewels) {'1': 2564976} seconds 6.5
+3x4 stride 1 stuck classes 4389616 depth for (Phi, jewels) {'1': 4389612, '2': 4} seconds 8.9

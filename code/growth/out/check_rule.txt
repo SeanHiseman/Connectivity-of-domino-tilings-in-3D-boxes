@@ -1,0 +1,24 @@
+ou^   udu   dud   ^do
+u^v   d<>   <>u   v^d
+^vu   <>d   u<>   dvo
+vuu   udd   duu   odd
+D 3 e 2 rule fails; two preliminary moves suffice; shortest walk to smaller D: trit, flip, trit, trit, flip 
+
+ou^   udu   dud   ^do
+u^v   d<>   <>u   v^d
+ovu   <>d   u<>   dv^
+ouo   udu   dud   odv
+D 4 e 2 rule fails; two preliminary moves suffice; shortest walk to smaller D: trit, flip, trit, trit, flip 
+
+ou^   udu   dud   ^do
+uov   d<>   <>u   v^d
+^ou   <>d   u<>   dv^
+vuo   udu   dud   odv
+D 4 e 2 rule fails; two preliminary moves suffice; shortest walk to smaller D: trit, flip, trit, trit, flip 
+
+ou^   udu   dud   ^do
+u^v   d<>   <>u   v^d
+^vu   <>d   u<>   dv^
+vuo   udu   dud   odv
+D 4 e 4 rule fails; two preliminary moves suffice; shortest walk to smaller D: trit, flip, trit, trit, flip 
+
