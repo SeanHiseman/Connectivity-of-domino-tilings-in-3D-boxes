@@ -1,0 +1,3 @@
+2x4 n=1: balanced V 70, tileable 54, more than one class 0, states 71, V settled by sinking alone 0
+2x4 n=2: balanced V 70, tileable 70, more than one class 0, states 467, V settled by sinking alone 54
+height 2 is good: 2x4xN is connected for every N >= 2 of even volume

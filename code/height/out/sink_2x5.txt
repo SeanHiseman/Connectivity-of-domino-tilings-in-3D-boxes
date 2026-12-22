@@ -1,0 +1,4 @@
+2x5 n=1: balanced V 252, tileable 162, more than one class 0, states 228, V settled by sinking alone 0
+2x5 n=2: balanced V 252, tileable 250, more than one class 0, states 2586, V settled by sinking alone 162
+2x5 n=3: balanced V 252, tileable 252, more than one class 0, states 2964, V settled by sinking alone 250
+height 3 is good: 2x5xN is connected for every N >= 3 of even volume

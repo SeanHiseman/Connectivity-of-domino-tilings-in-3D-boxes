@@ -1,0 +1,5 @@
+4x5 n=1: balanced V 184756, tileable 58830, more than one class 1539, states 120465, V settled by sinking alone 0
+4x5 n=2: balanced V 184756, tileable 180362, more than one class 11126, states 29226534, V settled by sinking alone 12744
+4x5 n=3: balanced V 184756, tileable 184754, more than one class 0, states 35904353, V settled by sinking alone 162889
+4x5 n=4: balanced V 184756, tileable 184756, more than one class 0, states 35732245, V settled by sinking alone 184754
+height 4 is good: 4x5xN is connected for every N >= 4 of even volume

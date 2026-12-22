@@ -1,0 +1,7 @@
+   label entries 402 over 111 V, add entries 1604
+4x4 n=1: balanced V 12870, tileable 5700, disconnected 111, max comps 2, |V| among them Some((2, 8)), box comps 1, largest 36 states 1778 (0s) [("...#/.#../..../....", 2), ("#.../..#./..../....", 2), ("..../.##./..../....", 2)]
+   label entries 3468 over 454 V, add entries 2232
+4x4 n=2: balanced V 12870, tileable 12690, disconnected 454, max comps 2, |V| among them Some((8, 14)), box comps 1, largest 10414 states 114476 (0s) [("###./#.##/##../....", 2), (".###/##.#/.##./....", 2), ("###./#.##/.##./....", 2)]
+   label entries 0 over 0 V, add entries 0
+4x4 n=3: balanced V 12870, tileable 12870, disconnected 0, max comps 1, |V| among them None, box comps 1, largest 10012 states 125984 (0s) []
+   ALL balanced V tileable and connected at n=3: a x b x N connected for every N >= 3 (even volume)

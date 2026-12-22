@@ -7,13 +7,19 @@ A domino covers two face-adjacent cells. A flip switches two dominoes in a squar
 ## Connectivity and cuts
 
 * [Cuts in domino tilings of three-dimensional boxes](notes/PC4168.md) proves connectivity for every even-volume box with two side lengths equal to one of $(3,3),(3,4),(4,4),(3,5),(3,6),(4,5),(3,7)$. The third side is unrestricted. No single window height works for every rectangular base.
-* [The 4×6×6 box is connected](notes/BOX466.md), the smallest box not covered by the families above or by a side of length three. A computer-assisted proof shows that every tiling of 6×6×4 with a vertical domino across the middle plane has flips and trits that lower the measure $(E,-O)$ of [LOOPS](notes/LOOPS.md). Run `python pat_check3.py` in `code/twist`. It justifies every clause of the formula from its meaning, including a fresh search for an improving sequence inside each excluded pattern. Two further checkers agree.
+* [One good height is enough](notes/GOODHEIGHT.md). For a base a×b, remove any balanced set of top cells from the a×b×n box. If for one height n all these regions can be tiled and are connected, then a×b×N is connected for every N ≥ n of even volume. The proof is short and by hand.
+  * Exact computation then gives two new families: **4×6×N for every N**, and **5×5×N for every even N**. Two separate programs agree on 4×6. The 5×5 result rests on one of them at present.
+  * Conjecture H: the height ⌊(a+b−1)/2⌋ + 1 is always good. It would imply connectivity of every even-volume box. It holds on all bases computed and is open in general.
+  * If at one height every tiling can be moved until its top floor has only vertical dominoes, the same holds at all greater heights. Over a base of even area with both sides at least 3, all sufficiently tall boxes are then connected. This uses a theorem of Saldanha.
+  * A checked 7×7×3 example refutes a natural shortcut. Run `python isolated.py` in `code/height`.
+* [The 4×6×6 box is connected](notes/BOX466.md), the smallest box not covered by a side of length three or by the families of the first note. It is now also covered by the previous note. A computer-assisted proof shows that every tiling of 6×6×4 with a vertical domino across the middle plane has flips and trits that lower the measure $(E,-O)$ of [LOOPS](notes/LOOPS.md). Run `python pat_check3.py` in `code/twist`. It justifies every clause of the formula from its meaning, including a fresh search for an improving sequence inside each excluded pattern. Two further checkers agree.
 * [4×6×N is connected for every even N](notes/EXCESS.md). Every box of even height reduces to a window lemma on four floors over its base, with holes in the outer floors, at a level chosen by an excess count. If the lemma holds on every base, every even-volume box is connected. Certificates prove the lemma on the 4×6 base and six smaller bases. Run `python win_check.py 2x3 2x4 2x5 3x3 4x4 4x5 4x6` in `code/excess`. A second checker, `win_check3.py`, agrees. Both justify every clause from its meaning.
 * [Sealed sets in stuck windows](notes/GROWTH.md) studies that window lemma on other bases.
   * A four-stage local rule proves it on five small bases but fails at 22 windows on 3×4, 4 up to symmetry. The lemma still holds there.
   * When the search for a cancellation fails, the sets it reached can be made larger, or in-slab verticals gained, in at most two moves besides planar flips. This holds at every window of positive excess on six bases up to 2×6 and 3×4, by exhaustion.
   * Hand proofs describe the dominoes that leave these sets and five ways to enlarge them. Examples show that no bound of up to five moves works on all bases when planar flips are counted.
   * Conjecture G states the general version. It would imply connectivity of every even-volume box, and it is open. Run `python check.py rule` in `code/growth` to check the 3×4 failures.
+* [Two crossings](notes/SLAB.md) proves by hand the first case of that window lemma on **every rectangular base**: two middle crossings. The two pairs of floors can be prepared separately. Windows with four or more crossings remain open. Run `python slab_check.py` in `code/slab` to test the steps of the proof.
 * [Independent boundary holes](notes/WINDOWS.md) gives frozen windows, explicit escapes after attaching a floor, and a box tiling where reaching a cut requires an initial increase in the vertical domino count.
 * [Sparse interior floors](notes/MIDDLE.md) proves connectivity to a parallel tiling in height three with at most six horizontal dominoes on the middle floor. It also proves cut criteria for arbitrarily many separated groups in taller boxes.
 
@@ -65,6 +71,8 @@ The proofs identify the finite computations they use. The accompanying certifica
 * `code/middle/`: the Rust programs for [MIDDLE](notes/MIDDLE.md).
 * `code/excess/`: the certificates `win_out/*.rup.gz` and the standard-library checkers `win_check.py` and `win_check3.py` for [EXCESS](notes/EXCESS.md).
 * `code/growth/`: the standard-library programs, stored windows and logs for [GROWTH](notes/GROWTH.md). `check.py` is a separate second program.
+* `code/height/`: the programs and logs for [GOODHEIGHT](notes/GOODHEIGHT.md). `plug/` and `sink/` are separate Rust programs without dependencies. `brute.py` and `isolated.py` use only the standard library.
+* `code/slab/`: the standard-library programs and stored slabs for [SLAB](notes/SLAB.md).
 * `code/cycles/`: the programs for [CYCLES](notes/CYCLES.md).
 * `code/layers/`: the programs for [LAYERS](notes/LAYERS.md).
 * `code/stairs/`: the programs, logs and certificates for [STAIRS](notes/STAIRS.md), [PATHS](notes/PATHS.md), [TWOSTRIPS](notes/TWOSTRIPS.md), [ROWS](notes/ROWS.md), [COUNTING](notes/COUNTING.md) and [SIDE](notes/SIDE.md). The checkers `verify15.py`, `verify24.py`, `verify_rows.py`, `verify_strips.py` and `gtest/verify_g.py` use only the standard library.

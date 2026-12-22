@@ -1,0 +1,5 @@
+3x6 n=1: balanced V 48620, tileable 17014, more than one class 355, states 31687, V settled by sinking alone 0
+3x6 n=2: balanced V 48620, tileable 47312, more than one class 1339, states 3970423, V settled by sinking alone 7506
+3x6 n=3: balanced V 48620, tileable 48618, more than one class 2, states 5145094, V settled by sinking alone 44782
+3x6 n=4: balanced V 48620, tileable 48620, more than one class 0, states 5137203, V settled by sinking alone 48612
+height 4 is good: 3x6xN is connected for every N >= 4 of even volume

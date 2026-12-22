@@ -1,0 +1,4 @@
+4x4 n=1: balanced V 12870, tileable 5700, more than one class 111, states 10012, V settled by sinking alone 0
+4x4 n=2: balanced V 12870, tileable 12690, more than one class 454, states 726258, V settled by sinking alone 1988
+4x4 n=3: balanced V 12870, tileable 12870, more than one class 0, states 830562, V settled by sinking alone 12116
+height 3 is good: 4x4xN is connected for every N >= 3 of even volume

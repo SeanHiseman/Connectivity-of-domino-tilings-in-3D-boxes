@@ -1,0 +1,5 @@
+   label entries 0 over 0 V, add entries 0
+2x4 n=1: balanced V 70, tileable 54, disconnected 0, max comps 1, |V| among them None, box comps 1, largest 5 states 32 (0s) []
+   label entries 0 over 0 V, add entries 0
+2x4 n=2: balanced V 70, tileable 70, disconnected 0, max comps 1, |V| among them None, box comps 1, largest 71 states 222 (0s) []
+   ALL balanced V tileable and connected at n=2: a x b x N connected for every N >= 2 (even volume)

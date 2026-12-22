@@ -1,0 +1,4 @@
+3x3 n=1: balanced V 126, tileable 98, more than one class 1, states 131, V settled by sinking alone 0
+3x3 n=2: balanced V 126, tileable 126, more than one class 1, states 1159, V settled by sinking alone 68
+3x3 n=3: balanced V 126, tileable 126, more than one class 0, states 1173, V settled by sinking alone 125
+height 3 is good: 3x3xN is connected for every N >= 3 of even volume

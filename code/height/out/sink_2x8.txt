@@ -1,0 +1,5 @@
+2x8 n=1: balanced V 12870, tileable 4374, more than one class 0, states 7573, V settled by sinking alone 0
+2x8 n=2: balanced V 12870, tileable 11750, more than one class 0, states 445142, V settled by sinking alone 4374
+2x8 n=3: balanced V 12870, tileable 12838, more than one class 0, states 664550, V settled by sinking alone 11750
+2x8 n=4: balanced V 12870, tileable 12870, more than one class 0, states 675124, V settled by sinking alone 12838
+height 4 is good: 2x8xN is connected for every N >= 4 of even volume

@@ -1,0 +1,5 @@
+2x7 n=1: balanced V 3432, tileable 1458, more than one class 0, states 2356, V settled by sinking alone 0
+2x7 n=2: balanced V 3432, tileable 3250, more than one class 0, states 79963, V settled by sinking alone 1458
+2x7 n=3: balanced V 3432, tileable 3430, more than one class 0, states 108529, V settled by sinking alone 3250
+2x7 n=4: balanced V 3432, tileable 3432, more than one class 0, states 109389, V settled by sinking alone 3430
+height 4 is good: 2x7xN is connected for every N >= 4 of even volume

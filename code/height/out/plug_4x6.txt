@@ -1,0 +1,10 @@
+   label entries 108958 over 19931 V, add entries 419148
+4x6 n=1: balanced V 2704156, tileable 607752, disconnected 19931, max comps 4, |V| among them Some((2, 16)), box comps 1, largest 281 states 449519 (1s) [("...#/.#../..../..../..../....", 2), ("#.../..#./..../..../..../....", 2), ("..../.##./..../..../..../....", 2)]
+   label entries 14526496 over 218238 V, add entries 2784172
+4x6 n=2: balanced V 2704156, tileable 2603078, disconnected 218238, max comps 4, |V| among them Some((8, 22)), box comps 1, largest 1565999 states 312285715 (63s) [("###./#.##/##../..../..../....", 2), (".###/##.#/.##./..../..../....", 2), ("###./#.##/.##./..../..../....", 2)]
+   label entries 16 over 8 V, add entries 8
+4x6 n=3: balanced V 2704156, tileable 2703792, disconnected 8, max comps 2, |V| among them Some((14, 16)), box comps 1, largest 1455279 states 402316441 (127s) [("#.#./.###/#.../####/.#.#/#.#.", 2), ("#.#./.#.#/####/#.../.###/#.#.", 2), (".#.#/###./...#/####/#.#./.#.#", 2)]
+   label entries 0 over 0 V, add entries 0
+4x6 n=4: balanced V 2704156, tileable 2704156, disconnected 0, max comps 1, |V| among them None, box comps 1, largest 1453535 states 399364917 (192s) []
+   ALL balanced V tileable and connected at n=4: a x b x N connected for every N >= 4 (even volume)
+real	3m12.170s

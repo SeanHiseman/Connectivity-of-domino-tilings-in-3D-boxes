@@ -1,0 +1,4 @@
+3x5 n=1: balanced V 6435, tileable 3054, more than one class 52, states 5096, V settled by sinking alone 0
+3x5 n=2: balanced V 6435, tileable 6391, more than one class 138, states 261329, V settled by sinking alone 1544
+3x5 n=3: balanced V 6435, tileable 6435, more than one class 0, states 300811, V settled by sinking alone 6175
+height 3 is good: 3x5xN is connected for every N >= 3 of even volume

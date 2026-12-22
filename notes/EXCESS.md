@@ -4,7 +4,7 @@
 
 **Theorem.** For every k ≥ 1, all domino tilings of the 4×6×2k box are connected by flips and trits.
 
-The 4×6×N boxes with N ≤ 6 were already covered, by a side of length at most 3, by the 4×5×N family, by the 4×4×N family, and by [BOX466](BOX466.md) for N = 6. The new cases are N = 8, 10, 12, …. Odd N ≥ 7 remain open.
+The 4×6×N boxes with N ≤ 6 were already covered, by a side of length at most 3, by the 4×5×N family, by the 4×4×N family, and by [BOX466](BOX466.md) for N = 6. The new cases are N = 8, 10, 12, …. Odd N ≥ 7 were open when this note was written and are now covered by [GOODHEIGHT](GOODHEIGHT.md).
 
 The proof has two parts:
 * **A reduction** (§1). Every box of even height reduces to a *window lemma* about four floors over its base, with holes in the top and bottom floors. If the lemma holds on every base, every even-volume box is connected.

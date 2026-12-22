@@ -1,0 +1,9 @@
+   label entries 9312 over 2357 V, add entries 41584
+3x7 n=1: balanced V 352716, tileable 94682, disconnected 2357, max comps 4, |V| among them Some((1, 13)), box comps 0, largest 56 states 56803 (0s) [(".../.#./.../.../.../.../...", 2), (".../.../.../.#./.../.../...", 2), (".../.../.../.../.../.#./...", 2)]
+   label entries 363134 over 12178 V, add entries 123996
+3x7 n=2: balanced V 352716, tileable 337048, disconnected 12178, max comps 4, |V| among them Some((8, 20)), box comps 1, largest 206257 states 15487779 (13s) [("###/#.#/###/.../.../.../...", 2), ("###/#.#/##./.#./.../.../...", 2), ("###/#.#/.##/.#./.../.../...", 2)]
+   label entries 150 over 37 V, add entries 164
+3x7 n=3: balanced V 352716, tileable 352654, disconnected 37, max comps 2, |V| among them Some((11, 13)), box comps 0, largest 98110 states 20901656 (27s) [(".#./###/.../###/#.#/.#./#..", 2), (".#./#.#/###/.../###/.#./#..", 2), ("#.#/.#./##./.../###/#.#/.#.", 2)]
+   label entries 0 over 0 V, add entries 0
+3x7 n=4: balanced V 352716, tileable 352716, disconnected 0, max comps 1, |V| among them None, box comps 1, largest 196785 states 21001180 (41s) []
+   ALL balanced V tileable and connected at n=4: a x b x N connected for every N >= 4 (even volume)

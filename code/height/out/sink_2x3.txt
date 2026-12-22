@@ -1,0 +1,3 @@
+2x3 n=1: balanced V 20, tileable 18, more than one class 0, states 22, V settled by sinking alone 0
+2x3 n=2: balanced V 20, tileable 20, more than one class 0, states 85, V settled by sinking alone 18
+height 2 is good: 2x3xN is connected for every N >= 2 of even volume

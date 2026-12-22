@@ -1,0 +1,7 @@
+   label entries 2 over 1 V, add entries 8
+3x3 n=1: balanced V 126, tileable 98, disconnected 1, max comps 2, |V| among them Some((1, 1)), box comps 0, largest 4 states 26 (0s) [(".../.#./...", 2)]
+   label entries 2 over 1 V, add entries 0
+3x3 n=2: balanced V 126, tileable 126, disconnected 1, max comps 2, |V| among them Some((8, 8)), box comps 1, largest 133 states 301 (0s) [("###/#.#/###", 2)]
+   label entries 0 over 0 V, add entries 0
+3x3 n=3: balanced V 126, tileable 126, disconnected 0, max comps 1, |V| among them None, box comps 0, largest 67 states 255 (0s) []
+   ALL balanced V tileable and connected at n=3: a x b x N connected for every N >= 3 (even volume)
