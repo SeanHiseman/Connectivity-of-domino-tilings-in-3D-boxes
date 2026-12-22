@@ -1,0 +1,6 @@
+5x5 n=1: balanced V 5200300, tileable 1125703, more than one class 40024, states 2810694, V settled by sinking alone 0
+5x5 n=2: balanced V 5200300, tileable 5018106, more than one class 542400, states 3137523846, V settled by sinking alone 114132
+5x5 n=3: balanced V 5200300, tileable 5199880, more than one class 5, states 4082771547, V settled by sinking alone 4061110
+5x5 n=4: balanced V 5200300, tileable 5200300, more than one class 0, states 4032982837, V settled by sinking alone 5199875
+height 4 is good: 5x5xN is connected for every N >= 4 of even volume
+real	37m26.537s

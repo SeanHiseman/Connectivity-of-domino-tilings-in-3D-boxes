@@ -9,17 +9,18 @@
 use std::collections::HashMap;
 use std::sync::{Mutex, atomic::{AtomicUsize, Ordering::SeqCst}};
 fn key(p: u64, j: u16) -> u64 { assert!(j < 256); p << 8 | j as u64 }             // a tiling type: top matching and class below
-struct G { full: u32, dom: Vec<u32>, by: Vec<Vec<u64>>, sq: Vec<[usize; 4]>, id: Vec<usize>, nb: usize, black: u32 }
+struct G { full: u32, dom: Vec<u32>, at: Vec<u32>, ms: Vec<u64>, sq: Vec<[usize; 4]>, id: Vec<usize>, nb: usize, black: u32 }
 #[derive(Default)]
 struct Level { kind: Vec<u8>, lab: HashMap<u32, Vec<(u64, u16)>>, rep: HashMap<u32, Vec<(u64, u16)>> }
 impl G {
-    fn grow(&mut self, k: usize, c: u32, p: u64) { if k == self.dom.len() { self.by[c as usize].push(p); return; }
-        self.grow(k+1, c, p); if c & self.dom[k] == 0 { self.grow(k+1, c | self.dom[k], p | 1 << k); } }
+    fn grow(&self, k: usize, c: u32, p: u64, out: &mut Vec<(u32, u64)>) { if k == self.dom.len() { out.push((c, p)); return; }
+        self.grow(k+1, c, p, out); if c & self.dom[k] == 0 { self.grow(k+1, c | self.dom[k], p | 1 << k, out); } }
+    fn by(&self, c: u32) -> &[u64] { &self.ms[self.at[c as usize] as usize..self.at[c as usize+1] as usize] }                // matchings covering exactly c
     fn e(&self, x: usize, y: usize) -> usize { self.id[x*32+y] }
 }
 fn some_state(g: &G, below: &Level, u: u32) -> (u64, u16) {              // any tiling type over a one-class U
     let r = g.full & !u; let mut c = r;
-    loop { if !g.by[c as usize].is_empty() && below.kind[(r & !c) as usize] > 0 { return (g.by[c as usize][0], 0); } assert!(c > 0); c = (c-1) & r; } }
+    loop { if !g.by(c).is_empty() && below.kind[(r & !c) as usize] > 0 { return (g.by(c)[0], 0); } assert!(c > 0); c = (c-1) & r; } }
 // class, among tilings over U - e, of "class j over U, plus e on the top floor"
 fn lift(g: &G, below: &Level, l: &Level, u: u32, j: u16, e: usize) -> u16 {
     let v = u & !g.dom[e]; if l.kind[v as usize] == 1 { return 0; }
@@ -35,8 +36,9 @@ fn main() {
     let mut id = vec![usize::MAX; 1024];
     for (k, &d) in dom.iter().enumerate() { let (x, y) = (d.trailing_zeros() as usize, 31-d.leading_zeros() as usize); id[x*32+y] = k; id[y*32+x] = k; } let full = ((1u64 << s)-1) as u32;
     let black = (0..s).filter(|i| (i/b + i%b) % 2 == 0).fold(0, |m, i| m | 1u32 << i);
-    let mut g = G { full, nb: black.count_ones() as usize, by: vec![vec![]; full as usize+1], dom, sq, id, black };
-    g.grow(0, 0, 0); for v in g.by.iter_mut() { v.sort_unstable(); v.shrink_to_fit(); } let g = &g;
+    let mut g = G { full, nb: black.count_ones() as usize, at: vec![0; full as usize+2], ms: vec![], dom, sq, id, black };
+    { let mut l = vec![]; g.grow(0, 0, 0, &mut l); l.sort_unstable(); for z in &l { g.at[z.0 as usize+1] += 1; } for c in 0..=full as usize { g.at[c+1] += g.at[c]; }
+      g.ms = l.into_iter().map(|z| z.1).collect(); g.ms.shrink_to_fit(); } let g = &g;
     let mut below = Level::default(); let mut l = Level::default(); l.kind = vec![0; full as usize+1]; l.kind[0] = 1;   // Q_0: only the empty tiling
     for n in 1..=nmax {
         let next = AtomicUsize::new(0); let out = Mutex::new((vec![0u8; full as usize+1], HashMap::new(), HashMap::new(), 0usize, 0usize, 0usize));
@@ -51,18 +53,18 @@ fn main() {
                 // Q_{n-1}(W + e) tileable.  Then e can be moved below itself and sinks, and so on until P is empty: V is one class.
                 if n > 1 && l.kind[r as usize] == 1 { let (mut c, mut cnt, mut ok) = (0u32, 0, true);
                     'quick: loop { let w = r & !c; let k = l.kind[w as usize];
-                        if k > 0 && !g.by[c as usize].is_empty() { cnt += g.by[c as usize].len();
-                            if c > 0 { for &p in &g.by[c as usize] { let mut q = p; let mut good = false;
+                        if k > 0 && !g.by(c).is_empty() { cnt += g.by(c).len();
+                            if c > 0 { for &p in g.by(c) { let mut q = p; let mut good = false;
                                 while k == 1 && q != 0 && !good { good = l.kind[(w | g.dom[q.trailing_zeros() as usize]) as usize] > 0; q &= q-1; }
                                 if !good { ok = false; break 'quick; } } } }
                         if c == r { break; } c = (c | !r).wrapping_add(1) & r; }
                     if ok { states += cnt; quick += 1; kinds.push((v, 1)); continue; } }
                 list.clear(); let mut c = 0u32;
                 loop { let w = r & !c; let k = classes(&l, w);                                   // c = sites covered on the top floor, ascending
-                    if k > 0 && !g.by[c as usize].is_empty() { at[c as usize] = list.len() as u32; for &p in &g.by[c as usize] { for j in 0..k { list.push((p, j, w)); } } }
+                    if k > 0 && !g.by(c).is_empty() { at[c as usize] = list.len() as u32; for &p in g.by(c) { for j in 0..k { list.push((p, j, w)); } } }
                     if c == r { break; } c = (c | !r).wrapping_add(1) & r; }
                 if list.is_empty() { continue; } states += list.len();
-                let find = |p: u64, j: u16, w: u32| -> usize { let c = r & !w; let k = classes(&l, w) as usize; at[c as usize] as usize + g.by[c as usize].binary_search(&p).unwrap()*k + j as usize };
+                let find = |p: u64, j: u16, w: u32| -> usize { let c = r & !w; let k = classes(&l, w) as usize; at[c as usize] as usize + g.by(c).binary_search(&p).unwrap()*k + j as usize };
                 f.clear(); f.extend(0..list.len() as u32);
                 for all in [false, true] { if all && (0..list.len()).filter(|&i| f[i] as usize == i).count() == 1 { break; }
                 for i in 0..list.len() { let (p, j, w) = list[i]; let mut link: Vec<usize> = vec![]; let mut q = p;

@@ -8,7 +8,7 @@ A domino covers two face-adjacent cells. A flip switches two dominoes in a squar
 
 * [Cuts in domino tilings of three-dimensional boxes](notes/PC4168.md) proves connectivity for every even-volume box with two side lengths equal to one of $(3,3),(3,4),(4,4),(3,5),(3,6),(4,5),(3,7)$. The third side is unrestricted. No single window height works for every rectangular base.
 * [One good height is enough](notes/GOODHEIGHT.md). For a base a×b, remove any balanced set of top cells from the a×b×n box. If for one height n all these regions can be tiled and are connected, then a×b×N is connected for every N ≥ n of even volume. The proof is short and by hand.
-  * Exact computation then gives two new families: **4×6×N for every N**, and **5×5×N for every even N**. Two separate programs agree on 4×6. The 5×5 result rests on one of them at present.
+  * Exact computation then gives two new families: **4×6×N for every N**, and **5×5×N for every even N**. Two separate programs agree.
   * Conjecture H: the height ⌊(a+b−1)/2⌋ + 1 is always good. It would imply connectivity of every even-volume box. It holds on all bases computed and is open in general.
   * If at one height every tiling can be moved until its top floor has only vertical dominoes, the same holds at all greater heights. Over a base of even area with both sides at least 3, all sufficiently tall boxes are then connected. This uses a theorem of Saldanha.
   * A checked 7×7×3 example refutes a natural shortcut. Run `python isolated.py` in `code/height`.

@@ -55,7 +55,7 @@ By Lemma 1 each row proves that a×b×N is connected for every N of even volume 
 * [sink](../code/height/sink/src/main.rs) is a separate program without symmetry. It moves top dominoes down as in Lemma 1 and tries flips and trits on the top floor only where that is not enough. Every class it reports is joined by moves written out in the source. The arguments are the same.
 * [brute.py](../code/height/brute.py) lists all tilings cell by cell. It agrees with plug at every V on 2×3×2, 2×3×3, 2×4×2, 2×4×3, 2×5×2, 3×3×2, 3×3×3 and 3×4×2.
 
-plug and sink agree at every height, on the number of patterns V that can be tiled and on the number with several components, for all bases in the table except 5×5. **The 5×5 row rests on plug alone at present.** Logs are in [out/](../code/height/out). plug takes about 3 minutes on 4×6 and 10 minutes on 5×5.
+plug and sink agree at every height, on the number of patterns V that can be tiled and on the number with several components, for all 15 bases in the table. Logs are in [out/](../code/height/out). plug takes about 3 minutes on 4×6 and 10 minutes on 5×5. sink takes about 12 and 37 minutes.
 
 ## 3. Compression
 
