@@ -48,7 +48,7 @@ By Lemma 1 each row proves that a×b×N is connected for every N of even volume 
 * **5×5:** new for even N ≥ 6. For odd N the volume is odd.
 * The other rows were known.
 
-**Conjecture H.** For all 2 ≤ a ≤ b, height t+1 is good. Since t+1 ≤ b, this would prove that every even-volume box is connected: take N to be the longest side. It holds on every base in the table and is open in general.
+**Conjecture H.** For all 2 ≤ a ≤ b, height t+1 is good. Since t+1 ≤ b, this would prove that every even-volume box is connected: take N to be the longest side. It holds on every base in the table and is open in general. The tiling half is proved: every balanced V can be tiled at every height n ≥ t ([TILEABLE](TILEABLE.md)).
 
 **Programs.**
 * [plug](../code/height/plug/src/main.rs) keeps the exact classes at each height, by recursion on the top floor. It uses the symmetries of the base. Run `cargo run -- a b nmax threads`.
@@ -86,7 +86,7 @@ Conversely, suppose E(n) fails for every n ≥ 2. Call a tiling of Q_n(V) *stuck
 2. Let B be the largest |Tw(S)| over the finitely many such S. The base contains a 3×3 square. The 3×3×2 box has 229 tilings. Two of them, mirror images, admit no flip, and the other 227 are joined by flips. Trits lead from each of the two into the 227, which include the all-vertical tiling. So v is joined by flips and one trit to a two-floor tiling u₊ of twist 1, and likewise to one u₋ of twist −1. If j ≥ B, replace |Tw(S)| of the copies of v by u₊ or u₋, whichever has the sign opposite to Tw(S). The result has twist 0 and at least N − m − 2B idle floors.
 3. A rectangle of even area with both sides at least 3 is regular (Saldanha, [arXiv 1912.12102](https://arxiv.org/abs/1912.12102), Theorem 1). So there is a constant M such that two tilings of a×b×N with equal twist and at least M idle floors each are joined by flips ([arXiv 2007.09500](https://arxiv.org/abs/2007.09500), Proposition 2.1). For N ≥ n + 2B + M all tilings of a×b×N are therefore joined. ∎
 
-E(n) for some n is open for general bases. A good height implies E at the next height.
+E(n) for some n is open for general bases. A good height implies E at the next height. If E(n) holds with n ≤ b on every base a×b, a ≤ b, then every even-volume box is connected ([COMPRESSION](COMPRESSION.md)).
 
 ## 4. A shortcut that fails
 
