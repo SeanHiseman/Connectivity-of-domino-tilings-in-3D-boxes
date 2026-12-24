@@ -1,0 +1,48 @@
+WIDTH5.md, logs of 2026-12-24
+
+== python width5_check.py exchanges
+1895 exchanges: flips and trits inside their own cells (at most 4), each lowers the cost
+
+== tests: boxes 3 5 4, boxes 5 5 6, and the control boxes 3 5 4 weak=1
+3x5, 2 floors, closed: no stuck state, proof VERIFIED: 3390 clauses, 26 proof steps (0s)
+3x5, 4 floors, open below: no stuck state, proof VERIFIED: 22159 clauses, 437 proof steps (1s)
+3x5, depth 4: all refuted, all proofs accepted
+5x5, 2 floors, closed: no stuck state, proof VERIFIED: 9337 clauses, 93 proof steps (0s)
+5x5, 4 floors, closed: no stuck state, proof VERIFIED: 51885 clauses, 1693 proof steps (1s)
+5x5, 6 floors, open below: no stuck state, proof VERIFIED: 99780 clauses, 15937 proof steps (5s)
+5x5, depth 6: all refuted, all proofs accepted
+3x5, 2 floors, closed: A STUCK STATE EXISTS (0s)
+3x5, 4 floors, open below: A STUCK STATE EXISTS (0s)
+3x5, depth 4: NOT PROVED
+
+== python width5_check.py boxes 5 7 8
+5x7, 2 floors, closed: no stuck state, proof VERIFIED: 15223 clauses, 235 proof steps (0s)
+5x7, 4 floors, closed: no stuck state, proof VERIFIED: 82957 clauses, 2809 proof steps (2s)
+5x7, 6 floors, closed: no stuck state, proof VERIFIED: 153537 clauses, 23212 proof steps (8s)
+5x7, 8 floors, open below: no stuck state, proof VERIFIED: 229500 clauses, 150308 proof steps (139s)
+5x7, depth 8: all refuted, all proofs accepted
+
+== python width5_check.py boxes 5 8 10
+5x8, 2 floors, closed: no stuck state, proof VERIFIED: 18166 clauses, 233 proof steps (1s)
+5x8, 4 floors, closed: no stuck state, proof VERIFIED: 98493 clauses, 4147 proof steps (2s)
+5x8, 6 floors, closed: no stuck state, proof VERIFIED: 182141 clauses, 32102 proof steps (10s)
+5x8, 8 floors, closed: no stuck state, proof VERIFIED: 265789 clauses, 155773 proof steps (68s)
+5x8, 10 floors, open below: no stuck state, proof VERIFIED: 355786 clauses, 410460 proof steps (476s)
+5x8, depth 10: all refuted, all proofs accepted
+
+== python width5_check.py boxes 6 7 12 2,4,6,8
+6x7, 2 floors, closed: no stuck state, proof VERIFIED: 20051 clauses, 318 proof steps (1s)
+6x7, 4 floors, closed: no stuck state, proof VERIFIED: 107852 clauses, 14482 proof steps (4s)
+6x7, 6 floors, closed: no stuck state, proof VERIFIED: 199210 clauses, 79721 proof steps (25s)
+6x7, 8 floors, closed: no stuck state, proof VERIFIED: 290568 clauses, 423742 proof steps (214s)
+6x7, depth 12, only f = [2, 4, 6, 8]: all refuted, all proofs accepted
+
+== python width5_check.py boxes 5 9 12 2,4,6,8
+5x9, 2 floors, closed: no stuck state, proof VERIFIED: 21109 clauses, 412 proof steps (0s)
+5x9, 4 floors, closed: no stuck state, proof VERIFIED: 114029 clauses, 4806 proof steps (2s)
+5x9, 6 floors, closed: no stuck state, proof VERIFIED: 210745 clauses, 30563 proof steps (8s)
+5x9, 8 floors, closed: no stuck state, proof VERIFIED: 307461 clauses, 233767 proof steps (74s)
+
+== 5x9 with 10 and 12 floors: log of an earlier version of this program. Both versions write the same formulas, compared by SHA-256.
+5x9, 10 floors, closed: 404177 clauses, refuted, proof of 1794595 lines: VERIFIED: 404177 clauses, 871781 proof steps (591s)
+5x9, 12 floors, open below: 508208 clauses, refuted, proof of 2260173 lines: VERIFIED: 508208 clauses, 1148082 proof steps (1418s)

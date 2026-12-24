@@ -9,7 +9,7 @@ The base is a×b with 2 ≤ a ≤ b, the floors are 1, …, n, and t = ⌊(a+b�
 * **New families (§2, computer-assisted).** E(t+1) holds on 4×4, 4×5, 4×6, 4×7, 5×5, 5×6 and 6×6. So **every even-volume box whose two shortest sides are at most 6 is connected**, and so is every even-volume box whose two shortest sides are 4 and 7. New among these are 4×7×N, 5×6×N and 6×6×N.
 * **All strips (§3, by hand).** E(n) holds on every 2×b base for every n ≥ t+1.
 
-E(t+1) is open for general bases. Since t+1 ≤ b, it would prove that every even-volume box is connected.
+E(t+1) is open for general bases. Since t+1 ≤ b, it would prove that every even-volume box is connected. Later notes prove E(n) for some n ≤ b on [every 3×b with b ≥ 4](WIDTH3.md) and [every 4×b](WIDTH4.md).
 
 ## 1. The reduction
 

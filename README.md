@@ -2,7 +2,7 @@
 
 A domino covers two face-adjacent cells. A flip switches two dominoes in a square. A trit switches three mutually perpendicular dominoes in a unit grid cube. Do these moves connect all tilings of every rectangular box of even volume?
 
-**Every even-volume box with a side of length three is connected.** The proof is written up in [paper/connectivity-3xMxN.pdf](paper/connectivity-3xMxN.pdf). The general question remains open. The following results give connected families, obstructions to local methods, and necessary conditions for a counterexample.
+**Every even-volume box with a side of length three or four is connected.** For three the proof is written up in [paper/connectivity-3xMxN.pdf](paper/connectivity-3xMxN.pdf). For four it is [computer-assisted](notes/WIDTH4.md). The general question remains open. The following results give connected families, obstructions to local methods, and necessary conditions for a counterexample.
 
 ## Connectivity and cuts
 
@@ -16,6 +16,9 @@ A domino covers two face-adjacent cells. A flip switches two dominoes in a squar
   * Suppose that over each base a×b with a ≤ b, at one height n ≤ b, every tiling can be moved until its top floor has only vertical dominoes, whatever top cells are missing. Then every even-volume box is connected. The proof is short and by hand. The hypothesis is open for general bases.
   * A computer-assisted proof gives the hypothesis on 4×4, 4×5, 4×6, 4×7, 5×5, 5×6 and 6×6. Two sets of programs agree. Run `python check_formula.py patterns/6x6x6.txt 0/1 cadical195 4,7,6` in `code/compression` for one base.
   * A hand proof gives it on every 2×b base, with six local rules that count the dominoes along the long side first.
+  * [Every 3×b base](notes/WIDTH3.md) has a hand proof too, with twelve rules. No horizontal domino above floor ⌊(b+3)/2⌋ is ever needed. Run `python width3_windows.py` in `code/width` for a separate test.
+* [**Every even-volume box with a side of length four is connected.**](notes/WIDTH4.md) A computer-assisted induction gives the hypothesis of [COMPRESSION](notes/COMPRESSION.md) on 4×b for all b ≥ 8 at once, with 63 statements about at most five dominoes. Run `python width4_check.py rules` and `python width4_check.py windows` in `code/width`.
+* [**5×7×N, 5×8×N and 5×9×N are connected for every even N**](notes/WIDTH5.md), and so is 6×7×8. The proof uses a cost that pushes every exchange the same way at every place of the box, and a cut at the highest horizontal domino. Checked refutations do the rest. Run `python width5_check.py boxes 5 7 8` in `code/width`.
 * [The height from which every top pattern can be tiled](notes/TILEABLE.md). Remove any balanced set of top cells from an a×b×n box with a ≤ b. The rest can always be tiled if n ≥ ⌊(a+b−1)/2⌋, and not always one floor lower. The proof is by hand, with disjoint paths and an isoperimetric inequality.
 * [How high a tiling with no moves can be](notes/NOMOVES.md). If a tiling of an a×b×n box with some top cells missing, a ≤ b, has no flip and no trit, then n ≤ ⌈b/2⌉. The proof is by hand and counts dominoes in unit cubes with explicit weights.
 * [The 4×6×6 box is connected](notes/BOX466.md), the smallest box not covered by a side of length three or by the families of the first note. It is now also covered by [GOODHEIGHT](notes/GOODHEIGHT.md). A computer-assisted proof shows that every tiling of 6×6×4 with a vertical domino across the middle plane has flips and trits that lower the measure $(E,-O)$ of [LOOPS](notes/LOOPS.md). Run `python pat_check3.py` in `code/twist`. It justifies every clause of the formula from its meaning, including a fresh search for an improving sequence inside each excluded pattern. Two further checkers agree.
@@ -79,6 +82,7 @@ The proofs identify the finite computations they use. The accompanying certifica
 * `code/growth/`: the standard-library programs, stored windows and logs for [GROWTH](notes/GROWTH.md). `check.py` is a separate second program.
 * `code/height/`: the programs and logs for [GOODHEIGHT](notes/GOODHEIGHT.md). `plug/` and `sink/` are separate Rust programs without dependencies. `brute.py` and `isolated.py` use only the standard library.
 * `code/compression/`: the programs, patterns and logs for [COMPRESSION](notes/COMPRESSION.md). `rup/` and `replay_rs/` are Rust programs without dependencies. `encode.py`, `replay_patterns.py`, `moves.py` and `strip_brute.py` use only the standard library. The others need `python-sat`.
+* `code/width/`: the programs, rules and logs for [WIDTH3](notes/WIDTH3.md), [WIDTH4](notes/WIDTH4.md) and [WIDTH5](notes/WIDTH5.md). They need `python-sat`, and the proofs are checked with `code/compression/rup/`.
 * `code/tileable/`: the programs for [TILEABLE](notes/TILEABLE.md). All but `sparse.py` need `numpy`.
 * `code/nomoves/`: the programs for [NOMOVES](notes/NOMOVES.md). `second_check.py` needs `numpy`, the others only the standard library.
 * `code/slab/`: the standard-library programs and stored slabs for [SLAB](notes/SLAB.md).
