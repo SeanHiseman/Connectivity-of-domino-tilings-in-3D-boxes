@@ -2,7 +2,7 @@
 
 A domino covers two face-adjacent cells. A flip switches two dominoes in a square. A trit switches three mutually perpendicular dominoes in a unit grid cube. Do these moves connect all tilings of every rectangular box of even volume?
 
-**Yes: every even-volume box is connected.** The proof is short and by hand. It is written up in [paper/every-box/every-box.pdf](paper/every-box/every-box.pdf) (10 pages) and in a [note](notes/EVERYBOX.md). It has had no outside review yet.
+**Yes: every even-volume box is connected.** The proof is short and by hand. It is written up in [paper/every-box/every-box.pdf](paper/every-box/every-box.pdf) (10 pages) and in a [note](notes/EVERYBOX.md). The theorem is also [proved in Lean 4](code/lean/README.md), with no `sorry` and only the standard axioms. No mathematician has reviewed it yet.
 
 The other results came earlier. They prove special cases in other ways, show where local methods fail, and give necessary conditions for a counterexample. Several of them reduce the general theorem to conjectures. The theorem no longer depends on these conjectures, and they stay open as statements of their own.
 
@@ -88,6 +88,7 @@ The proofs identify the finite computations they use. The accompanying certifica
 * `notes/`: the notes linked above.
 * `trace/`: the record of the AI session that found the proof in `paper/every-box/`, in the pc-trace/1 format of Physics Commons.
 * `code/flow/`: the programs, stored tilings and logs for [EVERYBOX](notes/EVERYBOX.md). They need only the standard libraries of Python and Node.
+* `code/lean/`: the Lean 4 proof of the theorem for every box. A reader has to check only the definitions in `DominoBox/Defs.lean`.
 * `code/height3/`: the programs and certificates for [HEIGHT3](notes/HEIGHT3.md), including `straight_window.py`, the checker for the proof.
 * `code/cuts/`: the Rust and Python programs for [PC4168](notes/PC4168.md), [WINDOWS](notes/WINDOWS.md) and [AXIS](notes/AXIS.md).
 * `code/middle/`: the Rust programs for [MIDDLE](notes/MIDDLE.md).

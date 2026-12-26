@@ -1,0 +1,39 @@
+Lean 4.33.1, Mathlib v4.33.1, 2026-12-26. Linter warnings left out.
+ok Defs
+ok Fn
+ok Test
+ok Local
+ok Trit
+ok Slab
+ok Moves
+ok Steps
+ok Planar
+ok Transport
+ok Exec
+ok Sanity
+ok Flux
+ok Paths
+ok Prop6
+ok SlabThm
+ok Count
+'DominoBox.box_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok Main
+all files compiled
+replayed Defs
+replayed Fn
+replayed Test
+replayed Trit
+replayed Local
+replayed Slab
+replayed Moves
+replayed Steps
+replayed Planar
+replayed Exec
+replayed Transport
+replayed Flux
+replayed Sanity
+replayed Paths
+replayed Prop6
+replayed SlabThm
+replayed Count
+replayed Main
