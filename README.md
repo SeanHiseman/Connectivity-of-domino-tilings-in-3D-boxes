@@ -10,7 +10,7 @@ The other results came earlier. They prove special cases in other ways, show whe
 
 * [**Every box of even volume is connected by flips and trits**](notes/EVERYBOX.md). In two neighbouring floors the dominoes define a conserved flow on the grid vertices. Its lines run between vertical dominoes, holes and box corners. A line from a black to a white vertical domino can be carried out by flips and trits and removes both. If there is no such line, the vertical dominoes are bounded by the holes, and comparing neighbouring pairs of floors leaves none.
   * Any two tilings of an a×b×N box with ab even are joined by O((ab)²N) moves.
-  * A full check of all lemmas on five small bases, 5.8 million slabs, finds no failure. The proof also runs as an algorithm. It brings a 98×98×112 tiling with 291,118 vertical dominoes to none, with every move checked. Run `python flow.py frozen` and `node flow_check.js 2 4` in `code/flow`.
+  * A full check of Lemmas 1, 4 and 5 and their consequences on five small bases, 5.8 million slabs, finds no failure. It does not test Lemmas 2 and 3 directly. The proof also runs as an algorithm. It brings a 98×98×112 tiling with 291,118 vertical dominoes to none, with every move checked. Run `python flow.py frozen` and `node flow_check.js 2 4` in `code/flow`.
 
 ## Connectivity and cuts
 
