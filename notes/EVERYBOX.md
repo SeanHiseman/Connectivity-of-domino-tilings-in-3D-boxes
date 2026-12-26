@@ -1,6 +1,6 @@
 # Every box of even volume is connected by flips and trits
 
-2026-12-26. Hand proof, complete in this note. No outside review and no formal verification. The programs in `code/flow/` test the lemmas and run the proof as an algorithm; the proof does not depend on them.
+2026-12-26. Hand proof, complete in this note. No outside review and no formal verification. The proof was found and checked with the help of an AI assistant (Anthropic's Claude). The programs in `code/flow/` test the lemmas and run the proof as an algorithm; the proof does not depend on them.
 
 > **Theorem.** Let B be a box with even volume. Any two domino tilings of B are joined by flips and trits.
 
