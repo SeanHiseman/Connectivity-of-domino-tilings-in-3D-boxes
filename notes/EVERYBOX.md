@@ -6,7 +6,7 @@
 
 This answers Question 4.3 of [Klivans and Saldanha (2025)](https://arxiv.org/abs/2507.22625) in the affirmative. Equivalently, moves along alternating cycles of length 4 and 6 connect all dimer configurations of the box.
 
-**Idea.** In two neighbouring floors the dominoes define a flow on the grid vertices, and the flow is conserved. Black vertical dominoes and black holes are sources, white ones are sinks, and only the four box corners add a single unit each. If a flow line runs from a black vertical to a white vertical, flips and trits along it remove both. A line never obstructs itself, because a self-conflict would enclose an odd charge and all charges are even. If no line joins two verticals, all flow of the verticals ends in holes or corners. This bounds the number of verticals by the number of holes, up to the corners, and two neighbouring pairs of floors cannot both profit from the corners.
+**Idea.** In two neighbouring floors the dominoes define a flow on the grid vertices, and the flow is conserved. Black vertical dominoes and black holes are sources, white ones are sinks, and only the four box corners add a single unit each. If a flow line runs from a black vertical to a white vertical, flips and trits along it remove both. After cutting off loops, we can rule out conflicts by counting the arc ends that extend into the interior of a simple closed curve. If no line joins two verticals, all flow of the verticals ends in holes or corners. This bounds the number of verticals by the number of holes, up to the corners, and two neighbouring pairs of floors cannot both profit from the corners.
 
 A box with a side of length 1 is planar, and flips are enough there (Thurston). So let all sides be at least 2, and take a base a×b with **ab even** and N floors.
 
@@ -48,11 +48,13 @@ The sites of the last two rows are the **charges**. *Each charge has 4 or 2 half
 
 Each face has at most one end at v. So there are at most four ends at v, in the cyclic order of the faces, and at most two lines pass through v. Join entering to leaving ends at each vertex by a **non-crossing pairing**. One exists: take two neighbouring ends of opposite kind, then the other two. Draw every arc inside its own face. This gives **lines**. A line is closed, or it starts at a black charge or a white box corner and ends at a white charge or a black box corner. Lines do not cross each other or themselves. Two passages may touch at a vertex.
 
-A line passing through a vertex v of a simple closed curve Γ *crosses* Γ at v if its two ends at v lie on different sides of Γ. Box corners always count as outside.
+**Lemma 2 (parity).** Let Γ be a simple closed curve made of full arcs and at most one interior grid edge, passing through no box corner. At each grid vertex on Γ, count the ends of arcs and half arcs that extend from that vertex into the strict interior of Γ. Ignore arrow directions and omit the arcs of Γ itself. **The total count is even.**
 
-**Lemma 2 (parity).** Let Γ be a simple closed curve made of arcs and possibly one interior grid edge, through no box corner. Then it is impossible that exactly one line crosses Γ and that it does so exactly once.
+*Proof.* Form a graph from the arcs and half arcs whose open interiors lie inside Γ, taking the charge centres as vertices too. The interior of each arc or half arc that is not part of Γ lies entirely on one side of Γ, since it meets neither a grid edge nor another arc. Thus each grid vertex strictly inside Γ has its full degree, which is even by Lemma 1. No box corner is inside. Since Γ avoids the interior of every charge face, each enclosed charge has degree two or four. The degrees at the vertices on Γ sum to the count in the statement. This sum is even because the sum of all degrees is twice the number of edges. ∎
 
-*Proof.* Γ does not enter the face of a charge, so each charge lies inside or outside with all its half arcs. No box corner is inside, because the box corners lie on the boundary of the rectangle. So (starts inside) − (ends inside) is a sum of numbers ±2 and ±4, an even number. A line that does not cross Γ has both ends on the same side and contributes 0. One line crossing once would contribute ±1. ∎
+Whenever Γ follows a paired passage at a vertex, that vertex contributes zero or two. Indeed, the non-crossing pairing puts both ends of any remaining pair on the same side of Γ. This holds even if that pair belongs to another visit of the same line.
+
+The [review of the original proof](EVERYBOX_REVIEW.md) gives a counterexample to the earlier crossing formulation of Lemma 2.
 
 ## 3. A line can be chosen without conflict
 
@@ -62,10 +64,10 @@ A line passing through a vertex v of a simple closed curve Γ *crosses* Γ at v 
 * (b) L uses every site at most once.
 * (c) If two arc sites of L are joined by a domino, they are consecutive on L, the white one first, and at the vertex v between them both have d_v = 2.
 
-*Proof of (a).* Let v be the first vertex that L meets a second time. The four ends at v all belong to L: in₁, out₁ of the first visit, in₂, out₂ of the second. The part Γ of L from out₁ to in₂ is a simple closed curve through v. No line crosses it, except possibly L at v. As the pairs {in₁,out₁} and {in₂,out₂} do not cross, the cyclic order is, up to reflection, one of two.
+*Proof of (a).* Let v be the first vertex that L meets a second time. The four ends at v all belong to L, with in₁, out₁ on the first visit and in₂, out₂ on the second. The part Γ of L from out₁ to in₂ is a simple closed curve through v. At every other vertex Γ follows a paired passage, so the contribution there is even. As the pairs {in₁,out₁} and {in₂,out₂} do not cross, there are two cyclic orders up to reflection.
 
-* *in₁ out₁ out₂ in₂.* Then out₁ and in₂ separate in₁ from out₂. So L comes from one side of Γ and leaves on the other. It crosses Γ exactly once, against Lemma 2.
-* *in₁ out₁ in₂ out₂.* Then the pairs {in₁,out₂}, {in₂,out₁} do not cross either. With them the line from S to T is shorter, and the loop is a closed line.
+* *in₁ out₁ out₂ in₂.* The ends out₁ and in₂ of Γ separate in₁ from out₂. Exactly one of these two remaining ends extends into the interior of Γ, so v contributes one, contradicting Lemma 2.
+* *in₁ out₁ in₂ out₂.* The pairs {in₁,out₂}, {in₂,out₁} do not cross either. With them the line from S to T is shorter, and the loop is a closed line.
 
 Repeat. The number of arcs of the line drops each time.
 
@@ -78,10 +80,10 @@ If an arc of w and an arc of b on L use the *same* vertex, then by (a) they are 
 
 Now suppose that two arcs of L lie in b or w (both in b, both in w, or one in each) and one uses p, the other q. A site used twice is a stack, so a failure of (b) is of this kind too. By reflection let L visit p before q. Let Γ be the part of L from p to q together with g. By (a) it is a simple closed curve. No arc runs along g or across it, since g lies between the faces b and w, and neither has an arc along g. Call the side of g towards b left and the side towards w right.
 
-* *At p,* Γ uses g and the end by which L leaves p. Either L leaves p into b. Then there is no end between b and g, and the end by which L came to p lies on the right side of Γ. Or L came to p out of w. That end is next to g on the right, so again L comes from the right side.
-* *At q,* Γ uses g and the end by which L comes to q. Either L leaves q into b, next to g on the left. Or L came to q out of w. Then there is no end between w and g, so the end by which L leaves lies on the left side. In both cases L leaves to the left side.
+* *At p,* Γ uses g and the outgoing end of L. If L leaves into b, the sector between g and that end on the left is empty, so all remaining ends are on the right. Otherwise L enters from w, immediately to the right of g. Replacing this incoming end by g moves across no other end, so any spare pair stays on one side by non-crossing.
+* *At q,* Γ uses g and the incoming end of L. If L enters from w, the sector between g and that end on the right is empty, so all remaining ends are on the left. Otherwise L leaves into b, immediately to the left of g. Replacing this outgoing end by g again leaves any spare pair on one side.
 
-So L crosses Γ exactly once. No other line crosses Γ: at p and q the curve Γ differs from L only by a turn across a sector without ends, and elsewhere it follows L. This contradicts Lemma 2. ∎
+Thus the incoming end at p lies on the right and the outgoing end at q on the left. The interior of Γ is on the same side all along the open edge g, so exactly one of these two ends contributes. Any spare pair at p or q contributes zero or two, and Γ follows a paired passage at every other vertex. The total is odd, contradicting Lemma 2. ∎
 
 ## 4. A line can be carried out
 
