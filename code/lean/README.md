@@ -67,3 +67,9 @@ Other differences:
 ## Running it
 
 `lakefile.toml` and `lean-toolchain` name the versions, so `lake exe cache get` and `lake build` in this folder should compile everything. That route is untested. The check recorded in [check.txt](check.txt) called `lean` directly on the 18 files with an installed Mathlib v4.33.1, and then replayed the compiled files with `leanchecker`. The replay covers these 18 files and takes Mathlib as given.
+
+## The official statement of PC-4168
+
+[submission/Solution.lean](../../submission/Solution.lean) contains these files in one, without `Test`. Its last part translates tilings into perfect matchings of the grid graph and proves the theorem of the Physics Commons checker, `boxDimerMoveGraph_connected`. The definitions at its top are the official ones.
+
+On 2026-12-26 `lake comparator` accepted this file with Lean 4.35.0 and Mathlib v4.35.0. It was run on Windows without its sandbox. It checks that the statement is the official one, that only the three standard axioms are used, and that the kernel accepts the proof.
