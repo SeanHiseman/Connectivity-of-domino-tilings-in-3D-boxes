@@ -1,0 +1,5 @@
+END as 7x8x7: 60 verticals, 20 runs to zero; 600 pairs removed, 4 corner steps, 26 loops cut, longest line 17; flips 2516 trits 838; every claim held
+END as 8x7x7: 74 verticals, 20 runs to zero; 740 pairs removed, 0 corner steps, 66 loops cut, longest line 19; flips 3174 trits 936; every claim held
+CORNER as 8x8x8: 96 verticals, 20 runs to zero; 960 pairs removed, 0 corner steps, 67 loops cut, longest line 22; flips 4952 trits 1366; every claim held
+CORNER as 8x8x8: 106 verticals, 20 runs to zero; 1060 pairs removed, 0 corner steps, 82 loops cut, longest line 25; flips 5303 trits 1358; every claim held
+CORNER as 8x8x8: 54 verticals, 20 runs to zero; 540 pairs removed, 0 corner steps, 7 loops cut, longest line 17; flips 1638 trits 882; every claim held

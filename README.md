@@ -2,9 +2,19 @@
 
 A domino covers two face-adjacent cells. A flip switches two dominoes in a square. A trit switches three mutually perpendicular dominoes in a unit grid cube. Do these moves connect all tilings of every rectangular box of even volume?
 
-**Every even-volume box with a side of length three or four is connected.** For three the proof is written up in [paper/connectivity-3xMxN.pdf](paper/connectivity-3xMxN.pdf). For four it is [computer-assisted](notes/WIDTH4.md). The general question remains open. The following results give connected families, obstructions to local methods, and necessary conditions for a counterexample.
+**Yes: every even-volume box is connected.** The [proof](notes/EVERYBOX.md) is short and by hand. It has had no outside review yet.
+
+The other results came earlier. They prove special cases in other ways, show where local methods fail, and give necessary conditions for a counterexample. Several of them reduce the general theorem to conjectures. The theorem no longer depends on these conjectures, and they stay open as statements of their own.
+
+## The theorem
+
+* [**Every box of even volume is connected by flips and trits**](notes/EVERYBOX.md). In two neighbouring floors the dominoes define a conserved flow on the grid vertices. Its lines run between vertical dominoes, holes and box corners. A line from a black to a white vertical domino can be carried out by flips and trits and removes both. If there is no such line, the vertical dominoes are bounded by the holes, and comparing neighbouring pairs of floors leaves none.
+  * Any two tilings of an a×b×N box with ab even are joined by O((ab)²N) moves.
+  * A full check of all lemmas on five small bases, 5.8 million slabs, finds no failure. The proof also runs as an algorithm. It brings a 98×98×112 tiling with 291,118 vertical dominoes to none, with every move checked. Run `python flow.py frozen` and `node flow_check.js 2 4` in `code/flow`.
 
 ## Connectivity and cuts
+
+Every even-volume box with a side of length three or four has a separate proof. For three it is written up in [paper/connectivity-3xMxN.pdf](paper/connectivity-3xMxN.pdf). For four it is [computer-assisted](notes/WIDTH4.md).
 
 * [Cuts in domino tilings of three-dimensional boxes](notes/PC4168.md) proves connectivity for every even-volume box with two side lengths equal to one of $(3,3),(3,4),(4,4),(3,5),(3,6),(4,5),(3,7)$. The third side is unrestricted. No single window height works for every rectangular base.
 * [One good height is enough](notes/GOODHEIGHT.md). For a base a×b, remove any balanced set of top cells from the a×b×n box. If for one height n all these regions can be tiled and are connected, then a×b×N is connected for every N ≥ n of even volume. The proof is short and by hand.
@@ -40,7 +50,7 @@ A domino covers two face-adjacent cells. A flip switches two dominoes in a squar
 * [Interior bands](notes/STRIPS.md) proves that a band of $4w+2h+2$ consecutive rows in a $w\times l\times 2h$ box gives a reachable cut if no domino in the band crosses between different pairs of floors. It also proves connectivity for two floors with missing cells on opposite ends when the length is at least twice the width, with at most one missing cell per site. [The flow bound](notes/STRIPS.md#6-a-bound-in-terms-of-the-signed-flow) shows why the required length can grow linearly with height when the exterior is fixed.
 * [Alternating cycles](notes/CYCLES.md) reduces connectivity to a condition on families of disjoint chordless cycles with a freely chosen complementary tiling. The condition holds for families on at most seventeen sites in every box.
 * [A height function for boxes with a side of length three](notes/HEIGHT3.md) proves connectivity for **every even-volume $3\times M\times N$ box**. The alternating sum of the three floor heights can always be moved toward one straight planar target. The [proof](notes/HEIGHT3.md#the-straight-target-in-every-rectangle) reduces all sizes to four windows of $14\times14$ sites. Run `python straight_window.py` in `code/height3` to check the four certificates. The stronger witness-pair conjecture for arbitrary planar targets [fails even in cut-free classes](notes/HEIGHT3.md#a-counterexample-to-conjecture-13) on every even-area base with both sides at least ten. The 2025 survey of Klivans and Saldanha lists connectivity of boxes as open, and we know of no earlier result for a side of length three. See [references](references/README.md) for related work.
-* [Peeling a box in diagonal layers](notes/LAYERS.md) reduces connectivity of every even-volume box to a statement about one diagonal layer, the Layer Claim. **The Layer Claim is false**, and so is its weakening that allows one moving exterior domino. The induction cannot prove the general theorem, which stays **open**. The note also describes when a flip is blocked and shows that the same induction with one cell at a time fails in the $8\times8\times8$ box. Follow-up notes:
+* [Peeling a box in diagonal layers](notes/LAYERS.md) reduces connectivity of every even-volume box to a statement about one diagonal layer, the Layer Claim. **The Layer Claim is false**, and so is its weakening that allows one moving exterior domino. This induction cannot prove the general theorem. The note also describes when a flip is blocked and shows that the same induction with one cell at a time fails in the $8\times8\times8$ box. Follow-up notes:
   * [Peeling from one corner](notes/STAIRS.md) reduces to whole layers and records the failed Link Claim and earlier tests.
   * [One path in a free layer](notes/PATHS.md) refutes the Exchange Claim at t = 24, extends the pair to complete boxes (at most 456 moves) and checks the reductions.
   * [Two strips and one exterior domino](notes/TWOSTRIPS.md) gives a 744-cell counterexample at t = 15 and a family of them.
@@ -75,6 +85,7 @@ The proofs identify the finite computations they use. The accompanying certifica
 
 * `paper/`: the PDF proof for boxes with a side of length three, its HTML source and `build.py`, which prints it with headless Chrome or Edge.
 * `notes/`: the notes linked above.
+* `code/flow/`: the programs, stored tilings and logs for [EVERYBOX](notes/EVERYBOX.md). They need only the standard libraries of Python and Node.
 * `code/height3/`: the programs and certificates for [HEIGHT3](notes/HEIGHT3.md), including `straight_window.py`, the checker for the proof.
 * `code/cuts/`: the Rust and Python programs for [PC4168](notes/PC4168.md), [WINDOWS](notes/WINDOWS.md) and [AXIS](notes/AXIS.md).
 * `code/middle/`: the Rust programs for [MIDDLE](notes/MIDDLE.md).

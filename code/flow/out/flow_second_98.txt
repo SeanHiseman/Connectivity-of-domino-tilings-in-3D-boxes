@@ -1,0 +1,15 @@
+tilings/98x98x112.txt.gz as 98x98x112: 291118 verticals
+  15s: 228332 verticals left
+  31s: 157912 verticals left
+  46s: 94828 verticals left
+  61s: 62938 verticals left
+  76s: 45692 verticals left
+  91s: 34062 verticals left
+  106s: 25068 verticals left
+  121s: 19238 verticals left
+  137s: 14920 verticals left
+  152s: 10674 verticals left
+  167s: 7198 verticals left
+  182s: 4096 verticals left
+  197s: 1922 verticals left
+98x98x112: 291118 verticals -> 0; 145559 pairs, 0 corner steps, 669048 loops cut, longest line 1061, 3025107 flips, 1184780 trits, Lemma 5 checked 9771 times, 211s

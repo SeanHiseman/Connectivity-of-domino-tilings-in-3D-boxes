@@ -20,7 +20,7 @@ See [DUPLEX.md](DUPLEX.md) for the duplex certificate, exhaustive tests and thei
 * At 4×5×6 there are flip-isolated local minima at twists −8, −7 and −6, while the minimum is at most −9.
 * Also, the maximal twist of a box is not known (Milet's thesis gives only bounds).
 
-**The funnel holds for two-floor boxes. It fails for general simply connected duplexes. The general box question remains open.**
+**The funnel holds for two-floor boxes. It fails for general simply connected duplexes. The general box question is answered by another method in [EVERYBOX](EVERYBOX.md).**
 
 > **Funnel Conjecture (F).** In every box, every flip component with positive twist contains a tiling with a down-trit, and (equivalently, by mirror symmetry) every flip component with negative twist contains a tiling with an up-trit.
 

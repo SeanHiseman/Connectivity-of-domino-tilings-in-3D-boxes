@@ -1,0 +1,3 @@
+3x10: 3031 slabs, 96522 lines carried out (13854 corner ends), 819 loops cut, longest 19 sites; no failure
+6x7: 1916 slabs, 79791 lines carried out (8856 corner ends), 675 loops cut, longest 23 sites; no failure
+12x11: 356 slabs, 44343 lines carried out (1610 corner ends), 325 loops cut, longest 25 sites; no failure

@@ -1,0 +1,8 @@
+2x3x3: 200 random tilings, 684 verticals removed; 342 pairs removed, 0 corner steps, 3 loops cut, longest line 3; flips 560 trits 5; every claim held
+3x4x4: 600 random tilings, 6330 verticals removed; 3165 pairs removed, 1 corner steps, 283 loops cut, longest line 8; flips 6247 trits 133; every claim held
+4x4x4: 400 random tilings, 5442 verticals removed; 2721 pairs removed, 0 corner steps, 168 loops cut, longest line 11; flips 5071 trits 193; every claim held
+2x5x6: 400 random tilings, 5554 verticals removed; 2777 pairs removed, 0 corner steps, 93 loops cut, longest line 7; flips 5020 trits 63; every claim held
+5x6x7: 60 random tilings, 2900 verticals removed; 1450 pairs removed, 2 corner steps, 158 loops cut, longest line 15; flips 3295 trits 215; every claim held
+8x8x8: 10 random tilings, 1182 verticals removed; 591 pairs removed, 0 corner steps, 46 loops cut, longest line 21; flips 1588 trits 145; every claim held
+14x13x4: 5 random tilings, 622 verticals removed; 311 pairs removed, 0 corner steps, 58 loops cut, longest line 39; flips 1140 trits 135; every claim held
+20x20x3: 3 random tilings, 824 verticals removed; 412 pairs removed, 0 corner steps, 81 loops cut, longest line 55; flips 1242 trits 59; every claim held

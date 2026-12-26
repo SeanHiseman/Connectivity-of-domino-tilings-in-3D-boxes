@@ -1,0 +1,9 @@
+tilings/26x26x28.txt.gz as 26x26x28: 5040 verticals
+26x26x28: 5040 verticals -> 0; 2520 pairs, 0 corner steps, 2577 loops cut, longest line 113, 15236 flips, 5205 trits, Lemma 5 checked 307 times, 1s
+tilings/26x26x28.txt.gz as 26x28x26: 2368 verticals
+26x28x26: 2368 verticals -> 0; 1184 pairs, 0 corner steps, 5040 loops cut, longest line 169, 26664 flips, 5907 trits, Lemma 5 checked 490 times, 1s
+tilings/50x50x56.txt.gz as 50x50x56: 40642 verticals
+50x50x56: 40642 verticals -> 0; 20321 pairs, 0 corner steps, 40241 loops cut, longest line 407, 211985 flips, 68286 trits, Lemma 5 checked 1545 times, 13s
+6x7x7, 30 random tilings: 1462 verticals -> 0; 731 pairs, 1 corner steps, 368 loops cut, longest line 17, 2040 flips, 147 trits, Lemma 5 checked 368 times
+3x10x4, 300 random tilings: 5952 verticals -> 0; 2976 pairs, 0 corner steps, 1628 loops cut, longest line 17, 7677 flips, 305 trits, Lemma 5 checked 1532 times
+5x6x5, 200 random tilings: 4864 verticals -> 0; 2432 pairs, 0 corner steps, 1186 loops cut, longest line 17, 6224 flips, 357 trits, Lemma 5 checked 1456 times

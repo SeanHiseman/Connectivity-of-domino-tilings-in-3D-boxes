@@ -113,4 +113,4 @@ From `code/stairs` run `python verify_strips.py` with assertions enabled. It tak
 
 An earlier choice of Q failed at t = 27, w = 7. Placing its five cells at k = 22, i = 0 through 4 forces them to use all five places at k = 22 in S. The lower region then fails the matching test for the four tested width pairs. See [logs/strips_cap.txt](../code/stairs/logs/strips_cap.txt). Placing Q at k = 2 as defined above allows tileable cases at t = 27.
 
-The 141 results concern the graph of records. Joining arbitrary lower completions still needs the induction hypothesis. For the stronger results and the remaining question for unbounded t see [ROWS.md](ROWS.md). The full-box theorem remains open.
+The 141 results concern the graph of records. Joining arbitrary lower completions still needs the induction hypothesis. For the stronger results and the remaining question for unbounded t see [ROWS.md](ROWS.md). The full-box theorem is proved in [EVERYBOX](EVERYBOX.md).

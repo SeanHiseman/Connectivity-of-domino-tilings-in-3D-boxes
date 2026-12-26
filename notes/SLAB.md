@@ -170,4 +170,4 @@ The other 232 starts on 4×4 need trits, and all pass. They use only the direct 
 | 3×5 | 56 | 132,208 |
 | 4×4 | 64 | 335,712 |
 
-**Scope.** The proof uses exactly the two balanced omissions per floor to exclude exterior exits on failure. With more holes such exits can occur ([GROWTH §4](GROWTH.md)). The window lemma with $D\ge4$ and the general box question are open.
+**Scope.** The proof uses exactly the two balanced omissions per floor to exclude exterior exits on failure. With more holes such exits can occur ([GROWTH §4](GROWTH.md)). The window lemma with $D\ge4$ is open. The general box question is answered by another method in [EVERYBOX](EVERYBOX.md).

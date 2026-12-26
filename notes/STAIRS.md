@@ -1,7 +1,7 @@
 # Peeling a box from one corner, one cell at a time (2026-12-16)
 
 Goal: all domino tilings of a box of even volume are connected by flips and trits.  This route treats all bases and all heights at once.
-**2026-12-18. Both the Link Claim and the Layer Claim are false.** Theorem L remains a correct conditional reduction. A two-cell path in free layer 24 refutes (X) and the Layer Claim. See [PATHS.md](PATHS.md) for the proof, the tilings and the independent checker. The complete-box theorem remains open.
+**2026-12-18. Both the Link Claim and the Layer Claim are false.** Theorem L remains a correct conditional reduction. A two-cell path in free layer 24 refutes (X) and the Layer Claim. See [PATHS.md](PATHS.md) for the proof, the tilings and the independent checker. The complete-box theorem is proved in [EVERYBOX](EVERYBOX.md).
 2026-12-18: an independent check confirmed Theorem L, the split, Proposition 3 and the matroid argument. No outside review. This check did not cover the earlier sealed-pair lemmas.
 
 ## Setting

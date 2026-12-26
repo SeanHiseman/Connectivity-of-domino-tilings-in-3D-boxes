@@ -2,7 +2,7 @@
 
 **The weaker hypothesis G below is FALSE (2026-12-18, later).** [SIDE.md](SIDE.md) gives t = 22, a set C and an exterior W in the 24×24×24 box with G(t,C,W) disconnected. Every missing cell there has a side-safe partner, so no excursion gives the tight system the slack needed to move the landing half. The proof is by hand, and `gtest/verify_g.py` checks every finite fact, including Lemma 3 by exhaustion. The conditional reduction itself was re-derived and is sound. Its hypothesis fails.
 
-**Refuted on 2026-12-18, already for n = 2 in a free layer.** Two states at t = 24 differ on a single two-cell path and lie in different components even with hexagon turns allowed. This disproves (X) and the Layer Claim. The region has only part of layer 24. Connectivity of complete boxes remains open.
+**Refuted on 2026-12-18, already for n = 2 in a free layer.** Two states at t = 24 differ on a single two-cell path and lie in different components even with hexagon turns allowed. This disproves (X) and the Layer Claim. The region has only part of layer 24. Connectivity of complete boxes is proved in [EVERYBOX](EVERYBOX.md).
 
 **Smaller example and family, 2026-12-18.** [TWOSTRIPS.md](TWOSTRIPS.md) gives a two-cell counterexample at t = 15 with 744 cells. Direct enumeration finds 158 states in components of sizes 156, 1 and 1. The two certified tilings differ on eight cells. Every common exterior permits a walk of at most 16 moves using a single exterior domino. Run `python verify15.py`. No minimality claim or outside review.
 

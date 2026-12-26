@@ -420,4 +420,4 @@ Theorem 17 settles the straight-target case of Theorem 5. Proposition 16 shows w
 
 **A corner test for the all-central case.** Let $\psi=H-G$ for a planar target $G$. Because the middle tiling shares no domino with the outer ones, the corner maximizing $\psi$ and then $h_0+h_2$ is a strict local maximum of $h_0+h_2$. It cannot be lowered exactly when its hot sides lie one in $T_0\setminus T_2$ and one in $T_2\setminus T_0$ and $T_1$ contains at most one cold side. Requiring that this corner can be lowered or its counterpart at the minimum raised holds for every class and target on the $3\times4$, $4\times4$ and $4\times5$ bases. It fails for 1,250 of the 4,080,682 pairs on $4\times6$ and for 3,744 of 9,046,200 sampled pairs on $5\times6$ ([central_extremal.py](../code/height3/central_extremal.py)). So a proof of the all-central case cannot rest on these two corners alone.
 
-For boxes with all three sides greater than three the general connectivity question remains open here.
+This method does not cover boxes with all three sides greater than three. Another proof for every box is in [EVERYBOX](EVERYBOX.md).

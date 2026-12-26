@@ -1,0 +1,23 @@
+2x2: 108 of 108 slabs, 66 classes, 128 pairings, 356 lines (76 join two verticals, 128 end at a box corner); failures {"C":0,"R":0,"Rc":0,"E":0,"F1":0,"F2":0,"F3":0}
+2x3: 1511 of 1511 slabs, 742 classes, 2208 pairings, 8188 lines (2004 join two verticals, 2576 end at a box corner); failures {"C":0,"R":0,"Rc":0,"E":0,"F1":0,"F2":0,"F3":0}
+2x4: 21497 of 21497 slabs, 8278 classes, 39116 pairings, 179268 lines (48454 join two verticals, 44920 end at a box corner); failures {"C":0,"R":0,"Rc":0,"E":0,"F1":0,"F2":0,"F3":0}
+3x3: 90040 of 90040 slabs, 31416 classes, 214704 pairings, 1113072 lines (299952 join two verticals, 287744 end at a box corner); failures {"C":0,"R":0,"Rc":0,"E":8752,"F1":0,"F2":649,"F3":2384}
+ first F2 xox oxo xox  | xox oxo xox 
+ first E xox oxo xox  | xox oxo xox 
+ first F3 xox oxo xoo  | xox oxo x>< 
+2x2 WITHOUT TRITS: 108 of 108 slabs, 70 classes, 128 pairings, 356 lines (76 join two verticals, 128 end at a box corner); failures {"C":0,"R":0,"Rc":8,"E":0,"F1":0,"F2":0,"F3":0}
+ first Rc xo ><  | xv o^ 
+2x3 WITHOUT TRITS: 1511 of 1511 slabs, 806 classes, 2208 pairings, 8188 lines (2004 join two verticals, 2576 end at a box corner); failures {"C":0,"R":24,"Rc":120,"E":0,"F1":0,"F2":4,"F3":4}
+ first Rc xx xo ><  | xx xv o^ 
+ first R xx ov x^  | xx >< xo 
+ first F2 xo >< ox  | xv v^ ^x 
+ first F3 ov x^ ><  | >< xv o^ 
+2x4 WITHOUT TRITS: 21497 of 21497 slabs, 9270 classes, 39116 pairings, 179268 lines (48454 join two verticals, 44920 end at a box corner); failures {"C":0,"R":720,"Rc":2392,"E":0,"F1":0,"F2":32,"F3":96}
+ first Rc xx xx xo ><  | xx xx xv o^ 
+ first R xx xx ov x^  | xx xx >< xo 
+ first F3 ox oo xv o^  | vx ^v x^ >< 
+ first F2 ox xo >< ox  | ox xv v^ ^x 
+2x5: 305184 of 305184 slabs, 92370 classes, 691336 pairings, 3780972 lines (1081412 join two verticals, 802568 end at a box corner); failures {"C":0,"R":0,"Rc":0,"E":0,"F1":0,"F2":0,"F3":0}
+3x4: 1831195 of 5493583 slabs, 1320554 classes, 7150474 pairings, 46414885 lines (13705495 join two verticals, 9399097 end at a box corner); failures {"C":0,"R":0,"Rc":0,"E":0,"F1":0,"F2":0,"F3":0}
+3x4: 1831194 of 5493583 slabs, 1320554 classes, 7151217 pairings, 46425794 lines (13707052 join two verticals, 9398530 end at a box corner); failures {"C":0,"R":0,"Rc":0,"E":0,"F1":0,"F2":0,"F3":0}
+3x4: 1831194 of 5493583 slabs, 1320554 classes, 7151985 pairings, 46426621 lines (13708991 join two verticals, 9400789 end at a box corner); failures {"C":0,"R":0,"Rc":0,"E":0,"F1":0,"F2":0,"F3":0}
