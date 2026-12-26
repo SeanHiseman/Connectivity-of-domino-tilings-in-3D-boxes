@@ -30,7 +30,7 @@ Give the pair (v,t) the value
 
   1 − d_v(t) if t is black,  −(1 − d_v(t)) if t is white.
 
-Value +1 means that a line **enters** v out of the face t. Value −1 means that a line **leaves** v into the face t. This gives the following inside one black face t. For a white face reverse all arrows.
+Value +1 means that a line **enters** v out of the face t. Value −1 means that a line **leaves** v into the face t. This gives the following inside one black face t. For a white face reverse all arrows: an arc there runs from d = 0 to d = 2, and half arcs run into the centre.
 
 | Site t | d at its four vertices | Lines in the face |
 |---|---|---|
@@ -47,6 +47,8 @@ The sites of the last two rows are the **charges**. *Each charge has 4 or 2 half
 *Proof.* Every horizontal domino in the block of v has one black and one white end, and both are faces at v. So Σ d_v(t) is the same over the black and over the white faces at v. Away from the box corners there are as many black as white faces at v, so the values add up to 0. At a box corner the only face has d = 0. ∎
 
 Each face has at most one end at v. So there are at most four ends at v, in the cyclic order of the faces, and at most two lines pass through v. Join entering to leaving ends at each vertex by a **non-crossing pairing**. One exists: take two neighbouring ends of opposite kind, then the other two. Draw every arc inside its own face. This gives **lines**. A line is closed, or it starts at a black charge or a white box corner and ends at a white charge or a black box corner. Lines do not cross each other or themselves. Two passages may touch at a vertex.
+
+A line passing through a vertex v of a simple closed curve Γ *crosses* Γ at v if its two ends at v lie on different sides of Γ. Box corners always count as outside.
 
 **Lemma 2 (parity).** Let Γ be a simple closed curve made of arcs and possibly one interior grid edge, through no box corner. Then it is impossible that exactly one line crosses Γ and that it does so exactly once.
 
@@ -86,7 +88,7 @@ So L crosses Γ exactly once. No other line crosses Γ: at p and q the curve Γ 
 **Lemma 4.** Let L be a line with the properties (a), (b), (c) of Lemma 3.
 
 1. If L runs from a black vertical x to a white vertical y, the class has a slab with verticals M − {x,y}.
-2. If L runs from a black vertical x to the box corner of a black corner site c, the class has a slab with verticals M − x + c.
+2. If L runs from a black vertical x to the box corner of a black corner site c, the class has a slab with verticals M − x + c. If x = c, nothing has to be done.
 3. If L runs from the box corner of a white corner site c to a white vertical y, the class has a slab with verticals M − y + c.
 
 *Proof.* Let t and t′ be consecutive faces on L, with the vertex v between them: L enters v out of t and leaves into t′. By the definition of the ends, d_v(t) = 0 if t is black and 2 if t is white, and d_v(t′) = 2 if t′ is black and 0 if t′ is white. There are four cases, each a move in the block of v:
@@ -98,7 +100,7 @@ So L crosses Γ exactly once. No other line crosses Γ: at p and q the curve Γ 
 | white, black | *Birth.* Both dominoes of t and both of t′ lie in the block. In a floor where t and t′ are not joined, each is joined to the other face of the opposite colour. These two dominoes are parallel, and a flip joins t to t′. After that t and t′ form a stack, and a flip turns it into verticals on t and t′. |
 | black, white | *Meeting.* t and t′ are neighbours. If both carry verticals, a flip removes both. |
 
-So each arc site of L gets a vertical once, by a step or a birth, and loses it once, by a step or a meeting. The exception is the corner site c in cases 2 and 3, which keeps it. Do first all births, then the steps, each run in its own direction, then the meetings. A move that puts a vertical on a site s destroys only the dominoes of s (in a birth, those of both sites). By (b) and (c) no other site of L needs them. So every move finds its dominoes in place. The verticals x and y are used only at the ends of L. ∎
+So each arc site of L gets a vertical once, by a step or a birth, and loses it once, by a step or a meeting. The exception is the corner site c in cases 2 and 3, which keeps it. Do first all births, then the steps, each run in its own direction, then the meetings. A move that puts a vertical on a site s destroys only the dominoes of s (in a birth, those of both sites). No other site of L needs them. For by (c) an arc site of L joined to s by a domino is next to s on L, with both dominoes of both sites in the block between them; that is a birth, where both sites get their verticals together. By (b) no site is entered twice. So every move finds its dominoes in place. The verticals x and y are used only at the ends of L. ∎
 
 ## 5. The count
 
@@ -126,7 +128,7 @@ Number the floors 1, …, N. Let U_z be the set of verticals between floors z an
 
 **Claim.** e_z + e_{z+1} ≤ 0 for 1 ≤ z ≤ N−2.
 
-*Proof.* All e are even and at most 2. So if the claim fails, one of the two is 2 and the other is at least 0. Say e_z = 2 and e_{z+1} ≥ 0; the other case is the mirror image. By F2 move inside slab z until U_z contains a black corner site. No u changes, so the tiling still has the least sum. That site is now a hole of slab z+1. By F3 move inside slab z+1 until U_{z+1} contains a white corner site. Again no u changes, and U_z stays as it is. That site is now a hole of slab z, and still e_z = 2. This contradicts F2. ∎
+*Proof.* All e are even and at most 2. So if the claim fails, one of the two is 2 and the other is at least 0. Say e_z = 2 and e_{z+1} ≥ 0; the other case is the mirror image. By F2 move inside slab z until U_z contains a black corner site. No u changes, so the tiling still has the least sum, and |U_{z+1}| is still least in its class, which may be a new one. That site is now a hole of slab z+1. By F3 move inside slab z+1 until U_{z+1} contains a white corner site. Again no u changes, and U_z stays as it is. That site is now a hole of slab z, and still e_z = 2. This contradicts F2. ∎
 
 **All u_z are 0.** Put D_z = u_z − u_{z−1} for 1 ≤ z ≤ N. The claim says D_z ≤ D_{z+2}. The sum of all D_z is 0.
 
