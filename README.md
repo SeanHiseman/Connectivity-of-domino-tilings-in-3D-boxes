@@ -86,6 +86,7 @@ The proofs identify the finite computations they use. The accompanying certifica
 * `paper/every-box/`: the PDF proof for every box, its HTML source, the programs that draw its figures and test its parity lemma, and `build.py`, which prints it with headless Chrome or Edge.
 * `paper/`: the PDF proof for boxes with a side of length three, its HTML source and its own `build.py`.
 * `notes/`: the notes linked above.
+* `trace/`: the record of the AI session that found the proof in `paper/every-box/`, in the pc-trace/1 format of Physics Commons.
 * `code/flow/`: the programs, stored tilings and logs for [EVERYBOX](notes/EVERYBOX.md). They need only the standard libraries of Python and Node.
 * `code/height3/`: the programs and certificates for [HEIGHT3](notes/HEIGHT3.md), including `straight_window.py`, the checker for the proof.
 * `code/cuts/`: the Rust and Python programs for [PC4168](notes/PC4168.md), [WINDOWS](notes/WINDOWS.md) and [AXIS](notes/AXIS.md).

@@ -1,0 +1,32 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-4168",
+  "models": [
+    "Claude Opus 5.6 (xhigh)"
+  ],
+  "harness": "Claude Code",
+  "started": "2026-12-26T12:13:26Z",
+  "ended": "2026-12-26T13:31:46Z",
+  "events": 159,
+  "events_with_time": 159,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Program settings, counters and system attachments of the session file",
+    "The end of the session, which only prepared and pushed the public version",
+    "Earlier sessions from 2026-12-12 on (special cases and refuted approaches) and later sessions (second reading, review, paper)"
+  ],
+  "removed": {
+    "home directory": 29,
+    "email": 1,
+    "user name in other paths": 212
+  },
+  "sources": [
+    {
+      "file": "provek_proof.jsonl",
+      "sha256": "ee0eb63177e747d89568312d9bc32e0d81c3f630bc250e9408f9f1b94d835c88",
+      "records": 206
+    }
+  ]
+}
