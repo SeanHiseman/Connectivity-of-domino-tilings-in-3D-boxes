@@ -1,0 +1,6 @@
+{'slabs': 2500, 'curves with a grid edge': 42194, 'with a charge inside': 1418, 'nonzero value': 4628, 'curves of arcs only': 7257} no failure
+{'slabs': 2500, 'curves with a grid edge': 40833, 'with a charge inside': 1440, 'nonzero value': 4438, 'curves of arcs only': 7188} no failure
+{'slabs': 2500, 'curves with a grid edge': 41211, 'with a charge inside': 1416, 'nonzero value': 4834, 'curves of arcs only': 7305} no failure
+{'slabs': 2500, 'curves with a grid edge': 40967, 'with a charge inside': 2009, 'nonzero value': 5279, 'curves of arcs only': 7206} no failure
+{'slabs': 2500, 'curves with a grid edge': 41300, 'with a charge inside': 1829, 'nonzero value': 4913, 'curves of arcs only': 7130} no failure
+{'slabs': 2500, 'curves with a grid edge': 41793, 'with a charge inside': 1650, 'nonzero value': 4659, 'curves of arcs only': 7171} no failure

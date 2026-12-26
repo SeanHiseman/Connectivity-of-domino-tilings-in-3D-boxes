@@ -2,7 +2,7 @@
 
 A domino covers two face-adjacent cells. A flip switches two dominoes in a square. A trit switches three mutually perpendicular dominoes in a unit grid cube. Do these moves connect all tilings of every rectangular box of even volume?
 
-**Yes: every even-volume box is connected.** The [proof](notes/EVERYBOX.md) is short and by hand. It has had no outside review yet.
+**Yes: every even-volume box is connected.** The proof is short and by hand. It is written up in [paper/every-box/every-box.pdf](paper/every-box/every-box.pdf) (10 pages) and in a [note](notes/EVERYBOX.md). It has had no outside review yet.
 
 The other results came earlier. They prove special cases in other ways, show where local methods fail, and give necessary conditions for a counterexample. Several of them reduce the general theorem to conjectures. The theorem no longer depends on these conjectures, and they stay open as statements of their own.
 
@@ -10,7 +10,7 @@ The other results came earlier. They prove special cases in other ways, show whe
 
 * [**Every box of even volume is connected by flips and trits**](notes/EVERYBOX.md). In two neighbouring floors the dominoes define a conserved flow on the grid vertices. Its lines run between vertical dominoes, holes and box corners. A line from a black to a white vertical domino can be carried out by flips and trits and removes both. If there is no such line, the vertical dominoes are bounded by the holes, and comparing neighbouring pairs of floors leaves none.
   * Any two tilings of an a×b×N box with ab even are joined by O((ab)²N) moves.
-  * A full check of Lemmas 1, 4 and 5 and their consequences on five small bases, 5.8 million slabs, finds no failure. It does not test Lemmas 2 and 3 directly. The proof also runs as an algorithm. It brings a 98×98×112 tiling with 291,118 vertical dominoes to none, with every move checked. Run `python flow.py frozen` and `node flow_check.js 2 4` in `code/flow`.
+  * A full check of Lemmas 1, 4 and 5 and their consequences on five small bases, 5.8 million slabs, finds no failure. It does not test Lemmas 2 and 3 directly. A separate program finds no failure of Lemma 2 on 291,555 closed curves in random slabs (`check_parity.py` in `paper/every-box`). The proof also runs as an algorithm. It brings a 98×98×112 tiling with 291,118 vertical dominoes to none, with every move checked. Run `python flow.py frozen` and `node flow_check.js 2 4` in `code/flow`.
 
 ## Connectivity and cuts
 
@@ -83,7 +83,8 @@ The proofs identify the finite computations they use. The accompanying certifica
 
 ## Layout
 
-* `paper/`: the PDF proof for boxes with a side of length three, its HTML source and `build.py`, which prints it with headless Chrome or Edge.
+* `paper/every-box/`: the PDF proof for every box, its HTML source, the programs that draw its figures and test its parity lemma, and `build.py`, which prints it with headless Chrome or Edge.
+* `paper/`: the PDF proof for boxes with a side of length three, its HTML source and its own `build.py`.
 * `notes/`: the notes linked above.
 * `code/flow/`: the programs, stored tilings and logs for [EVERYBOX](notes/EVERYBOX.md). They need only the standard libraries of Python and Node.
 * `code/height3/`: the programs and certificates for [HEIGHT3](notes/HEIGHT3.md), including `straight_window.py`, the checker for the proof.

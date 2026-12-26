@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flips and trits connect the domino tilings of every box</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+// Render the math, then keep punctuation that follows a formula on the same line.
+function typeset() {
+  renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+  for (const k of document.querySelectorAll('.katex')) {
+    const t = k.nextSibling, m = t && t.nodeType === 3 && t.data.match(/^[-,.;:)]+/);
+    if (!m || k.closest('.katex-display')) continue;
+    const w = document.createElement('span');
+    w.style.whiteSpace = 'nowrap';
+    k.parentNode.insertBefore(w, k);
+    w.append(k, '\u2060' + m[0]);
+    t.data = t.data.slice(m[0].length);
+  }
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="typeset()"></script>
+<style>
+@page { size: A4; margin: 18mm 20mm 17mm 20mm; }
+body { font-family: KaTeX_Main, 'Times New Roman', serif; font-size: 10pt; line-height: 1.3; text-align: justify; hyphens: auto; margin: 0; }
+.katex { font-size: 1.06em; }
+.katex-display { margin: 6pt 0; }
+h1 { font-size: 16.5pt; text-align: center; font-weight: bold; line-height: 1.25; margin: 0 0 10pt; }
+.author { text-align: center; margin: 0; }
+.date { text-align: center; margin: 2pt 0 14pt; font-size: 9.5pt; }
+.abstract { margin: 0 8mm 14pt; font-size: 9.5pt; }
+h2 { font-size: 12pt; margin: 11pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 4.5pt; orphans: 2; widows: 2; }
+.env { margin: 5pt 0; }
+.thm p, .thm li { font-style: italic; }
+.thm .katex, .thm b, .thm .up { font-style: normal; }
+.proof { margin: 3pt 0 6pt; }
+.qed { float: right; }
+ol, ul { margin: 2pt 0 4pt; padding-left: 20pt; }
+ol.alpha { list-style: none; counter-reset: item; padding-left: 26pt; }
+ol.alpha > li { counter-increment: item; position: relative; }
+ol.alpha > li::before { position: absolute; left: -22pt; font-style: normal; content: '(' counter(item, lower-alpha) ')'; }
+li { margin: 1pt 0; }
+table { border-collapse: collapse; margin: 6pt auto; font-size: 9.5pt; }
+td, th { padding: 1pt 9pt; border-top: 0.6pt solid #000; border-bottom: 0.6pt solid #000; }
+td.r, th.r { text-align: right; }
+figure { margin: 6pt 0; text-align: center; break-inside: avoid; }
+figure svg { max-width: 100%; height: auto; zoom: .9; }
+figcaption { font-size: 9pt; text-align: justify; margin: 4pt 6mm 0; }
+figure.side { float: right; width: 58mm; margin: 2pt 0 3pt 6mm; }
+figure.side figcaption { margin: 3pt 0 0; text-align: left; }
+.pair { display: flex; justify-content: center; align-items: center; gap: 8mm; }
+.eq { display: flex; align-items: baseline; margin: 5pt 0; }
+.eq > span:first-child { flex: 1; text-align: center; }
+.refs p { padding-left: 24pt; text-indent: -24pt; font-size: 9pt; line-height: 1.22; margin-bottom: 2pt; text-align: left; }
+code { font-family: Consolas, 'Courier New', monospace; font-size: 9pt; }
+a { color: #1a3a8a; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<h1>Flips and trits connect the domino tilings of every box</h1>
+<p class="author">Sean Hiseman</p>
+<p class="date">December 2026 &middot; draft, no outside review yet<br><a href="https://github.com/SeanHiseman/Connectivity-of-domino-tilings-in-3D-boxes">github.com/SeanHiseman/Connectivity-of-domino-tilings-in-3D-boxes</a></p>
+
+<div class="abstract">
+<p><b>Abstract.</b> A flip replaces two parallel dominoes that fill a $2\times2\times1$ block by the other two. A trit replaces three pairwise perpendicular dominoes in a $2\times2\times2$ cube by the only other three that cover the same cells. We prove that any two domino tilings of a box $[0,L]\times[0,M]\times[0,N]$ are connected by flips and trits. This was asked by Milet and Saldanha, and again by several authors since. The proof is elementary. In two neighbouring floors the horizontal dominoes define a conserved flow on the grid points of the base, whose sources and sinks are the vertical dominoes, the cells matched out of the two floors, and the four corners of the base. A flow line that joins two vertical dominoes can be carried out as a sequence of flips and trits that removes both. A parity argument shows that a flow line never obstructs itself. If there is no such line, then the flow bounds the number of vertical dominoes, and two neighbouring pairs of floors cannot both reach the bound.</p>
+</div>
+
+<h2>1. Introduction</h2>
+
+<p>A <i>domino</i> is the union of two unit cubes that share a face, and a <i>tiling</i> of a box covers it by dominoes with disjoint interiors. A <i>flip</i> removes two parallel dominoes that together fill a $2\times2\times1$ block, in any of the three directions, and puts back the other two dominoes that fill it. A <i>trit</i> removes three dominoes, no two of them parallel, that lie in a $2\times2\times2$ cube, and puts back the only other three dominoes that cover the same six unit cubes. Both moves can be undone by a move of the same kind.</p>
+
+<div class="env thm"><p><b>Theorem 1.1.</b> Let $L,M,N\ge1$ with $LMN$ even. Any two domino tilings of the box $[0,L]\times[0,M]\times[0,N]$ are connected by a sequence of flips and trits.</p></div>
+
+<p><b>What was known.</b> In the plane, flips alone connect the domino tilings of a simply connected region [ST, Theorem 3.1]; the proof uses the height functions of Thurston [T]. In three dimensions flips are not enough. Already the $3\times3\times2$ box has two tilings without any flip [KS, Section 3]. Milet and Saldanha introduced the trit and proved that flips and trits connect the tilings of a region with two identical simply connected floors [MS1, Proposition 8.1], which covers all boxes with a side of length $2$. They also gave regions $D\times[0,3]$ and $D\times[0,6]$, with $D$ simply connected, where flips and trits do not connect all tilings, and wrote that they do not know whether connectivity holds for boxes [MS2, Section 8].</p>
+
+<p>Freire, Klivans, Milet and Saldanha proved that two tilings of a region become connected by flips and trits after refinement, that is, after each cube is cut into $5\times5\times5$ cubes sufficiently often, exactly when they have the same flux [FKMS, Theorem 1]. The flux takes values in the first homology group of the region, which is trivial for a box, so any two tilings of a box are connected after refinement. They ask whether boxes need the refinement [FKMS, Section 10]. For flips alone, Saldanha proved that two tilings of $[0,L]\times[0,M]\times[0,N]$ with equal twist become connected once extra vertical space is allowed, when $LM$ is even and $\min\{L,M\}\ge3$ [S1]. Hartarsky, Lichev and Toninelli proved that every tiling of a box with all sides at least $2$ admits a flip or a trit, and conjectured that alternating cycles of length at most $6$ connect all tilings of such a box [HLT, Theorem 3 and Conjecture 1]. The question is also in [S2, Section 8], in [CSW, Problem 9.0.1] and, as Question 4.3, in the survey [KS]. Theorem 1.1 answers it. It also proves the conjecture, since a flip switches an alternating cycle of length $4$ in the graph of unit cubes, and a trit one of length $6$.</p>
+
+<p><b>Idea.</b> Take a side pair $a\times b$ with $ab$ even as the base, and look at two neighbouring floors. Section 3 turns the horizontal dominoes of the two floors into a flow on the grid points of the base. It is conserved everywhere except at the four corners of the base. Vertical dominoes, and cells matched to a third floor, are sources if they are black and sinks if they are white. Each of them has even strength. If a flow line runs from a black vertical domino to a white one, flips and trits along the line remove both (Section 5). For this the line must not get in its own way, and the even strengths guarantee that it can be chosen so (Section 4). In a tiling with as few vertical dominoes as possible there are therefore no such lines. Then the flow out of the vertical dominoes must end in the cells matched to other floors or in the corners of the base, which bounds the number of vertical dominoes (Section 6). A comparison of neighbouring pairs of floors shows that there are none at all (Section 7). What is left are planar tilings.</p>
+
+<p><b>Status.</b> The proof was found with the AI assistant Claude (Anthropic), in sessions directed by the author. It was then reread in further sessions with Claude and with OpenAI&rsquo;s Codex. The latter found that an earlier formulation of Lemma 3.2, which counted crossings of lines, was false; the present formulation replaces it. There has been no outside review by a mathematician. The proof does not use a computer; Section 8 describes tests.</p>
+
+<h2>2. Slabs</h2>
+
+<p>Until Section 7 we fix integers $a,b\ge2$ with $ab$ even and the rectangle $R=[0,a]\times[0,b]$, the <i>base</i>.</p>
+
+<p><b>Sites and vertices.</b> The <i>sites</i> are the unit squares $[x,x+1]\times[y,y+1]$ in $R$. A site is <i>black</i> if $x+y$ is even and <i>white</i> otherwise. Two sites are <i>neighbours</i> if they share a side; neighbours have different colours. Since $ab$ is even, $R$ can be cut into pairs of neighbours, so it has as many black as white sites. The <i>vertices</i> are the integer points of $R$, and a site is <i>at</i> its four vertices. A vertex in the interior of $R$ has four sites around it, alternately black and white. A vertex on the boundary that is not a corner of $R$ has two, one of each colour. The four corners of $R$ are called <i>box corners</i>. Each has only one site, its <i>corner site</i>, and we give the box corner the colour of this site. As $a,b\ge2$, the corner sites are four different sites. For the corner sites with lower left corners $(0,0)$, $(a-1,0)$, $(0,b-1)$, $(a-1,b-1)$ the value of $x+y$ is even, odd, odd, even if $a$ and $b$ are even; even, odd, even, odd if only $a$ is even; and even, even, odd, odd if only $b$ is even. So two box corners are black and two are white.</p>
+
+<p><b>Slabs.</b> A <i>slab</i> consists of two floors over $R$, one on top of the other, a set of cells in them called <i>holes</i>, and a tiling of all other cells by dominoes inside the two floors. (A cell is a unit cube, given by its site and its floor. Later the holes will be the cells whose dominoes leave the two floors.) A domino is <i>vertical</i> if its two cells have the same site, and <i>horizontal</i> otherwise. A horizontal domino <i>joins</i> two neighbouring sites on one floor. We say that a site <i>is a vertical</i> if it carries a vertical domino, and write $M$ for the set of these sites. Flips and trits of a slab leave the holes fixed. The <i>class</i> of a slab is the set of all slabs that can be reached from it by flips and trits inside the two floors.</p>
+
+<p>Let $m_b,m_w$ be the numbers of black and white sites in $M$, and $h_b,h_w$ the numbers of holes over black and over white sites, both floors together. The <i>excess</i> of the slab is $e=2|M|-(h_b+h_w)$. On each floor the horizontal dominoes cover as many black as white sites, and $R$ has as many black as white sites. So on each floor the vertical dominoes and holes together also cover as many black as white sites. Adding the two floors gives $2m_b+h_b=2m_w+h_w$, that is, $2m_b-h_w=2m_w-h_b$. As $e$ is the sum of these two equal numbers,</p>
+<div class="eq"><span>$e=4m_w-2h_b=4m_b-2h_w,$</span><span>(2.1)</span></div>
+<p>and in particular $e$ is even.</p>
+
+<h2>3. The flow</h2>
+
+<p><b>Ends.</b> The common side of two neighbouring sites has two end points, and these are the only vertices that both sites are at. We say that a horizontal domino which joins the two sites is <i>at</i> these two vertices. For a site $t$ and one of its vertices $v$ let $d_v(t)\in\{0,1,2\}$ be the number of horizontal dominoes, on both floors, that contain a cell over $t$ and are at $v$. We now place <i>ends</i> of flow lines at $v$, at most one in each site at $v$ (Figure 1):</p>
+<ul>
+<li>if $t$ is black, a line enters $v$ out of $t$ when $d_v(t)=0$, and a line leaves $v$ into $t$ when $d_v(t)=2$;</li>
+<li>if $t$ is white, a line leaves $v$ into $t$ when $d_v(t)=0$, and a line enters $v$ out of $t$ when $d_v(t)=2$;</li>
+<li>if $d_v(t)=1$, there is no end at $v$ in $t$.</li>
+</ul>
+
+<figure>{{ends}}
+<figcaption><b>Figure 1.</b> Left: the four rules for an end at the vertex $v$ in the site $t$. Right: a vertex with four ends. The dashed lines show one of its two non-crossing pairings.</figcaption></figure>
+
+<p><b>Arcs.</b> The ends in one site $t$ fit together. There are five kinds of sites (Figure 2). We describe them for a black site $t$; white sites follow after the list.</p>
+<ul>
+<li><i>Turn:</i> $t$ is joined on the two floors to neighbours in perpendicular directions. Two adjacent sides of $t$ are then crossed by one domino each. So $d=2$ at the common vertex of these sides, $d=0$ at the opposite vertex, and $d=1$ at the other two. We draw one <i>arc</i>, from the vertex with $d=2$ to the opposite one.</li>
+<li><i>Stack:</i> $t$ is joined to the same neighbour $t'$ on both floors. Then $d=2$ at both ends of the common side and $d=0$ at the other two vertices. We draw two disjoint arcs. Each starts at an end of the common side and runs along a side of $t$, away from $t'$, to the next vertex.</li>
+<li><i>Opposite:</i> $t$ is joined on the two floors to neighbours on opposite sides. Then $d=1$ at all four vertices, and there are no arcs.</li>
+<li><i>Vertical, or hole on both floors:</i> $d=0$ at all four vertices. We draw four <i>half arcs</i> from the centre of $t$ to its vertices.</li>
+<li><i>Hole on exactly one floor:</i> on the other floor $t$ is joined to a neighbour, since a vertical domino would need both cells. So $d=1$ at the two ends of one side and $d=0$ at the other two vertices. We draw two half arcs from the centre of $t$ to the vertices with $d=0$.</li>
+</ul>
+
+<figure>{{sites}}
+<figcaption><b>Figure 2.</b> The five kinds of black sites, with the values of $d$ at the vertices and the arcs. The grey bars show the partners on the two floors, solid on one floor and dashed on the other. In a white site all arrows are reversed.</figcaption></figure>
+
+<p>For a white site $t$ the values of $d$ are the same, and by the rules every arrow is reversed. So the arc of a white turn runs from the vertex with $d=0$ to the one with $d=2$. The two arcs of a white stack run towards the partner and finish at the ends of the common side, where $d=2$. The half arcs of a white site run from vertices with $d=0$ to the centre.</p>
+
+<p>The sites of the last two kinds are called <i>charges</i>. A charge has $4$ or $2$ half arcs, an even number. This is the fact on which the whole proof rests. Black charges only send out lines, and white charges only take them in. A vertical has $4$ half arcs, and a site with holes has $2$ for each hole.</p>
+
+<p>All arcs and half arcs are drawn inside the open sites, except for their end points. So two of them never meet, except at vertices and, for the half arcs of one charge, at its centre.</p>
+
+<div class="env thm"><p><b>Lemma 3.1</b> <span class="up">(Balance).</span> At a vertex that is not a box corner, as many lines enter as leave. At a black box corner there is one end, and it enters. At a white box corner there is one end, and it leaves.</p></div>
+<div class="proof"><p><i>Proof.</i> Let $v$ not be a box corner. A horizontal domino at $v$ joins one black and one white site, both at $v$. So the sum of $d_v(t)$ over the black sites at $v$ and the sum over the white sites at $v$ both equal the number of horizontal dominoes at $v$. There are as many black as white sites at $v$. Hence the sums of $1-d_v(t)$ over the black and over the white sites at $v$ are also equal. By the rules, the first sum is the number of entering minus the number of leaving ends in black sites. The second is the number of leaving minus the number of entering ends in white sites. So in total as many lines enter as leave. A box corner $v$ is at only one site $t$, so no domino is at $v$ and $d_v(t)=0$. The rules give the claim. <span class="qed">&#8718;</span></p></div>
+
+<p><b>Lines.</b> Let $v$ be a vertex that is not a box corner. The sites at $v$ have a cyclic order around $v$, and so have the ends at $v$. By Lemma 3.1 there are $0$, $2$ or $4$ ends, half of them entering. A <i>pairing</i> at $v$ matches each entering end with a leaving end. Two pairs <i>cross</i> if each separates the ends of the other in the cyclic order. There is always a non-crossing pairing. With two ends there is only one pair and nothing to cross. With four ends, two cyclic neighbours must be of different kind. Match them; the other two ends are then also of different kind, and they do not separate the first two.</p>
+
+<p>Choose a pairing at every vertex that is not a box corner. The arcs and half arcs then join up to directed <i>lines</i>: a line that enters $v$ goes on with the leaving end matched to it. A line either is closed, or it starts at a black charge or at a white box corner and finishes at a white charge or at a black box corner. It never passes through a box corner or a charge on the way, because there it has nowhere to go on. When we say that a line <i>runs from</i> $S$ <i>to</i> $T$, then $S$ is a half arc of a black charge or a white box corner, and $T$ is a half arc of a white charge or a black box corner. A line <i>passes</i> $v$ once for every pair at $v$ that it uses, so at most twice.</p>
+
+<p><b>Parity.</b> The next lemma is the only place where topology enters. It is about a single curve, so no pairing is needed. If $\Gamma$ is a simple closed curve and an arc or half arc without its end points lies inside $\Gamma$, we say that its ends <i>lie inside</i> $\Gamma$. The ends of arcs that belong to $\Gamma$ do not lie inside.</p>
+
+<div class="env thm"><p><b>Lemma 3.2</b> <span class="up">(Parity).</span> Let $\Gamma$ be a simple closed curve that consists of arcs and at most one common side of two neighbouring sites, and contains no box corner. Then the number of ends that are at vertices of $\Gamma$ and lie inside $\Gamma$ is even.</p></div>
+<div class="proof"><p><i>Proof.</i> An arc or half arc that is not part of $\Gamma$ does not meet $\Gamma$, except possibly in its end points, so it lies inside or outside. The curve $\Gamma$ does not enter the open site of a charge, because there are no arcs in it. So all half arcs of a charge lie on the same side of $\Gamma$. Consider the graph whose edges are the arcs and half arcs inside $\Gamma$, and whose nodes are the vertices and the centres of the charges. The sum of all degrees in a graph is even. The centre of a charge has degree $4$ or $2$ if it is inside $\Gamma$, and $0$ otherwise. A vertex outside $\Gamma$ has degree $0$. Let $v$ be a vertex inside $\Gamma$. All arcs and half arcs at $v$ lie inside, because they are not part of $\Gamma$ and have an end point inside. Moreover $v$ is not a box corner: $\Gamma$ lies in $R$, so the complement of $R$, which is connected and unbounded, is outside $\Gamma$, and therefore every point of the boundary of $R$ is outside $\Gamma$ or on it. By Lemma 3.1 the degree of $v$ is even. So the sum of the degrees of the vertices on $\Gamma$ is even as well, and this is the number in the lemma. <span class="qed">&#8718;</span></p></div>
+
+<p>It matters that the lemma counts ends and not crossings of lines with $\Gamma$. A line can run along a part of $\Gamma$, leave it to the inside and then cross it, so a line may well cross $\Gamma$ exactly once.</p>
+
+<p>We use the lemma as follows. Let $\Gamma$ be as in the lemma, and let $v$ be a vertex on $\Gamma$. The two branches of $\Gamma$ at $v$ cut a small disc around $v$ into two sectors. One is inside $\Gamma$ and the other outside. Suppose that both branches are ends at $v$ and that they are matched in a non-crossing pairing. If there are other ends at $v$, then these are two ends that are matched to each other. They are not separated by the two branches, so both lie inside or both outside. Hence:</p>
+<div class="eq"><span>if $\Gamma$ passes $v$ along a matched pair of a non-crossing pairing, then $0$ or $2$ ends at $v$ lie inside $\Gamma$.</span><span>(3.1)</span></div>
+
+<h2>4. A line without conflicts</h2>
+
+<div class="env thm"><p><b>Lemma 4.1.</b> Suppose that for some non-crossing pairing a line runs from $S$ to $T$. Then for some non-crossing pairing there is a line $\Lambda$ from $S$ to $T$ with the following properties.</p>
+<ol class="alpha">
+<li>$\Lambda$ passes every vertex at most once.</li>
+<li>$\Lambda$ contains at most one arc in every site.</li>
+<li>If $\Lambda$ contains arcs in two sites that are joined by a horizontal domino, then these arcs are consecutive on $\Lambda$, the one in the white site comes first, and $d_v=2$ for both sites at the vertex $v$ between them.</li>
+</ol></div>
+
+<div class="proof"><p><i>Proof of</i> (a). Suppose that the line passes some vertex twice. Follow it from $S$, and let $v$ be the first vertex that it reaches for the second time. Let $\mathrm{in}_1,\mathrm{out}_1$ be the ends at $v$ of the first passage and $\mathrm{in}_2,\mathrm{out}_2$ those of the second. These are all ends at $v$. By the choice of $v$, the part of the line from $\mathrm{out}_1$ to $\mathrm{in}_2$ is a simple closed curve $\Gamma$ through $v$. It consists of arcs and contains no box corner. By (3.1) and Lemma 3.2 the number of ends at $v$ inside $\Gamma$ is even. The ends at $v$ that are not on $\Gamma$ are $\mathrm{in}_1$ and $\mathrm{out}_2$. So both are inside or both are outside (Figure 3). This means that $\mathrm{out}_1$ and $\mathrm{in}_2$ do not separate $\mathrm{in}_1$ from $\mathrm{out}_2$. So the pairs $\{\mathrm{in}_1,\mathrm{out}_2\}$ and $\{\mathrm{in}_2,\mathrm{out}_1\}$ do not cross, and we may use them at $v$ instead of the old ones. The line from $S$ now goes from $\mathrm{in}_1$ directly to $\mathrm{out}_2$ and on to $T$ as before. It has lost the arcs of $\Gamma$, which now form a closed line. As the number of arcs drops, (a) holds after finitely many such changes.</p></div>
+
+<figure>{{loop}}
+<figcaption><b>Figure 3.</b> Proof of (a). A line that passes $v$ twice, with its loop $\Gamma$ shaded. Left: exactly one of the remaining ends lies inside, against Lemma 3.2. Middle and right: otherwise the pairing at $v$ can be changed so that the loop is cut off.</figcaption></figure>
+
+<div class="proof"><p><i>Proof of</i> (b) <i>and</i> (c). Let $\Lambda$ be a line with property (a). Let $b$ be a black and $w$ a white site that are joined by a horizontal domino, and let $g$ be their common side, with end points $p$ and $q$. The domino is at $p$ and at $q$, so $d_p$ and $d_q$ are at least $1$ for both sites. This has two consequences.</p>
+<ul>
+<li>At $p$ and $q$, an end in $b$ can only be a leaving one and an end in $w$ can only be an entering one, because the other kinds need $d=0$.</li>
+<li>Every arc in $b$ starts at $p$ or at $q$. For it starts at a vertex $v$ with $d_v(b)=2$, so both horizontal dominoes of $b$ are at $v$, among them the one that joins $b$ and $w$. Every arc in $w$ finishes at $p$ or at $q$: it finishes at a vertex $v$ with $d_v(w)=2$, so both horizontal dominoes of $w$ are at $v$, among them the one that joins $b$ and $w$.</li>
+</ul>
+<p><i>Claim. It is impossible that $\Lambda$ uses an end in $b$ or $w$ at $p$ and also an end in $b$ or $w$ at $q$.</i></p>
+<p>Suppose that it does. By (a), $\Lambda$ passes $p$ once and $q$ once. We name the points so that it passes $p$ first. We turn the picture so that $g$ is upright with $p$ below $q$, and reflect it if necessary so that $b$ is on the left of $g$ and $w$ on the right (Figure 4). The rules for the ends only use the colours of the sites and the numbers $d$, so they do not change. Let $i_p,o_p$ be the entering and the leaving end of $\Lambda$ at $p$, and $i_q,o_q$ those at $q$. The part of $\Lambda$ from $o_p$ to $i_q$ together with $g$ is a simple closed curve $\Gamma$, by (a) and because $g$ meets the arcs only at vertices. It contains no box corner: $\Lambda$ passes through none, and $p$ and $q$ are at two sites. The points close to $g$ on its right all lie on one side of $\Gamma$, and those close to $g$ on its left on the other. We call these the right and the left side of $\Gamma$. One of them is the inside.</p>
+<p><i>At $p$.</i> The branches of $\Gamma$ are $g$ and $o_p$. By assumption $o_p$ lies in $b$ or $i_p$ lies in $w$.</p>
+<ul>
+<li>Let $o_p$ lie in $b$. The sector at $p$ from $g$ to the left as far as $o_p$ lies in $b$ and contains no end. So all other ends at $p$ are on the right, and their number is odd by Lemma 3.1.</li>
+<li>Let $i_p$ lie in $w$. Then $i_p$ is the first end at $p$ if one turns from $g$ to the right. So $i_p$ is on the right. If there is another pair at $p$, it is not separated by $i_p$ and $o_p$. There is no end between $g$ and $i_p$, so it is not separated by $g$ and $o_p$ either, and both its ends are on the same side.</li>
+</ul>
+<p>In both cases the number of ends at $p$ is odd on the right side and even on the left side.</p>
+<p><i>At $q$.</i> The branches of $\Gamma$ are $g$ and $i_q$. By assumption $i_q$ lies in $w$ or $o_q$ lies in $b$.</p>
+<ul>
+<li>Let $i_q$ lie in $w$. The sector at $q$ from $g$ to the right as far as $i_q$ lies in $w$ and contains no end. So all other ends at $q$ are on the left, and their number is odd by Lemma 3.1.</li>
+<li>Let $o_q$ lie in $b$. Then $o_q$ is the first end at $q$ if one turns from $g$ to the left. So $o_q$ is on the left. If there is another pair at $q$, it is not separated by $i_q$ and $o_q$. There is no end between $g$ and $o_q$, so it is not separated by $g$ and $i_q$ either, and both its ends are on the same side.</li>
+</ul>
+<p>In both cases the number of ends at $q$ is odd on the left side and even on the right side. By (3.1), every other vertex of $\Gamma$ has $0$ or $2$ ends on each side. So on each side of $\Gamma$ the total number of ends is odd. For the inside this contradicts Lemma 3.2, and the claim is proved.</p></div>
+
+<figure>{{gamma}}
+<figcaption><b>Figure 4.</b> The curve $\Gamma$ (blue, with the side $g$) in the proof of (b) and (c). Left: $\Lambda$ uses ends in $b$ at both $p$ and $q$. Right: it uses ends in $w$ at both. The mixed cases look the same near $p$ and near $q$. The end $i_p$ is on the right side of $\Gamma$ and $o_q$ on the left side, so exactly one of them is inside. The inside, shaded, may also be the other side.</figcaption></figure>
+
+<div class="proof"><p>Now suppose that $\Lambda$ contains two arcs in one site $t$. Then $t$ is a stack. Let $t'$ be its partner, and let $b$ and $w$ be the black and the white one of $t$ and $t'$. The two arcs have no common vertex, and each of them has an end at $p$ or at $q$. So $\Lambda$ uses ends in $t$ at both $p$ and $q$, against the claim. This proves (b).</p>
+<p>For (c), let $\Lambda$ contain arcs in $b$ and in $w$. The arc in $b$ starts at $p$ or $q$, and the arc in $w$ finishes at $p$ or $q$. By the claim this is the same vertex $v$ for both. As $\Lambda$ passes $v$ only once, it comes to $v$ through $w$ and goes on through $b$. The arc in $b$ starts at $v$ and the arc in $w$ finishes at $v$, so $d_v(b)=d_v(w)=2$. <span class="qed">&#8718;</span></p></div>
+
+<h2>5. Carrying out a line</h2>
+
+<div class="env thm"><p><b>Lemma 5.1.</b> Let $\Lambda$ be a line with the properties (a), (b), (c) of Lemma 4.1.</p>
+<ol>
+<li>If $\Lambda$ runs from a black vertical $x$ to a white vertical $y$, then the class of the slab contains a slab whose set of verticals is $M\setminus\{x,y\}$.</li>
+<li>If $\Lambda$ runs from a black vertical $x$ to a black box corner with corner site $c$, then the class contains a slab whose set of verticals is $(M\setminus\{x\})\cup\{c\}$.</li>
+<li>If $\Lambda$ runs from a white box corner with corner site $c$ to a white vertical $y$, then the class contains a slab whose set of verticals is $(M\setminus\{y\})\cup\{c\}$.</li>
+</ol></div>
+
+<div class="proof"><p><i>Proof.</i> Let $t_0,t_1,\dots,t_k$ be the sites through which $\Lambda$ runs, in this order, and let $v_i$ be the vertex at which it goes from $t_{i-1}$ to $t_i$. In case 1 we have $t_0=x$ and $t_k=y$. In case 2 we have $t_0=x$ and $t_k=c$, and in case 3 $t_0=c$ and $t_k=y$, because $c$ is the only site at its box corner. If $x=c$ in case 2 or $y=c$ in case 3, there is nothing to do. (Then $\Lambda$ is a single half arc.) So let this not be the case. We call the $t_i$ in which $\Lambda$ has an arc the <i>inner</i> sites. These are all $t_i$ except $x$ and $y$. In particular $c$ is inner in cases 2 and 3: if the end at the box corner belonged to a half arc of $c$, then $\Lambda$ would be this half arc, and $c$ would be $x$ or $y$. By (b) the inner sites are different from each other, and $x$ and $y$, which are charges of different colours, are different from them and from each other.</p>
+<p><i>The moves.</i> Let $t=t_{i-1}$, $t'=t_i$ and $v=v_i$. Here $\Lambda$ enters $v$ out of $t$ and leaves $v$ into $t'$. By the rules for the ends,</p>
+<div class="eq"><span>$d_v(t)=0$ if $t$ is black, $\;2$ if $t$ is white; $\qquad d_v(t')=2$ if $t'$ is black, $\;0$ if $t'$ is white.</span><span>(5.1)</span></div>
+<p>According to the colours there are four cases (Figure 5).</p></div>
+
+<figure>{{moves}}
+<figcaption><b>Figure 5.</b> The moves in the block of a vertex $v$ (red), both floors side by side. A disc is a vertical domino. In the birth the first flip is needed on every floor where $t$ and $t'$ are not joined.</figcaption></figure>
+
+<div class="proof"><ul>
+<li><i>Both black: forward step.</i> As $v$ is at two black sites, it is an inner vertex of $R$. Let $u,u'$ be the two white sites at $v$. Both are neighbours of $t$ and of $t'$. By (5.1) the horizontal dominoes of $t'$ on both floors lead to $u$ or $u'$. Suppose that $t'$ still has these two dominoes and that $t$ is a vertical at this moment. If $t'$ is joined to $u$ on one floor and to $u'$ on the other, then these two dominoes and the vertical domino on $t$ are pairwise perpendicular and lie in a $2\times2\times2$ cube. The trit replaces them by a vertical domino on $t'$ and joins $t$ to $u$ on the first and to $u'$ on the second of these floors. If $t'$ is joined to the same site, say $u$, on both floors, a flip turns these two dominoes into verticals on $t'$ and $u$, and a second flip replaces the verticals on $t$ and $u$ by two dominoes that join $t$ and $u$. In both cases the vertical has moved from $t$ to $t'$, and $t$ has taken over the partners of $t'$.</li>
+<li><i>Both white: backward step.</i> This is the forward step with $t$ and $t'$ exchanged and with the colours exchanged. By (5.1) the horizontal dominoes of $t$ on both floors lead to the two black sites at $v$, say $s$ and $s'$, which are neighbours of $t$ and of $t'$. Suppose that $t$ still has these two dominoes and that $t'$ is a vertical. If $t$ is joined to $s$ on one floor and to $s'$ on the other, a trit puts a vertical domino on $t$ and joins $t'$ to $s$ on the first and to $s'$ on the second of these floors. If $t$ is joined to $s$ on both floors, a flip gives verticals on $t$ and $s$, and a second flip replaces the verticals on $t'$ and $s$ by two dominoes that join $t'$ and $s$. The vertical has moved from $t'$ to $t$.</li>
+<li><i>$t$ white, $t'$ black: birth.</i> By (5.1) all horizontal dominoes of $t$ and $t'$, on both floors, are at $v$. Suppose that they are still in place. The sites $t$ and $t'$ are neighbours, since any two sites of different colour at a vertex are. We first join them on both floors. If $v$ is on the boundary of $R$, then $t$ and $t'$ are the only sites at $v$, so they are already joined on both floors. If $v$ is an inner vertex, let $s$ be the other black and $u$ the other white site at $v$. On a floor where $t$ and $t'$ are not joined, $t$ is joined to $s$ and $t'$ to $u$. These two dominoes are parallel and fill a $2\times2$ block, and a flip replaces them by dominoes that join $t$ to $t'$ and $s$ to $u$. Now $t$ and $t'$ are joined on both floors, and one more flip gives vertical dominoes on $t$ and $t'$.</li>
+<li><i>$t$ black, $t'$ white: meeting.</i> Again $t$ and $t'$ are neighbours. If both are verticals, a flip replaces their two vertical dominoes by two horizontal ones that join $t$ and $t'$.</li>
+</ul></div>
+
+<div class="proof"><p><i>The order.</i> We do first all births, then all steps, then all meetings. In a maximal run $t_i,\dots,t_j$ of consecutive black sites, the steps are done at $v_{i+1},v_{i+2},\dots,v_j$ in this order. In a maximal run of white sites they are done at $v_j,v_{j-1},\dots,v_{i+1}$ in this order. </p>
+<p><i>The verticals are there when they are needed.</i> A run of black sites starts with $t_0=x$, or its first site comes after a white site and has got a vertical in the birth there. (It does not start with $t_0=c$ in case 3, since then $c$ is white.) The steps carry this vertical to the last site of the run. A run of white sites ends with $t_k=y$, or its last site comes before a black site and has got a vertical in the birth there. (It does not end with $t_k=c$ in case 2, since then $c$ is black.) The steps carry this vertical to the first site of the run. So after all steps, the last site of every black run and the first site of every white run is a vertical. Where a white run follows a black run, these two sites meet, and the meeting removes both verticals. The only other possibilities are that a black run ends with $t_k=c$ in case 2, or that a white run starts with $t_0=c$ in case 3. There the vertical on $c$ stays.</p>
+<p><i>The horizontal dominoes are still in place.</i> Every inner site $t_i$ gets a vertical exactly once: at $v_i$ if it is black, at $v_{i+1}$ if it is white, and in both cases this is the vertex of its arc with $d=2$. We must show that until then it keeps its two horizontal dominoes. Suppose that one of them, which joins an inner site $r$ to a site $r'$, has been removed before $r$ gets its vertical. Births and steps remove, apart from vertical dominoes and dominoes that they have just made themselves, only horizontal dominoes of sites that get a vertical in this move. So $r'$ is an inner site, and it got its vertical in the move that removed the domino. By (c), $r$ and $r'$ are consecutive on $\Lambda$, the white one first, and $d_v=2$ for both at the vertex $v$ between them. So both get their verticals in the birth at $v$, at the same time. This is a contradiction. Therefore all moves can be done.</p>
+<p><i>The result.</i> Every inner site other than $c$ has got a vertical and lost it again. The verticals on $x$ and $y$ are gone, and in cases 2 and 3 there is one on $c$. No other site has gained or lost a vertical, apart from the site $u$ or $s$ that is a vertical for a moment in a step with two flips. <span class="qed">&#8718;</span></p></div>
+
+<p><b>An example.</b> Figure 6 shows a slab on the $4\times4$ base with $M=\{t_0,t_5\}$ and no holes. The thick line is $t_0,\dots,t_5$ with colours black, black, white, white, black, white. There is one birth, at the vertex between $t_3$ and $t_4$. As $t_3$ and $t_4$ are already joined on both floors, it is a single flip. There are two steps: the vertical on $t_0$ moves forward to $t_1$, and the one on $t_3$ moves backward to $t_2$. Both are trits. Then there are two meetings, $t_1$ with $t_2$ and $t_4$ with $t_5$. Five moves remove both verticals.</p>
+
+<figure><div class="pair"><div>{{line1}}</div><div>{{line2}}</div></div>
+<figcaption><b>Figure 6.</b> Left: the flow of a slab on the $4\times4$ base and a line between its two verticals. Right: the slab, both floors side by side, while the line is carried out. At the start the dominoes of the inner sites are red.</figcaption></figure>
+
+<h2>6. Counting</h2>
+
+<p>Fix a slab and a non-crossing pairing. Let $\kappa_w$ be the number of white box corners whose line runs to a white vertical, and $\kappa_b$ the number of black box corners whose line comes from a black vertical. Let $\eta_b$ and $\eta_w$ be the numbers of black and white corner sites with a hole on at least one floor.</p>
+
+<div class="env thm"><p><b>Lemma 6.1.</b> If no line runs from a black vertical to a white vertical, then $e\le\kappa_w-\eta_b$ and $e\le\kappa_b-\eta_w$. Always $\kappa_w\le2-\eta_w$ and $\kappa_b\le2-\eta_b$.</p></div>
+<div class="proof"><p><i>Proof.</i> A corner site with a hole is a charge, and $d=0$ at its box corner. So one of its half arcs connects its centre to the box corner, and this half arc is a whole line. We call it a <i>short</i> line. Neither of its ends is at a vertical, so its box corner is not counted in $\kappa_w$ or $\kappa_b$. As there are two box corners of each colour, the last two inequalities follow.</p>
+<p>The white verticals have $4m_w$ half arcs, on which $4m_w$ different lines finish. None of these lines starts at a black vertical. So each starts at a white box corner or at a black site with holes. The first kind are $\kappa_w$ lines. The black sites with holes have $2h_b$ half arcs. Of the lines that start there, $\eta_b$ are short lines, which finish at a black box corner. So $4m_w\le\kappa_w+2h_b-\eta_b$, and (2.1) gives $e=4m_w-2h_b\le\kappa_w-\eta_b$.</p>
+<p>The black verticals have $4m_b$ half arcs, on which $4m_b$ different lines start. None of these finishes at a white vertical. So each finishes at a black box corner or at a white site with holes. The first kind are $\kappa_b$ lines. The white sites with holes have $2h_w$ half arcs. Of the lines that finish there, $\eta_w$ are short lines, which start at a white box corner. So $4m_b\le\kappa_b+2h_w-\eta_w$, and (2.1) gives $e=4m_b-2h_w\le\kappa_b-\eta_w$. <span class="qed">&#8718;</span></p></div>
+
+<div class="env thm"><p><b>Proposition 6.2.</b> Let a slab have the least number of verticals in its class.</p>
+<ol>
+<li>$e\le2$.</li>
+<li>If $e=2$, then no corner site has a hole. Moreover the class contains a slab with the same number of verticals in which some black corner site is a vertical.</li>
+<li>If $e\ge0$ and some black corner site has a hole, then the class contains a slab with the same number of verticals in which some white corner site is a vertical.</li>
+</ol></div>
+<div class="proof"><p><i>Proof.</i> Take any non-crossing pairing. If a line ran from a black vertical to a white vertical, then by Lemma 4.1 and Lemma 5.1 (1) the class would contain a slab with two verticals fewer. So Lemma 6.1 applies, and all its inequalities hold. First, $e\le\kappa_w-\eta_b\le2-\eta_w-\eta_b\le2$. If $e=2$, equality holds everywhere, so $\eta_w=\eta_b=0$. Then also $\kappa_b\ge e+\eta_w=2$, so a line runs from a black vertical to a black box corner, and Lemma 4.1 and Lemma 5.1 (2) give the slab in 2. If $e\ge0$ and $\eta_b\ge1$, then $\kappa_w\ge e+\eta_b\ge1$. So a line runs from a white box corner to a white vertical, and Lemma 4.1 and Lemma 5.1 (3) give the slab in 3. <span class="qed">&#8718;</span></p></div>
+
+<figure class="side">{{frozen}}
+<figcaption><b>Figure 7.</b> A slab with excess $2$ that admits no move. Both floors side by side; crosses are holes.</figcaption></figure>
+<p><b>Remark 6.3.</b> The value $e=2$ does occur, so one slab alone does not give the theorem. Figure 7 shows a slab on the $3\times4$ base with $4$ verticals and $6$ holes, so $e=8-6=2$. It admits no move at all. There is no trit, because no domino has the direction of the shorter side. There is no flip, because no two parallel dominoes lie side by side. As the proposition says, the holes avoid the corner sites, and in this example all four corner sites are verticals.</p>
+
+<h2 style="clear: both">7. Proof of the theorem</h2>
+
+<p>We first deal with a single floor. The following lemma is a special case of [ST, Theorem 3.1]. We include a short proof for completeness.</p>
+
+<div class="env thm"><p><b>Lemma 7.1.</b> Let $a,b\ge1$ with $ab$ even. Any two domino tilings of the rectangle $[0,a]\times[0,b]$ are connected by flips.</p></div>
+<div class="proof"><p><i>Proof.</i> Let $a$ be even; if only $b$ is even, exchange the two coordinates. We show that every tiling is connected to the one in which all dominoes lie in the $x$-direction. By induction on $b$ it is enough to fill the bottom row with $x$-dominoes by flips, because then the remaining $b-1$ rows are a smaller rectangle. (For $b=1$ there is only this one tiling.) Write $(x,y)$ for the site with lower left corner $(x,y)$. Suppose that the sites $(0,0),\dots,(c-1,0)$ with $c$ even are already covered by $x$-dominoes in the bottom row, that $c\lt a$, and that $(c,0)$ is not. If $(c,0)$ is covered by an $x$-domino, this domino also covers $(c+1,0)$, and we go on with $c+2$. So let it be covered by a $y$-domino. We show how to cover $(c,0)$ and $(c+1,0)$ by one $x$-domino, by flips that only touch sites with $x\ge c$. For $k\ge0$ let (Figure 8)</p>
+$$V_k=\{(c+k,k),(c+k,k+1)\},\qquad H_k=\{(c+k+1,k),(c+k+2,k)\}.$$
+<figure class="side">{{stairs}}
+<figcaption><b>Figure 8.</b> Proof of Lemma 7.1 with $c=2$. The sequence ends with $H_1$, and the red domino lies on top of it.</figcaption></figure>
+<p>The tiling contains $V_0$. Take the longest initial part of the sequence $V_0,H_0,V_1,H_1,\dots$ whose members all belong to the tiling. It is finite.</p>
+<p><i>It ends with some $V_k$.</i> The site $(c+k+1,k)$ is in the rectangle: for $k=0$ because $c+1\le a-1$, and for $k\ge1$ because $H_{k-1}$ and $V_k$ are. Its left neighbour is covered by $V_k$, and the site below it, if $k\ge1$, is covered by $H_{k-1}$. It is not joined to the right, because $H_k$ is not in the tiling. So it is joined to the site above it. This domino and $V_k$ lie side by side, and we flip them. Now $(c+k,k)$ and $(c+k+1,k)$ are joined.</p>
+<p><i>It ends with some $H_k$.</i> The site $(c+k+1,k+1)$ is in the rectangle, because $V_k$ and $H_k$ are. Its left neighbour is covered by $V_k$ and the site below it by $H_k$. It is not joined to the site above it, because $V_{k+1}$ is not in the tiling. So it is joined to $(c+k+2,k+1)$. This domino lies on top of $H_k$, and we flip the two. One of the resulting $y$-dominoes covers $(c+k+1,k)$ and $(c+k+1,k+1)$. It lies beside $V_k$, and we flip these two. Again $(c+k,k)$ and $(c+k+1,k)$ are joined.</p>
+<p><i>Going down.</i> If $k\ge1$, then the domino on $(c+k,k)$ and $(c+k+1,k)$ lies on top of $H_{k-1}$. We flip the two. One of the resulting $y$-dominoes covers $(c+k,k-1)$ and $(c+k,k)$ and lies beside $V_{k-1}$. We flip these two, and now $(c+k-1,k-1)$ and $(c+k,k-1)$ are joined. After $k$ such rounds $(c,0)$ and $(c+1,0)$ are joined. <span class="qed">&#8718;</span></p></div>
+
+<div class="proof"><p><i>Proof of Theorem 1.1.</i> If the box has a side of length $1$, its tilings are tilings of a rectangle, and Lemma 7.1 proves the theorem. So let all sides be at least $2$. One of the sides is even. Take it and one other side as the sides $a,b$ of the base $R$, and let $N$ be the third side. The box has floors $1,\dots,N$ over $R$. For $1\le z\le N-1$ let $U_z$ be the set of sites with a vertical domino between the floors $z$ and $z+1$, and $u_z=|U_z|$. Put $U_0=U_N=\emptyset$ and $u_0=u_N=0$.</p>
+<p>Take a tiling, and among all tilings connected to it by flips and trits one for which $u_1+\dots+u_{N-1}$ is least. We call such a tiling <i>least</i>. For $1\le z\le N-1$, the floors $z$ and $z+1$ form a slab, the slab $z$. Its verticals are $U_z$. Its holes are the cells whose dominoes leave the two floors. These are the cells over $U_{z-1}$ on floor $z$ and those over $U_{z+1}$ on floor $z+1$. So its excess is</p>
+<div class="eq"><span>$e_z=2u_z-u_{z-1}-u_{z+1}.$</span><span>(7.1)</span></div>
+<p>Moves inside the slab $z$ change $U_z$ and leave all other $U_i$ as they are. So in a least tiling each slab $z$ has the least number of verticals in its class, and Proposition 6.2 applies to it.</p></div>
+
+<div class="env thm"><p><b>Lemma 7.2.</b> In a least tiling $e_z+e_{z+1}\le0$ for $1\le z\le N-2$.</p></div>
+<div class="proof"><p><i>Proof.</i> All $e_z$ are even, and at most $2$ by Proposition 6.2 (1). So if the claim is false, one of $e_z,e_{z+1}$ is $2$ and the other is at least $0$.</p>
+<p>Let $e_z=2$ and $e_{z+1}\ge0$. By Proposition 6.2 (2), moves inside the slab $z$ lead to a tiling with the same numbers $u_i$ in which $U_z$ contains a black corner site. As the numbers $u_i$ are the same, this tiling is again least, and $e_z$ and $e_{z+1}$ have not changed. The black corner site has a hole in the slab $z+1$, on the floor $z+1$. So we may apply Proposition 6.2 (3) to the slab $z+1$. Moves inside it lead to a tiling with the same numbers $u_i$ in which $U_{z+1}$ contains a white corner site. This tiling is again least and still has $e_z=2$. The white corner site has a hole in the slab $z$, on the floor $z+1$. This contradicts Proposition 6.2 (2).</p>
+<p>Let $e_{z+1}=2$ and $e_z\ge0$. Reflect the box in the horizontal plane at half its height. This keeps every site and its colour, reverses the order of the floors, and takes flips to flips, trits to trits and least tilings to least tilings. The slabs $z+1$ and $z$ become the slabs $N-z-1$ and $N-z$. So we are in the first case, with $N-z-1$ in place of $z$. <span class="qed">&#8718;</span></p></div>
+
+<div class="proof"><p><i>End of the proof of Theorem 1.1.</i> We show that a least tiling has no vertical dominoes. Put $D_z=u_z-u_{z-1}$ for $1\le z\le N$. Then $D_1+\dots+D_N=u_N-u_0=0$. By (7.1) we have $e_z=D_z-D_{z+1}$, so $e_z+e_{z+1}=D_z-D_{z+2}$, and Lemma 7.2 says that $D_z\le D_{z+2}$ for $1\le z\le N-2$.</p>
+<p><i>$N$ odd.</i> We have $0\le u_1=D_1\le D_3\le\dots\le D_N=-u_{N-1}\le0$. So $D_z=0$ for all odd $z$, and in particular $u_1=0$. Then $D_2=u_2\ge0$, and $D_2\le D_4\le\dots\le D_{N-1}$. So $D_z\ge0$ for all even $z$. As the sum of all $D_z$ is $0$, all $D_z$ are $0$, and hence all $u_z$ are $0$.</p>
+<p><i>$N$ even.</i> Let $P_j=D_{2j-1}+D_{2j}=u_{2j}-u_{2j-2}$ for $1\le j\le N/2$. Then $P_1\le P_2\le\dots\le P_{N/2}$, with $P_1=u_2\ge0$ and $P_{N/2}=-u_{N-2}\le0$. So all $P_j$ are $0$, and $u_z=0$ for all even $z$. Let $z$ be odd. The slab $z$ has no holes, so $2m_b=2m_w$ by the equality $2m_b+h_b=2m_w+h_w$ of Section 2, and $u_z=m_b+m_w$ is even. On the other hand $2u_z=e_z\le2$ by Proposition 6.2 (1). So $u_z=0$.</p>
+<p>So every tiling of the box is connected to one without vertical dominoes. In such a tiling every floor is a tiling of $R$. By Lemma 7.1, applied to each floor, any two tilings of this kind are connected by flips. As flips and trits can be undone, any two tilings of the box are connected. <span class="qed">&#8718;</span></p></div>
+
+<p><b>Remark 7.3</b> (number of moves). <i>For a base $a\times b$ as above, any two tilings are connected by at most $5(ab)^2N$ moves.</i> We first show that in any tiling with a vertical domino, at most three lines lower the sum of the $u_z$ by $2$. Choose pairings in all slabs. If some slab has a line from a black to a white vertical, this one line is enough. If not, then Lemma 6.1 holds in every slab, so all $e_z\le2$, and by the last part of the proof some $e_z+e_{z+1}$ is positive. As in the proof of Lemma 7.2, one of the two slabs has excess $2$, and we carry out a line that moves a vertical of it to a black corner site. If the other slab now has a line from a black to a white vertical, we carry it out. If not, we carry out a line that moves a vertical of the other slab to a white corner site. Now the first slab has excess $2$ and a hole over a corner site. This contradicts Lemma 6.1, so there is a line from a black to a white vertical in it, and we carry it out. A line has at most $ab$ sites, and there are at most $3$ moves for each pair of consecutive sites. At the start there are at most $abN/2$ vertical dominoes. So at most $\tfrac34abN$ lines, and thus $\tfrac94(ab)^2N$ moves, lead to a tiling without vertical dominoes. In the proof of Lemma 7.1, one $x$-domino in the bottom row costs exactly as many flips as the sequence $V_0,H_0,\dots$ has members, namely $2k+1$ or $2k+2$. The members are different dominoes, so these are at most $ab/2$ flips. There are $ab/2$ such dominoes to place, so each floor needs at most $\tfrac14(ab)^2$ flips. Together this is $\tfrac52(ab)^2N$ for each of the two tilings. For the cube of even side $n$ the bound is $5n^5$. By [HLT, Theorem 7], some two tilings of the cube are at least $n^2(n^2-1)/54$ moves apart.</p>
+
+<h2>8. Computer checks</h2>
+
+<p>The proof does not depend on this section. The programs are in the folder <code>code/flow</code> of the repository named under the title, except for the first one below, which is in <code>paper/every-box</code>.</p>
+<ul>
+<li><i>The parity lemma.</i> <code>check_parity.py</code> tests Lemma 3.2 in the form given here, for {{parity_curves}} simple closed curves in {{parity_slabs}} random slabs with and without holes. It also checks the list of the five kinds of sites and Lemma 3.1. The program that draws the figures checks that every move in Figure 6 is one flip or one trit and that the slab in Figure 7 has no move.</li>
+<li><i>All slabs on small bases.</i> <code>flow_check.js</code> lists all slabs with any holes, finds their classes from all flips and trits, and goes through all non-crossing pairings. For every line it checks that the class contains a slab with the set of verticals stated in Lemma 5.1. It also checks Lemma 3.1, Lemma 6.1 and Proposition 6.2. There was no failure.</li>
+</ul>
+<table>
+<tr><th>Base</th><th class="r">Slabs</th><th class="r">Classes</th><th class="r">Pairings</th><th class="r">Lines</th></tr>
+<tr><td>$2\times2$</td><td class="r">108</td><td class="r">66</td><td class="r">128</td><td class="r">356</td></tr>
+<tr><td>$2\times3$</td><td class="r">1,511</td><td class="r">742</td><td class="r">2,208</td><td class="r">8,188</td></tr>
+<tr><td>$2\times4$</td><td class="r">21,497</td><td class="r">8,278</td><td class="r">39,116</td><td class="r">179,268</td></tr>
+<tr><td>$2\times5$</td><td class="r">305,184</td><td class="r">92,370</td><td class="r">691,336</td><td class="r">3,780,972</td></tr>
+<tr><td>$3\times4$</td><td class="r">5,493,583</td><td class="r">1,320,554</td><td class="r">21,453,676</td><td class="r">139,267,300</td></tr>
+</table>
+<ul>
+<li><i>The proof as an algorithm.</i> <code>flow.py</code> and <code>flow_second.js</code> take a tiling of a box to one without vertical dominoes. They check every flip and trit on the cells, and assert Lemmas 3.1, 4.1 and 6.1 on the way. The largest example is a tiling of the $98\times98\times112$ box with $291{,}118$ vertical dominoes. It took $3{,}025{,}107$ flips and $1{,}184{,}780$ trits, and the longest line had $1{,}061$ sites.</li>
+<li><i>What fails without the hypotheses.</i> If only flips are allowed, then for $8$ of the $356$ lines on the $2\times2$ base the class does not contain the slab of Lemma 5.1. On the $3\times3$ base, where $ab$ is odd, the inequalities of Lemma 6.1 fail for some slabs.</li>
+</ul>
+
+<h2>References</h2>
+<div class="refs">
+<p>[CSW] N. Chandgotia, S. Sheffield and C. Wolfram, <i>Large deviations for the 3D dimer model</i>, <a href="https://arxiv.org/abs/2304.08468">arXiv:2304.08468v3</a> (2026).</p>
+<p>[FKMS] J. Freire, C. J. Klivans, P. H. Milet and N. C. Saldanha, <i>On the connectivity of spaces of three-dimensional domino tilings</i>, <a href="https://arxiv.org/abs/1702.00798">arXiv:1702.00798v3</a> (2021).</p>
+<p>[HLT] I. Hartarsky, L. Lichev and F. Toninelli, <i>Local dimer dynamics in higher dimensions</i>, <a href="https://arxiv.org/abs/2304.10930">arXiv:2304.10930v2</a> (2024).</p>
+<p>[KS] C. J. Klivans and N. C. Saldanha, <i>Domino tilings beyond 2D</i>, <a href="https://arxiv.org/abs/2507.22625">arXiv:2507.22625v1</a> (2025).</p>
+<p>[MS1] P. H. Milet and N. C. Saldanha, <i>Flip invariance for domino tilings of three-dimensional regions with two floors</i>, Discrete Comput. Geom. 53 (2015), 914&ndash;940, <a href="https://arxiv.org/abs/1404.6509">arXiv:1404.6509v2</a>.</p>
+<p>[MS2] P. H. Milet and N. C. Saldanha, <i>Domino tilings of three-dimensional regions: flips and twists</i>, <a href="https://arxiv.org/abs/1410.7693">arXiv:1410.7693v3</a> (2015).</p>
+<p>[S1] N. C. Saldanha, <i>Domino tilings of cylinders: the domino group and connected components under flips</i>, <a href="https://arxiv.org/abs/1912.12102">arXiv:1912.12102v2</a> (2022).</p>
+<p>[S2] N. C. Saldanha, <i>Domino tilings of cylinders: connected components under flips and normal distribution of the twist</i>, <a href="https://arxiv.org/abs/2007.09500">arXiv:2007.09500v3</a> (2021).</p>
+<p>[ST] N. C. Saldanha and C. Tomei, <i>An overview of domino and lozenge tilings</i>, <a href="https://arxiv.org/abs/math/9801111">arXiv:math/9801111</a> (1998).</p>
+<p>[T] W. P. Thurston, <i>Conway&rsquo;s tiling groups</i>, Amer. Math. Monthly 97 (1990), 757&ndash;773.</p>
+</div>
+
+</body>
+</html>
